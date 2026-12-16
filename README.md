@@ -16,7 +16,7 @@ El sitio se puede publicar en un alojamiento estático. El servidor debe ofrecer
 
 - Arrastra con un dedo o con el botón izquierdo para rotar. Pellizca o usa la rueda para hacer zoom. Para desplazar, arrastra con dos dedos o con el botón derecho.
 - Con el visor enfocado, usa las flechas para rotar, los signos `+` y `−` para acercar o alejar y **Inicio** para volver al encuadre. También están disponibles los botones de zoom y **Recentrar vista**.
-- En teléfonos, abre **Modelos** para cambiar de pieza. **Información** abre la ficha del modelo que está en pantalla. Puedes cerrar el panel desde su botón, tocando fuera o con **Escape**.
+- En teléfonos, usa **Cambiar modelo** e **Información** en la barra inferior. Los controles de cámara quedan en el lateral derecho y la guía de ejes gira con la vista. Puedes cerrar el panel desde su botón, tocando fuera o con **Escape**.
 - Si falla una carga, el visor conserva el último modelo visible y ofrece **Reintentar**. Puedes elegir otro modelo durante una descarga.
 - Al volver a un modelo en la misma pestaña se recuperan la orientación, el zoom y la posición de la vista. **Recentrar vista** devuelve la cámara al encuadre inicial.
 

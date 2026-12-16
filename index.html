@@ -18,14 +18,15 @@
 <body>
     <header class="navbar">
         <div class="brand">
-            <img src="img/logo.png" alt="USS" width="36" height="36">
+            <img src="img/logo.png" alt="Universidad San Sebastián" width="56" height="56">
             <span>Visor Anatómico 3D</span>
         </div>
         <div class="nav-actions">
-            <button id="menuToggle" class="control menu-toggle" type="button"
-                    aria-controls="sidebar" aria-expanded="false">Modelos</button>
-            <button id="infoToggle" class="control" type="button"
-                    aria-controls="infoPanel" aria-expanded="false">Información</button>
+            <button id="infoToggle" class="control header-info" type="button" aria-label="Ver información"
+                    aria-controls="infoPanel" aria-expanded="false">
+                <span class="info-symbol" aria-hidden="true">i</span>
+                <span class="header-info-label" aria-hidden="true">Información</span>
+            </button>
         </div>
     </header>
 
@@ -43,14 +44,17 @@
         <main class="viewer" aria-label="Visor tridimensional">
             <div class="viewer-toolbar">
                 <h2 id="activeModel">Visor 3D</h2>
-                <button id="btn-reset" class="control" type="button" disabled>Recentrar vista</button>
+                <p id="modelCategory" hidden></p>
             </div>
             <div class="viewer-surface" id="viewport">
                 <canvas id="c" tabindex="0" aria-label="Modelo 3D interactivo"
                         aria-describedby="viewerHelp"></canvas>
-                <div class="zoom-controls" role="group" aria-label="Zoom del modelo">
+                <canvas id="orientation" width="152" height="152" aria-hidden="true" hidden></canvas>
+                <div class="zoom-controls" role="group" aria-label="Controles de cámara">
                     <button id="zoomIn" class="control icon-control" type="button" aria-label="Acercar" disabled>+</button>
                     <button id="zoomOut" class="control icon-control" type="button" aria-label="Alejar" disabled>−</button>
+                    <button id="btn-reset" class="control icon-control" type="button" aria-label="Recentrar vista"
+                            title="Recentrar vista" disabled><span class="center-symbol" aria-hidden="true"></span></button>
                 </div>
                 <div id="loadingOverlay" class="viewer-message" role="status">
                     <span class="spinner" aria-hidden="true"></span>
@@ -99,7 +103,10 @@
                     <textarea id="coordsJson" aria-label="JSON de calibración" readonly hidden></textarea>
                 </section>
             </div>
-            <p id="viewerHelp" class="viewer-help">Arrastra para rotar. Pellizca o usa la rueda para acercar. Arrastra con dos dedos o con el botón derecho para desplazar.</p>
+            <p id="viewerHelp" class="viewer-help">
+                Arrastra para rotar <span class="hint-separator">·</span>
+                <span class="help-desktop">Rueda para acercar</span><span class="help-mobile">Pellizca para acercar</span>
+            </p>
         </main>
 
         <aside id="infoPanel" class="panel info-panel" aria-labelledby="modelTitle" hidden>
@@ -111,6 +118,17 @@
         </aside>
         <button id="drawerBackdrop" class="drawer-backdrop" type="button" aria-label="Cerrar panel" hidden></button>
     </div>
+
+    <nav class="mobile-dock" aria-label="Acciones del visor">
+        <button id="menuToggle" class="control model-toggle" type="button"
+                aria-controls="sidebar" aria-expanded="false">
+            Cambiar modelo <span class="chevron-symbol" aria-hidden="true"></span>
+        </button>
+        <button id="infoDock" class="control dock-info" type="button"
+                aria-controls="infoPanel" aria-expanded="false">
+            <span class="info-symbol" aria-hidden="true">i</span> Información
+        </button>
+    </nav>
 
     <noscript>El visor utiliza JavaScript para mostrar los modelos 3D.</noscript>
     <script type="module" src="js/bootstrap.js"></script>

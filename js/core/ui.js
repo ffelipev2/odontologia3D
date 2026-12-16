@@ -7,6 +7,7 @@ export function setupUI({ models, requestModel, reset, zoom, calibration, toggle
     const menuToggle = byId('menuToggle');
     const info = byId('infoPanel');
     const infoToggle = byId('infoToggle');
+    const infoDock = byId('infoDock');
     const backdrop = byId('drawerBackdrop');
     const canvas = byId('c');
     const coords = byId('coordsPanel');
@@ -19,6 +20,7 @@ export function setupUI({ models, requestModel, reset, zoom, calibration, toggle
     const modelButtons = new Map();
     let menuOpen = false;
     let infoOpen = false;
+    let infoTrigger = infoToggle;
     let displayedModel;
 
     function clearExport() {
@@ -33,10 +35,11 @@ export function setupUI({ models, requestModel, reset, zoom, calibration, toggle
         workspace.classList.toggle('info-open', infoOpen);
         menuToggle.setAttribute('aria-expanded', String(menuOpen && mobile.matches));
         infoToggle.setAttribute('aria-expanded', String(infoOpen));
+        infoDock.setAttribute('aria-expanded', String(infoOpen));
         backdrop.hidden = !mobile.matches || !(menuOpen || infoOpen);
     }
 
-    function togglePanel(panel) {
+    function togglePanel(panel, trigger) {
         if (panel === 'catalog') {
             menuOpen = !menuOpen;
             if (menuOpen) infoOpen = false;
@@ -44,9 +47,11 @@ export function setupUI({ models, requestModel, reset, zoom, calibration, toggle
             (menuOpen ? byId('closeMenu') : menuToggle).focus();
         } else {
             infoOpen = !infoOpen;
+            if (infoOpen && trigger) infoTrigger = trigger;
             if (mobile.matches && infoOpen) menuOpen = false;
             syncPanels();
-            (infoOpen ? byId('closeInfo') : infoToggle).focus();
+            const returnFocus = !mobile.matches && infoTrigger === infoDock ? infoToggle : infoTrigger;
+            (infoOpen ? byId('closeInfo') : returnFocus).focus();
         }
     }
 
@@ -81,7 +86,8 @@ export function setupUI({ models, requestModel, reset, zoom, calibration, toggle
 
     menuToggle.addEventListener('click', () => togglePanel('catalog'));
     byId('closeMenu').addEventListener('click', () => togglePanel('catalog'));
-    infoToggle.addEventListener('click', () => togglePanel('info'));
+    infoToggle.addEventListener('click', () => togglePanel('info', infoToggle));
+    infoDock.addEventListener('click', () => togglePanel('info', infoDock));
     byId('closeInfo').addEventListener('click', () => togglePanel('info'));
     backdrop.addEventListener('click', closeDrawer);
     mobile.addEventListener('change', () => {
@@ -133,6 +139,10 @@ export function setupUI({ models, requestModel, reset, zoom, calibration, toggle
             if (displayedModel !== model.id) clearExport();
             displayedModel = model.id;
             byId('activeModel').textContent = model.name;
+            const category = byId('modelCategory');
+            category.textContent = model.category ?? '';
+            category.hidden = !model.category;
+            byId('orientation').hidden = false;
             byId('modelTitle').textContent = model.name;
             byId('modelDescription').textContent = model.description ?? '';
             for (const [id, button] of modelButtons) {

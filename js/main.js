@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadModel } from './core/loader.js';
+import { orientationGuide } from './core/orientation.js';
+import { cameraBounds, fitDistance } from './core/framing.js';
 import { setupUI } from './core/ui.js';
 import { disposeObject } from './core/utils.js';
 
@@ -33,16 +35,17 @@ export async function init() {
     if (calibration) document.title = 'Calibración · Visor Anatómico 3D';
 
     const models = await readCatalog();
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
+    renderer.setClearAlpha(0);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1020);
     const camera = new THREE.PerspectiveCamera(52, 1, 0.01, 5000);
     camera.position.set(1, 0.4, 2);
     const control = new OrbitControls(camera, canvas);
+    const drawOrientation = orientationGuide(document.getElementById('orientation'));
     control.enableDamping = true;
     const key = new THREE.DirectionalLight(0xfff7ed, 2.1);
     key.position.set(3, 5, 6);
@@ -88,14 +91,19 @@ export async function init() {
             frame = 0;
             control.update();
             renderer.render(scene, camera);
+            if (current) drawOrientation(camera);
             if (coordsVisible && current) ui.updateCoords(coordinateValues());
         });
     }
 
-    function distanceFor(radius) {
+    function viewportScale() {
         const vertical = THREE.MathUtils.degToRad(camera.fov / 2);
         const horizontal = Math.atan(Math.tan(vertical) * camera.aspect);
-        return radius * 1.1 / Math.sin(Math.min(vertical, horizontal));
+        return 1 / Math.sin(Math.min(vertical, horizontal));
+    }
+
+    function defaultDistance() {
+        return fitDistance(current.cameraBounds, THREE.MathUtils.degToRad(camera.fov), camera.aspect);
     }
 
     function updateLimits(radius, distance) {
@@ -114,7 +122,7 @@ export async function init() {
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         if (current) {
-            const distance = distanceFor(current.sphere.radius);
+            const distance = defaultDistance();
             const offset = camera.position.clone().sub(control.target);
             if (current.model.framing !== 'manual') offset.multiplyScalar(distance / fittedDistance);
             fittedDistance = distance;
@@ -141,23 +149,24 @@ export async function init() {
         current.sphere = new THREE.Box3().setFromObject(object).getBoundingSphere(new THREE.Sphere());
         current.sphere.radius = Math.max(current.sphere.radius, 0.001);
         const sphere = current.sphere;
-        fittedDistance = distanceFor(sphere.radius);
+        const position = new THREE.Vector3().fromArray(model.camera ?? [1, 0.4, 2]);
+        const target = new THREE.Vector3().fromArray(model.target ?? [0, 0, 0]);
+        const direction = position.clone().sub(target);
+        const manual = model.framing === 'manual' && model.camera && model.target && direction.lengthSq() >= 1e-10;
+        if (direction.lengthSq() < 1e-10) direction.set(1, 0.4, 2);
+        direction.normalize();
+        current.cameraBounds = cameraBounds(object, sphere.center, direction, camera.up);
+        fittedDistance = defaultDistance();
         if (saved) {
-            const zoomScale = model.framing === 'manual' ? 1 : distanceFor(1) / saved.viewportScale;
+            const zoomScale = model.framing === 'manual' ? 1 : viewportScale() / saved.viewportScale;
             control.target.copy(saved.target);
             camera.position.copy(saved.target).addScaledVector(saved.offset, zoomScale);
+        } else if (manual) {
+            camera.position.copy(position);
+            control.target.copy(target);
         } else {
-            const position = new THREE.Vector3().fromArray(model.camera ?? [1, 0.4, 2]);
-            const target = new THREE.Vector3().fromArray(model.target ?? [0, 0, 0]);
-            const direction = position.clone().sub(target);
-            if (model.framing === 'manual' && model.camera && model.target && direction.lengthSq() >= 1e-10) {
-                camera.position.copy(position);
-                control.target.copy(target);
-            } else {
-                if (direction.lengthSq() < 1e-10) direction.set(1, 0.4, 2);
-                control.target.copy(sphere.center);
-                camera.position.copy(sphere.center).addScaledVector(direction.normalize(), fittedDistance);
-            }
+            control.target.copy(sphere.center);
+            camera.position.copy(sphere.center).addScaledVector(direction, fittedDistance);
         }
         updateLimits(sphere.radius, camera.position.distanceTo(control.target));
         control.update();
@@ -191,7 +200,7 @@ export async function init() {
                     rotation: current.object.rotation.clone(),
                     target: control.target.clone(),
                     offset: camera.position.clone().sub(control.target),
-                    viewportScale: distanceFor(1)
+                    viewportScale: viewportScale()
                 });
                 current.object.removeFromParent();
                 disposeObject(current.object);
