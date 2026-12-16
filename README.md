@@ -1,53 +1,33 @@
-# 🦷 Visor Anatómico 3D - Odontología
+# Visor Anatómico 3D · Odontología
 
-**Visor Anatómico 3D** es una aplicación web interactiva desarrollada con **Three.js**, diseñada para visualizar modelos anatómicos relacionados con la odontología y el cuerpo humano.  
-Permite explorar, rotar, escalar y analizar modelos 3D educativos directamente desde el navegador, con una interfaz intuitiva y moderna.
+Visor educativo para explorar modelos de mandíbula, cráneo, cuerpo humano y un diente. Three.js, los cargadores y los modelos necesarios se sirven desde el mismo sitio. El visor requiere un navegador moderno compatible con WebGL y mapas de importación.
 
----
+## Ejecutar localmente
 
-## 🚀 Características principales
+Desde la carpeta del proyecto, inicia un servidor HTTP y abre el visor en `http://127.0.0.1:8000/`.
 
-✅ **Visualización 3D en tiempo real** usando [Three.js](https://threejs.org/)  
-✅ Compatible con **formatos OBJ, MTL y STL**  
-✅ **Panel de información** con descripciones anatómicas  
-✅ **Modo de calibración** con coordenadas y exportación JSON  
-✅ **Sistema de carga animado** con spinner, barra de progreso y transición visual suave  
-✅ **Diseño responsive y visual limpio** con `CSS3` y `Flexbox`  
-✅ **Fácil de extender**: solo agrega nuevos modelos en `models.json`  
-
----
-
-## 🧩 Estructura del proyecto
+```powershell
+py -m http.server 8000 --bind 127.0.0.1
 ```
-odontologia3D/
-│
-├── css/
-│   └── style.css              ← Estilos del visor, animaciones y loader
-│
-├── img/
-│   └── logo.png               ← Logo mostrado en el navbar
-│
-├── js/
-│   ├── core/
-│   │   ├── loader.js          ← Lógica de carga de modelos 3D
-│   │   ├── ui.js              ← Interacción de interfaz
-│   │   └── utils.js           ← Animaciones y funciones generales
-│   │
-│   ├── data/
-│   │   └── models.json        ← Configuración y metadatos de modelos
-│   │
-│   └── main.js                ← Script principal (escena, cámara, render)
-│
-├── modelos/
-│   ├── Skull.obj
-│   ├── Skull.mtl
-│   ├── Skull.jpg
-│   ├── Yorik_Jaw.obj
-│   ├── human.obj
-│   └── tooth.stl
-│
-├── index.html                 ← Versión principal (para uso educativo o demo)
-├── index-test.html            ← Versión de calibración (con coordenadas visibles)
-├── .gitignore                 ← Ignora archivos innecesarios (como backups)
-└── README.md                  ← Descripción del proyecto en GitHub
-```
+
+El sitio se puede publicar en un alojamiento estático. El servidor debe ofrecer los archivos JavaScript y los modelos de `modelos/`. Las rutas relativas también funcionan cuando el sitio se publica dentro de una subcarpeta.
+
+## Usar el visor
+
+- Arrastra con un dedo o con el botón izquierdo para rotar. Pellizca o usa la rueda para hacer zoom. Para desplazar, arrastra con dos dedos o con el botón derecho.
+- Con el visor enfocado, usa las flechas para rotar, los signos `+` y `−` para acercar o alejar y **Inicio** para volver al encuadre. También están disponibles los botones de zoom y **Recentrar vista**.
+- En teléfonos, abre **Modelos** para cambiar de pieza. **Información** abre la ficha del modelo que está en pantalla. Puedes cerrar el panel desde su botón, tocando fuera o con **Escape**.
+- Si falla una carga, el visor conserva el último modelo visible y ofrece **Reintentar**. Puedes elegir otro modelo durante una descarga.
+- Al volver a un modelo en la misma pestaña se recuperan la orientación, el zoom y la posición de la vista. **Recentrar vista** devuelve la cámara al encuadre inicial.
+
+## Calibración
+
+Abre `index-test.html` o agrega `?calibracion=1` a la página principal. Activa **Ver coordenadas** en el catálogo y abre **Ajustar posición y giro** para usar los botones en pantalla. Con el visor enfocado también puedes usar **W/A/S/D/R/F** para mover el modelo y **Q/E** para girarlo. **Restaurar posición y giro** recupera los valores del catálogo. **Copiar JSON** incluye la posición, rotación, escala, cámara y objetivo.
+
+Cada modelo de `js/data/models.json` define su ruta, descripción y transformaciones. El encuadre automático usa sus dimensiones y la dirección de cámara configurada. Agrega `"framing": "manual"` junto a `camera` y `target` para conservar un encuadre calibrado. El visor admite GLB/glTF, OBJ con MTL opcional y STL.
+
+## Modelos y dependencias
+
+- `modelos/web/` contiene las versiones GLB de las dos mandíbulas. Su geometría se simplificó y comprimió con Meshopt. Las texturas de la segunda mandíbula se redujeron para su uso en el navegador. Los OBJ originales siguen en sus respectivas carpetas.
+- `vendor/three/` contiene Three.js r160 y los módulos que usa el visor. La licencia incluida acompaña a la dependencia.
+- `js/core/` separa la carga de modelos, la liberación de recursos y la interacción de la interfaz.

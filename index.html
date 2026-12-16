@@ -1,92 +1,118 @@
 <!doctype html>
 <html lang="es">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Visor Anatómico 3D - Odontología</title>
-        <link rel="stylesheet" href="css/style.css">
-        <script type="importmap">
-            {
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Visor Anatómico 3D · Odontología</title>
+    <link rel="icon" href="img/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="importmap">
+        {
             "imports": {
-            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+                "three": "./vendor/three/three.module.js",
+                "three/addons/": "./vendor/three/addons/"
             }
-            }
-        </script>
-    </head>
+        }
+    </script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <img src="img/logo.png" alt="USS" width="36" height="36">
+            <span>Visor Anatómico 3D</span>
+        </div>
+        <div class="nav-actions">
+            <button id="menuToggle" class="control menu-toggle" type="button"
+                    aria-controls="sidebar" aria-expanded="false">Modelos</button>
+            <button id="infoToggle" class="control" type="button"
+                    aria-controls="infoPanel" aria-expanded="false">Información</button>
+        </div>
+    </header>
 
-    <body>
-        <!-- 🧭 NAVBAR -->
-        <nav class="navbar">
-            <div class="navbar-left">
-                <img src="img/logo.png" alt="Logo USS" class="navbar-logo" />
-                <span class="navbar-title">Visor Anatómico 3D</span>
+    <div class="workspace" id="workspace">
+        <aside id="sidebar" class="panel catalog" aria-labelledby="catalogTitle">
+            <div class="panel-head">
+                <h1 id="catalogTitle">Modelos 3D</h1>
+                <button id="closeMenu" class="control menu-toggle" type="button" aria-label="Cerrar modelos">×</button>
             </div>
-            <div class="navbar-right">
-                <!-- Menú móvil -->
-                <button id="menuToggle" class="mobile-menu">☰</button>
-                <!-- Botón visible siempre -->
-                <button id="infoToggle" class="info-btn">ℹ️</button>
-                <div class="user-info">
-                    <span>Laboratorio Virtual</span>
-                </div>
-            </div>
-        </nav>
-
-        <!-- 🧱 SIDEBAR -->
-        <aside id="sidebar" class="sidebar">
-            <div class="menu">
-                <h1>Modelos 3D</h1>
-                <hr/>
-                <button id="btn-reset" class="secondary">Recentrar vista</button>
-                <!--
-                <button id="btn-toggle-coords" class="secondary">Ver coordenadas</button>
-                <br>
-                <button id="copyCoords" class="secondary">📋 Copiar JSON</button>
-                -->
-            </div>
+            <nav id="modelList" class="model-list" aria-label="Modelos anatómicos"></nav>
+            <button id="btn-toggle-coords" class="control" type="button" aria-controls="coordsPanel"
+                    aria-expanded="false" hidden>Ver coordenadas</button>
         </aside>
 
-        <!-- 🎯 CONTENIDO PRINCIPAL -->
-        <main class="main-content">
-            <canvas id="c"></canvas>
-            <div id="credit">Arrastra para rotar · Pincha para zoom · Dos dedos para mover</div>
+        <main class="viewer" aria-label="Visor tridimensional">
+            <div class="viewer-toolbar">
+                <h2 id="activeModel">Visor 3D</h2>
+                <button id="btn-reset" class="control" type="button" disabled>Recentrar vista</button>
+            </div>
+            <div class="viewer-surface" id="viewport">
+                <canvas id="c" tabindex="0" aria-label="Modelo 3D interactivo"
+                        aria-describedby="viewerHelp"></canvas>
+                <div class="zoom-controls" role="group" aria-label="Zoom del modelo">
+                    <button id="zoomIn" class="control icon-control" type="button" aria-label="Acercar" disabled>+</button>
+                    <button id="zoomOut" class="control icon-control" type="button" aria-label="Alejar" disabled>−</button>
+                </div>
+                <div id="loadingOverlay" class="viewer-message" role="status">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="loader-title">Iniciando visor…</span>
+                    <progress id="loader-progress" max="100" aria-label="Progreso de la descarga" hidden></progress>
+                </div>
+                <div id="viewerError" class="viewer-message viewer-error" hidden>
+                    <p id="errorText" role="alert"></p>
+                    <button id="retry" class="control" type="button">Reintentar</button>
+                </div>
+                <section id="coordsPanel" class="coords-panel" aria-labelledby="coordsTitle" hidden>
+                    <div class="panel-head">
+                        <h2 id="coordsTitle">Coordenadas</h2>
+                        <button id="closeCoords" class="control icon-control" type="button"
+                                aria-label="Cerrar coordenadas">×</button>
+                    </div>
+                    <dl id="coordValues"></dl>
+                    <details class="coords-adjust">
+                        <summary>Ajustar posición y giro</summary>
+                        <div id="coordAdjustments" class="coords-adjust-grid">
+                            <div role="group" aria-label="Posición X">
+                                <span>Posición X</span>
+                                <button class="control icon-control" type="button" data-adjust="a" aria-label="Reducir posición X">−</button>
+                                <button class="control icon-control" type="button" data-adjust="d" aria-label="Aumentar posición X">+</button>
+                            </div>
+                            <div role="group" aria-label="Posición Y">
+                                <span>Posición Y</span>
+                                <button class="control icon-control" type="button" data-adjust="f" aria-label="Reducir posición Y">−</button>
+                                <button class="control icon-control" type="button" data-adjust="r" aria-label="Aumentar posición Y">+</button>
+                            </div>
+                            <div role="group" aria-label="Posición Z">
+                                <span>Posición Z</span>
+                                <button class="control icon-control" type="button" data-adjust="w" aria-label="Reducir posición Z">−</button>
+                                <button class="control icon-control" type="button" data-adjust="s" aria-label="Aumentar posición Z">+</button>
+                            </div>
+                            <div role="group" aria-label="Giro en Y">
+                                <span>Giro en Y</span>
+                                <button class="control icon-control" type="button" data-adjust="q" aria-label="Reducir giro en Y">−</button>
+                                <button class="control icon-control" type="button" data-adjust="e" aria-label="Aumentar giro en Y">+</button>
+                            </div>
+                        </div>
+                        <button id="resetPose" class="control" type="button">Restaurar posición y giro</button>
+                    </details>
+                    <button id="copyCoords" class="control" type="button">Copiar JSON</button>
+                    <p id="copyStatus" role="status"></p>
+                    <textarea id="coordsJson" aria-label="JSON de calibración" readonly hidden></textarea>
+                </section>
+            </div>
+            <p id="viewerHelp" class="viewer-help">Arrastra para rotar. Pellizca o usa la rueda para acercar. Arrastra con dos dedos o con el botón derecho para desplazar.</p>
         </main>
 
-        <!-- 📊 PANEL DE COORDENADAS -->
-        <div id="coordsPanel">
-            <b>Objeto</b><br>
-            posX: <span id="posX">0</span> | posY: <span id="posY">0</span> | posZ: <span id="posZ">0</span><br>
-            rotX: <span id="rotX">0</span> | rotY: <span id="rotY">0</span> | rotZ: <span id="rotZ">0</span><br><br>
-            <b>Cámara</b><br>
-            camX: <span id="camX">0</span> | camY: <span id="camY">0</span> | camZ: <span id="camZ">0</span><br>
-            targetX: <span id="tarX">0</span> | targetY: <span id="tarY">0</span> | targetZ: <span id="tarZ">0</span>
-        </div>
-
-        <!-- 📘 PANEL DE INFORMACIÓN -->
-        <aside id="infoPanel" class="info-panel">
-            <div class="info-header">
-                <h2 id="modelTitle">Modelo Anatómico</h2>
-                <button id="closeInfo" title="Cerrar">✖</button>
+        <aside id="infoPanel" class="panel info-panel" aria-labelledby="modelTitle" hidden>
+            <div class="panel-head">
+                <h2 id="modelTitle">Modelo anatómico</h2>
+                <button id="closeInfo" class="control icon-control" type="button" aria-label="Cerrar información">×</button>
             </div>
-            <div class="info-body">
-                <p id="modelDescription">Selecciona un modelo para ver su información detallada.</p>
-            </div>
+            <p id="modelDescription">Selecciona un modelo para ver su ficha.</p>
         </aside>
+        <button id="drawerBackdrop" class="drawer-backdrop" type="button" aria-label="Cerrar panel" hidden></button>
+    </div>
 
-        <!-- 🌟 LOADING OVERLAY -->
-        <div id="loadingOverlay" class="hidden">
-            <div class="loader-box">
-                <div class="spinner"></div>
-                <div id="loader-title" class="loader-title">Cargando modelo 3D...</div>
-                <div class="loader-bar">
-                    <div id="loader-progress"></div>
-                </div>
-                <div id="loader-percent">0%</div>
-            </div>
-        </div>
-
-
-        <script type="module" src="js/main.js"></script>
-    </body>
+    <noscript>El visor utiliza JavaScript para mostrar los modelos 3D.</noscript>
+    <script type="module" src="js/bootstrap.js"></script>
+</body>
 </html>

@@ -1,30 +1,26 @@
-// Animación de aparición gradual del modelo
-export function fadeIn(obj) {
-  obj.traverse(child => {
-    if (child.isMesh) {
-      child.material.transparent = true;
-      child.material.opacity = 0;
-    }
-  });
-  let opacity = 0;
-  const fadeInterval = setInterval(() => {
-    opacity += 0.05;
-    obj.traverse(child => {
-      if (child.isMesh) child.material.opacity = Math.min(opacity, 1);
+export function disposeObject(object) {
+    const geometries = new Set();
+    const materials = new Set();
+    const textures = new Set();
+    object.traverse(node => {
+        if (node.geometry) geometries.add(node.geometry);
+        for (const material of [node.material].flat()) {
+            if (material) materials.add(material);
+        }
     });
-    if (opacity >= 1) clearInterval(fadeInterval);
-  }, 30);
-}
-
-// Elimina el modelo anterior de la escena
-export function clearObject(scene, obj) {
-  if (!obj) return;
-  obj.traverse(o => {
-    if (o.isMesh) {
-      o.geometry?.dispose?.();
-      if (Array.isArray(o.material)) o.material.forEach(m => m.dispose());
-      else o.material?.dispose?.();
+    for (const material of materials) {
+        for (const value of Object.values(material)) {
+            if (value?.isTexture) textures.add(value);
+        }
+        material.dispose();
     }
-  });
-  scene.remove(obj);
+    const bitmaps = new Set();
+    for (const texture of textures) {
+        if (typeof ImageBitmap !== 'undefined' && texture.image instanceof ImageBitmap) {
+            bitmaps.add(texture.image);
+        }
+        texture.dispose();
+    }
+    for (const image of bitmaps) image.close();
+    for (const geometry of geometries) geometry.dispose();
 }

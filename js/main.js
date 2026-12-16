@@ -1,268 +1,318 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { setupLoaders, loadModelFromConfig } from './core/loader.js';
+import { loadModel } from './core/loader.js';
 import { setupUI } from './core/ui.js';
+import { disposeObject } from './core/utils.js';
 
-let models = [];
-let scene, camera, controls, renderer;
-let initialCameraPos = new THREE.Vector3();
-let initialTargetPos = new THREE.Vector3();
-let coordsModeActive = false;
+const poseAdjustments = {
+    a: ['x', -0.2], d: ['x', 0.2],
+    f: ['y', -0.2], r: ['y', 0.2],
+    w: ['z', -0.2], s: ['z', 0.2],
+    q: ['rotation', -0.05], e: ['rotation', 0.05]
+};
 
-// === Elementos del loader ===
-const overlay = document.getElementById('loadingOverlay');
-const progressBar = document.getElementById('loader-progress');
-const percentText = document.getElementById('loader-percent');
-const titleText = document.getElementById('loader-title');
-
-// === Funciones del loader mejorado ===
-function showLoader(modelName = "modelo 3D") {
-    overlay?.classList.remove('hidden');
-    if (progressBar)
-        progressBar.style.width = '0%';
-    if (percentText)
-        percentText.textContent = 'Iniciando descarga...';
-    if (titleText)
-        titleText.textContent = `Descargando ${modelName}...`;
-
-    // Muestra el spinner inmediatamente
-    const spinner = document.querySelector('.spinner');
-    if (spinner)
-        spinner.style.display = 'block';
-}
-
-function updateLoader(pct) {
-    if (progressBar)
-        progressBar.style.width = `${pct}%`;
-    if (percentText)
-        percentText.textContent = `${pct}%`;
-    if (pct > 0) {
-        const spinner = document.querySelector('.spinner');
-        if (spinner)
-            spinner.style.display = 'none';
+async function readCatalog() {
+    const response = await fetch('./js/data/models.json');
+    if (!response.ok) throw new Error(`Catálogo no disponible: HTTP ${response.status}`);
+    const { models } = await response.json();
+    if (!Array.isArray(models) || !models.length || !models.every(model =>
+        model && ['id', 'name', 'path'].every(key => typeof model[key] === 'string' && model[key].trim()) &&
+        ['scale', 'position', 'rotation', 'camera', 'target'].every(key =>
+            model[key] == null || (Array.isArray(model[key]) && model[key].length === 3 &&
+                model[key].every(Number.isFinite)))) ||
+        new Set(models.map(model => model.id)).size !== models.length) {
+        throw new Error('El catálogo de modelos no es válido.');
     }
+    return models;
 }
 
-function hideLoader() {
-    overlay?.classList.add('hidden');
-}
-
-// === Inicialización ===
-init();
-
-async function init() {
+export async function init() {
+    const calibration = new URLSearchParams(location.search).get('calibracion') === '1';
     const canvas = document.getElementById('c');
-    renderer = new THREE.WebGLRenderer({canvas, antialias: true});
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    const viewport = document.getElementById('viewport');
+    if (calibration) document.title = 'Calibración · Visor Anatómico 3D';
+
+    const models = await readCatalog();
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
 
-    scene = new THREE.Scene();
+    const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0b1020);
+    const camera = new THREE.PerspectiveCamera(52, 1, 0.01, 5000);
+    camera.position.set(1, 0.4, 2);
+    const control = new OrbitControls(camera, canvas);
+    control.enableDamping = true;
+    const key = new THREE.DirectionalLight(0xfff7ed, 2.1);
+    key.position.set(3, 5, 6);
+    const fill = new THREE.DirectionalLight(0xc4d7ff, 1.05);
+    fill.position.set(-5, 0, -3);
+    scene.add(new THREE.HemisphereLight(0xe3ecff, 0x6d7890, 1.65), key, fill);
 
-    camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    let current;
+    let pending;
+    let frame = 0;
+    let contextLost = false;
+    let coordsVisible = false;
+    let fittedDistance = 1;
+    const modelViews = new Map();
 
-    const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 0.6);
-    const dir = new THREE.DirectionalLight(0xffffff, 1.0);
-    dir.position.set(3, 5, 2);
-    scene.add(hemi, dir);
+    const ui = setupUI({ models, requestModel, reset, zoom, calibration, toggleCoords,
+        copyCoords, formatCalibration, adjustPose, resetPose });
+    const observeSize = new ResizeObserver(syncViewport);
+    observeSize.observe(viewport);
+    control.addEventListener('change', requestRender);
+    window.addEventListener('resize', syncViewport);
+    canvas.addEventListener('keydown', handleKeys);
+    canvas.addEventListener('webglcontextlost', event => {
+        event.preventDefault();
+        contextLost = true;
+        pending?.abort();
+        pending = undefined;
+        ui.showError('Se interrumpió el acceso a la GPU. Reintenta para recuperar el visor.', () => location.reload());
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+        contextLost = false;
+        if (current) ui.showModel(current.model);
+        else requestModel(models[0]);
+        requestRender();
+    });
 
-    controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.enablePan = true;
+    syncViewport();
+    await requestModel(models[0]);
 
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
+    function requestRender() {
+        if (frame || contextLost) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            control.update();
+            renderer.render(scene, camera);
+            if (coordsVisible && current) ui.updateCoords(coordinateValues());
+        });
+    }
+
+    function distanceFor(radius) {
+        const vertical = THREE.MathUtils.degToRad(camera.fov / 2);
+        const horizontal = Math.atan(Math.tan(vertical) * camera.aspect);
+        return radius * 1.1 / Math.sin(Math.min(vertical, horizontal));
+    }
+
+    function updateLimits(radius, distance) {
+        control.minDistance = Math.max(radius * 0.08, 0.001);
+        control.maxDistance = Math.max(distance, fittedDistance) * 8;
+        camera.near = Math.max(radius * 0.001, 0.0001);
+        camera.far = control.maxDistance + radius * 8;
         camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    // === Cargar lista de modelos ===
-    const res = await fetch('./js/data/models.json');
-    const json = await res.json();
-    models = json.models;
-
-    setupUI({loadModel, resetCamera, toggleCoords});
-    loadModel(models[0].id);
-    animate();
-
-    setupKeyboardControls();
-}
-
-// === Carga del modelo seleccionado ===
-function loadModel(id) {
-    const model = models.find(m => m.id === id);
-    if (!model)
-        return;
-
-    showLoader(model.name);
-
-    const manager = new THREE.LoadingManager();
-
-    manager.onProgress = (_url, loaded, total) => {
-        updateLoader(Math.round((loaded / total) * 100));
-    };
-
-    manager.onLoad = () => {
-        // Efecto de desvanecimiento del texto
-        titleText.classList.add('fade-out');
-
-        setTimeout(() => {
-            titleText.textContent = 'Procesando modelo...';
-            titleText.classList.remove('fade-out');
-            titleText.classList.add('fade-in');
-        }, 250);
-
-        // Luego ocultar el loader suavemente
-        setTimeout(() => {
-            hideLoader();
-            saveInitialView();
-        }, 700);
-    };
-
-    const loaders = setupLoaders(
-            (_url, loaded, total) => updateLoader(Math.round((loaded / total) * 100)),
-            hideLoader,
-            manager
-            );
-
-    loadModelFromConfig(model, scene, camera, controls, loaders);
-    updateModelInfo(model);
-}
-
-function updateModelInfo(model) {
-    document.getElementById('modelTitle').textContent = model.name;
-    document.getElementById('modelDescription').textContent = model.description;
-}
-
-function saveInitialView() {
-    initialCameraPos.copy(camera.position);
-    initialTargetPos.copy(controls.target);
-}
-
-function resetCamera() {
-    camera.position.copy(initialCameraPos);
-    controls.target.copy(initialTargetPos);
-    controls.update();
-}
-
-// === Mostrar / ocultar coordenadas ===
-function toggleCoords() {
-    const panel = document.getElementById('coordsPanel');
-    if (!panel)
-        return;
-
-    const isVisible = panel.style.display === 'block';
-    panel.style.display = isVisible ? 'none' : 'block';
-    coordsModeActive = !isVisible;
-    console.log(`Modo coordenadas: ${coordsModeActive ? 'activo ✅' : 'desactivado ❌'}`);
-}
-
-// === Actualizar coordenadas ===
-function updateCoords() {
-    const obj = window.currentObject;
-    const panel = document.getElementById('coordsPanel');
-    if (!obj || !panel || panel.style.display === 'none')
-        return;
-
-    const ids = ["posX", "posY", "posZ", "rotX", "rotY", "rotZ", "camX", "camY", "camZ", "tarX", "tarY", "tarZ"];
-    for (const id of ids) {
-        if (!document.getElementById(id))
-            return;
     }
 
-    document.getElementById('posX').textContent = obj.position.x.toFixed(2);
-    document.getElementById('posY').textContent = obj.position.y.toFixed(2);
-    document.getElementById('posZ').textContent = obj.position.z.toFixed(2);
-    document.getElementById('rotX').textContent = obj.rotation.x.toFixed(2);
-    document.getElementById('rotY').textContent = obj.rotation.y.toFixed(2);
-    document.getElementById('rotZ').textContent = obj.rotation.z.toFixed(2);
-    document.getElementById('camX').textContent = camera.position.x.toFixed(2);
-    document.getElementById('camY').textContent = camera.position.y.toFixed(2);
-    document.getElementById('camZ').textContent = camera.position.z.toFixed(2);
-    document.getElementById('tarX').textContent = controls.target.x.toFixed(2);
-    document.getElementById('tarY').textContent = controls.target.y.toFixed(2);
-    document.getElementById('tarZ').textContent = controls.target.z.toFixed(2);
-}
-
-setInterval(updateCoords, 200);
-
-// === Copiar coordenadas como JSON ===
-document.getElementById('copyCoords')?.addEventListener('click', () => {
-    const obj = window.currentObject;
-    if (!obj) {
-        alert('No hay modelo cargado');
-        return;
-    }
-
-    const formatNum = n => parseFloat(n.toFixed(2));
-
-    const pos = [formatNum(obj.position.x), formatNum(obj.position.y), formatNum(obj.position.z)];
-    const rot = [formatNum(obj.rotation.x), formatNum(obj.rotation.y), formatNum(obj.rotation.z)];
-    const cam = [formatNum(camera.position.x), formatNum(camera.position.y), formatNum(camera.position.z)];
-    const tar = [formatNum(controls.target.x), formatNum(controls.target.y), formatNum(controls.target.z)];
-
-    const jsonText =
-            `"position": [${pos.join(', ')}],
-"rotation": [${rot.join(', ')}],
-"camera": [${cam.join(', ')}],
-"target": [${tar.join(', ')}],`;
-
-    navigator.clipboard.writeText(jsonText)
-            .then(() => alert('Coordenadas copiadas al portapapeles ✅'))
-            .catch(() => alert('No se pudo copiar automáticamente.'));
-
-    console.log('📋 Coordenadas copiadas:\n' + jsonText);
-});
-
-// === Movimiento del modelo con teclado ===
-function setupKeyboardControls() {
-    window.addEventListener('keydown', e => {
-        if (!coordsModeActive)
-            return;
-        const obj = window.currentObject;
-        if (!obj)
-            return;
-
-        const step = 0.2;
-        const rotStep = 0.05;
-
-        switch (e.key.toLowerCase()) {
-            case 'w':
-                obj.position.z -= step;
-                break;
-            case 's':
-                obj.position.z += step;
-                break;
-            case 'a':
-                obj.position.x -= step;
-                break;
-            case 'd':
-                obj.position.x += step;
-                break;
-            case 'r':
-                obj.position.y += step;
-                break;
-            case 'f':
-                obj.position.y -= step;
-                break;
-            case 'q':
-                obj.rotation.y -= rotStep;
-                break;
-            case 'e':
-                obj.rotation.y += rotStep;
-                break;
-            default:
-                return;
+    function syncViewport() {
+        const width = viewport.clientWidth;
+        const height = viewport.clientHeight;
+        if (width < 1 || height < 1) return;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 800 ? 1.5 : 2));
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        if (current) {
+            const distance = distanceFor(current.sphere.radius);
+            const offset = camera.position.clone().sub(control.target);
+            if (current.model.framing !== 'manual') offset.multiplyScalar(distance / fittedDistance);
+            fittedDistance = distance;
+            camera.position.copy(control.target).add(offset);
+            updateLimits(current.sphere.radius, offset.length());
+        } else {
+            camera.updateProjectionMatrix();
         }
+        requestRender();
+    }
 
-        e.preventDefault();
-    });
-}
+    function reset() {
+        if (!current) return;
+        frameModel();
+    }
 
-// === Animación principal ===
-function animate() {
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene, camera);
+    function frameModel(saved) {
+        // OrbitControls applies pending damping deltas on update. Consume them before placing the camera.
+        const damping = control.enableDamping;
+        control.enableDamping = false;
+        control.update();
+        control.enableDamping = damping;
+        const { model, object } = current;
+        current.sphere = new THREE.Box3().setFromObject(object).getBoundingSphere(new THREE.Sphere());
+        current.sphere.radius = Math.max(current.sphere.radius, 0.001);
+        const sphere = current.sphere;
+        fittedDistance = distanceFor(sphere.radius);
+        if (saved) {
+            const zoomScale = model.framing === 'manual' ? 1 : distanceFor(1) / saved.viewportScale;
+            control.target.copy(saved.target);
+            camera.position.copy(saved.target).addScaledVector(saved.offset, zoomScale);
+        } else {
+            const position = new THREE.Vector3().fromArray(model.camera ?? [1, 0.4, 2]);
+            const target = new THREE.Vector3().fromArray(model.target ?? [0, 0, 0]);
+            const direction = position.clone().sub(target);
+            if (model.framing === 'manual' && model.camera && model.target && direction.lengthSq() >= 1e-10) {
+                camera.position.copy(position);
+                control.target.copy(target);
+            } else {
+                if (direction.lengthSq() < 1e-10) direction.set(1, 0.4, 2);
+                control.target.copy(sphere.center);
+                camera.position.copy(sphere.center).addScaledVector(direction.normalize(), fittedDistance);
+            }
+        }
+        updateLimits(sphere.radius, camera.position.distanceTo(control.target));
+        control.update();
+        requestRender();
+    }
+
+    async function requestModel(model) {
+        if (contextLost) return;
+        pending?.abort();
+        pending = undefined;
+        if (current?.model.id === model.id) {
+            ui.showModel(model);
+            return;
+        }
+        const operation = new AbortController();
+        pending = operation;
+        ui.start(model.name);
+        try {
+            const object = await loadModel(model, {
+                signal: operation.signal,
+                onProgress: value => { if (pending === operation) ui.progress(value); },
+                onPrepare: () => { if (pending === operation) ui.preparing(); }
+            });
+            if (pending !== operation) {
+                disposeObject(object);
+                return;
+            }
+            if (current) {
+                modelViews.set(current.model.id, {
+                    position: current.object.position.clone(),
+                    rotation: current.object.rotation.clone(),
+                    target: control.target.clone(),
+                    offset: camera.position.clone().sub(control.target),
+                    viewportScale: distanceFor(1)
+                });
+                current.object.removeFromParent();
+                disposeObject(current.object);
+            }
+            const saved = modelViews.get(model.id);
+            if (saved) {
+                object.position.copy(saved.position);
+                object.rotation.copy(saved.rotation);
+            }
+            current = { model, object, sphere: null };
+            scene.add(object);
+            frameModel(saved);
+            ui.showModel(model);
+        } catch (error) {
+            if (pending !== operation || operation.signal.aborted) return;
+            console.error(`No se pudo cargar ${model.id}:`, error);
+            ui.showError(`No se pudo cargar ${model.name}. Puedes reintentar o elegir otro modelo.`,
+                () => requestModel(model));
+        } finally {
+            if (pending === operation) pending = undefined;
+        }
+    }
+
+    function zoom(factor) {
+        if (!current) return;
+        const distance = camera.position.clone().sub(control.target);
+        distance.setLength(THREE.MathUtils.clamp(distance.length() * factor,
+            control.minDistance, control.maxDistance));
+        camera.position.copy(control.target).add(distance);
+        control.update();
+        requestRender();
+    }
+
+    const rounded = values => values.map(value => Number(value.toFixed(6)));
+
+    function coordinateValues() {
+        const { object } = current;
+        const { x, y, z } = object.rotation;
+        return {
+            Posición: rounded(object.position.toArray()),
+            Rotación: rounded([x, y, z]),
+            Cámara: rounded(camera.position.toArray()),
+            Objetivo: rounded(control.target.toArray())
+        };
+    }
+
+    function toggleCoords() {
+        coordsVisible = !coordsVisible && Boolean(current);
+        ui.showCoords(coordsVisible ? coordinateValues() : null);
+    }
+
+    function adjustPose(key) {
+        if (!coordsVisible || !current || !Object.hasOwn(poseAdjustments, key)) return false;
+        const [field, change] = poseAdjustments[key];
+        if (field === 'rotation') current.object.rotation.y += change;
+        else current.object.position[field] += change;
+        requestRender();
+        return true;
+    }
+
+    function resetPose() {
+        if (!coordsVisible || !current) return;
+        current.object.position.fromArray(current.model.position ?? [0, 0, 0]);
+        current.object.rotation.set(...(current.model.rotation ?? [0, 0, 0]));
+        reset();
+    }
+
+    function formatCalibration(values) {
+        return JSON.stringify({
+            id: current.model.id,
+            position: values.Posición,
+            rotation: values.Rotación,
+            scale: rounded(current.object.scale.toArray()),
+            camera: values.Cámara,
+            target: values.Objetivo,
+            framing: 'manual'
+        }, null, 2);
+    }
+
+    async function copyCoords() {
+        if (!current) return;
+        const values = coordinateValues();
+        ui.updateCoords(values);
+        const raw = formatCalibration(values);
+        const status = document.getElementById('copyStatus');
+        const output = document.getElementById('coordsJson');
+        output.value = raw;
+        output.hidden = false;
+        try {
+            await navigator.clipboard.writeText(raw);
+            if (!output.hidden && output.value === raw) status.textContent = 'Coordenadas copiadas.';
+        } catch {
+            if (!output.hidden && output.value === raw) {
+                status.textContent = 'Selecciona el JSON para copiarlo.';
+                output.focus();
+                output.select();
+            }
+        }
+    }
+
+    function handleKeys(event) {
+        if (!current || event.ctrlKey || event.altKey || event.metaKey) return;
+        const angles = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] };
+        if (Object.hasOwn(angles, event.key)) {
+            const displacement = camera.position.clone().sub(control.target);
+            const spherical = new THREE.Spherical().setFromVector3(displacement);
+            const [theta, phi] = angles[event.key];
+            spherical.theta += theta;
+            spherical.phi += phi;
+            camera.position.copy(control.target).add(displacement.setFromSpherical(spherical.makeSafe()));
+            control.update();
+        } else if (event.key === '+' || event.key === '=') {
+            zoom(0.82);
+        } else if (event.key === '-') {
+            zoom(1 / 0.82);
+        } else if (event.key === 'Home') {
+            reset();
+        } else if (!adjustPose(event.key.toLowerCase())) {
+            return;
+        }
+        event.preventDefault();
+        requestRender();
+    }
 }

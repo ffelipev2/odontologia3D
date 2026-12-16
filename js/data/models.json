@@ -3,7 +3,7 @@
         {
             "id": "jaw",
             "name": "Mandíbula 1",
-            "path": "./modelos/1_mandibula_1/Yorik_Jaw.obj",
+            "path": "./modelos/web/mandibula-1.glb",
             "mtl": null,
             "scale": [1, 1, 1],
             "position": [-5.03, -5.24, -6.83],
@@ -15,14 +15,14 @@
         {
             "id": "jaw2",
             "name": "Mandíbula 2",
-            "path": "./modelos/2_mandibula_2/mandibula2.obj",
-            "mtl": "./modelos/2_mandibula_2/material.mtl",
+            "path": "./modelos/web/mandibula-2.glb",
+            "mtl": null,
             "scale": [100, 100, 100],
             "position": [2.17, -5.24, 12.57],
             "rotation": [0, 0.05, 0],
             "camera": [179.56, 58.22, 75.18],
             "target": [8.6, -23.4, 6.4],
-            "description": "Representación tridimensional de la mandíbula humana, utilizada en prácticas de odontología y anatomía facial."
+            "description": "Mandíbula humana con textura superficial para observar su forma y la disposición de las piezas dentales."
         },
         {
             "id": "skull",
@@ -47,7 +47,7 @@
             "rotation": [0, 0, 0],
             "camera": [21.4, 7.68, 22.76],
             "target": [0, 0, 0],
-            "description": "Modelo anatómico del ccuerpo humano humano, empleado para estudios craneofaciales y estructuras óseas del rostro."
+            "description": "Modelo general del cuerpo humano. Sirve para ubicar la cabeza y la región craneofacial en relación con el resto del cuerpo."
         },
         {
             "id": "tooth",
