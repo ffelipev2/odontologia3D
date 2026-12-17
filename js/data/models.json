@@ -27,6 +27,19 @@
             "description": "Mandíbula humana con textura superficial para observar su forma y la disposición de las piezas dentales."
         },
         {
+            "id": "third-molar-horizontal",
+            "name": "Tercer molar inferior con inclusión horizontal",
+            "category": "Anatomía dental",
+            "path": "./modelos/web/tercer-molar-inferior-horizontal.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [-3.2122, -43.0472, 1.43025],
+            "rotation": [0, 0, 0],
+            "camera": [0, 20, 120],
+            "target": [0, 0, 0],
+            "description": "Modelo tridimensional de un tercer molar inferior con inclusión horizontal para observar su orientación y su relación con las estructuras adyacentes."
+        },
+        {
             "id": "skull",
             "name": "Cráneo",
             "category": "Anatomía craneofacial",
