@@ -45,6 +45,117 @@ Cada modelo de `js/data/models.json` define su ruta, descripción y transformaci
 
 Para crear una anotación, entra en el modo de calibración, activa **Editar puntos** y toca o haz clic en una estructura de la superficie. **Copiar JSON del punto** devuelve `position` en coordenadas locales de la raíz del modelo. Añade ese campo a una entrada con `id` único, `title` y `description` en el arreglo `annotations` del modelo.
 
+## Reducir el peso de otros modelos GLB
+
+El procedimiento utilizado combina simplificación de la malla, reducción de texturas, cuantización y compresión Meshopt. Un archivo ya comprimido con Meshopt puede seguir siendo pesado si conserva millones de triángulos o texturas grandes. La complejidad visual por sí sola no determina el tamaño: también influyen el número de vértices, las costuras UV, la precisión de los atributos y los mapas de textura.
+
+### Herramientas y preparación
+
+Se utilizó Node.js con `meshoptimizer@0.20.0` para la geometría y Python con Pillow para las imágenes. El visor ya incluye un decodificador compatible en `vendor/three/addons/libs/meshopt_decoder.module.js`; no hay que instalar herramientas de optimización en el sitio publicado.
+
+Para preparar una carpeta de trabajo independiente del visor:
+
+```powershell
+mkdir work/optimizar-modelo
+cd work/optimizar-modelo
+npm install --ignore-scripts --save-exact meshoptimizer@0.20.0
+py -m pip install Pillow
+```
+
+Conservar siempre el GLB fuente y generar otro archivo, por ejemplo `modelo-web.glb`. Trabajar desde la fuente evita acumular pérdidas por simplificaciones o recodificaciones sucesivas. Registrar el peso, hash SHA-256, triángulos, vértices, dimensiones de las texturas y transformaciones iniciales. Guardar también una captura del modelo en el visor para comparar el resultado con el mismo encuadre y luz.
+
+### 1. Inspeccionar y decodificar
+
+Leer el JSON y el bloque binario del GLB. Si un `bufferView` usa `EXT_meshopt_compression`, decodificarlo antes de simplificar; no interpretar los bytes comprimidos como posiciones o índices. Identificar qué parte del peso corresponde a la geometría y cuál a las imágenes integradas.
+
+En el caso de la mandíbula lisa había una malla con una primitiva, índices `Uint32` y atributos `Float32` de posición, normal y UV. Para otros archivos, adaptar el procesamiento a todas sus mallas, primitivas, materiales, tipos de accessor y posibles atributos adicionales. Un modelo con animación, skinning o morph targets necesita conservar también esos datos; el fragmento siguiente solo muestra el caso estático utilizado aquí.
+
+### 2. Simplificar conservando los bordes
+
+Se partió de un objetivo de unos **400.000 triángulos**, comparable al de otros modelos del catálogo. Es una referencia inicial: aumentar el presupuesto si desaparecen detalles pequeños, cambian los contornos o se deterioran los cortes y las zonas de fractura.
+
+Fragmento central, después de extraer y decodificar los arrays del GLB:
+
+```js
+import { MeshoptSimplifier, MeshoptEncoder } from 'meshoptimizer';
+
+await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready]);
+
+// indices: Uint32Array; positions: Float32Array con XYZ consecutivos.
+const [webIndices, relativeError] = MeshoptSimplifier.simplify(
+    indices,
+    positions,
+    3,                 // Componentes por posición.
+    400_000 * 3,       // El objetivo se expresa en índices, no en triángulos.
+    0.001,             // Límite de error geométrico relativo estimado: 0,1 %.
+    ['LockBorder']     // Bloquear los bordes abiertos de la malla.
+);
+
+const [remap, vertexCount] = MeshoptEncoder.reorderMesh(webIndices, true, true);
+```
+
+El algoritmo puede terminar con una cantidad distinta del objetivo para respetar el límite de error y los bordes. `relativeError` es una estimación del simplificador respecto de la extensión del modelo, no una medida clínica ni una garantía de equivalencia visual de las texturas.
+
+`reorderMesh` modifica los índices y devuelve el mapeo de vértices anteriores a nuevos. Aplicar **el mismo mapeo a todos los atributos**, descartando los vértices no utilizados: posiciones, normales, UV y cualquier atributo adicional. Reordenar solo las posiciones desalinearía las texturas o el sombreado. En esta mandíbula se conservaron las normales de la versión lisa en los vértices retenidos, sin recalcularlas.
+
+### 3. Reducir las texturas
+
+Las tres imágenes de 4096 × 4096 px se redujeron a **2048 × 2048 px**, con filtro Lanczos, JPEG de calidad **95**, `subsampling=0` y `optimize=True`. Se conservaron sus usos de color, normales y metalicidad/rugosidad, junto con las referencias de los materiales.
+
+Ejemplo para una imagen ya extraída del GLB:
+
+```python
+from PIL import Image
+
+with Image.open('textura-original.jpg') as image:
+    image = image.resize((2048, 2048), Image.Resampling.LANCZOS)
+    image.save('textura-web.jpg', quality=95, subsampling=0, optimize=True)
+```
+
+Ese tamaño cuadrado corresponde a las imágenes de este modelo. En otros modelos, mantener la proporción y limitar el lado mayor; no ampliar texturas que ya sean pequeñas. JPEG no conserva transparencia: mantener un formato con canal alfa cuando el material lo necesite. En mapas de normales y otros mapas de datos, conservar la convención y el tratamiento de color que espera el material y revisar el resultado ampliado. Si se pierde detalle visible, conservar mayor resolución o usar compresión sin pérdida para ese mapa.
+
+### 4. Cuantizar y comprimir la geometría
+
+Después de simplificar y reordenar, se redujo la precisión con `MeshoptEncoder.encodeFilterExp`, en modo `SharedComponent`, antes de comprimir los buffers:
+
+| Atributo | Precisión del filtro exponencial |
+| --- | --- |
+| Posiciones (`POSITION`) | 18 bits |
+| Normales (`NORMAL`) | 14 bits |
+| Coordenadas UV (`TEXCOORD_0`) | 16 bits |
+
+Los accessors siguen exponiendo valores `Float32`; estos parámetros controlan la precisión del filtro, no cambian su `componentType`. Comprimir con `encodeGltfBuffer`: modo `ATTRIBUTES` y filtro declarado `EXPONENTIAL` para esos atributos, y modo `TRIANGLES` sin filtro para los índices. El GLB declara `EXT_meshopt_compression`, que el cargador actual ya decodifica.
+
+Al reconstruir el archivo hay que actualizar los recuentos de accessors, los mínimos y máximos de posición a partir de los valores finales decodificados, los tamaños y offsets de los buffers y la alineación a cuatro bytes. Conservar las relaciones entre materiales, texturas y mallas, así como las transformaciones de los nodos. Decodificar el resultado con el mismo decodificador del visor para comprobar que se puede leer correctamente.
+
+Meshopt comprime los datos finales; la simplificación, el cambio de resolución y la cuantización son pasos **con pérdida controlada**. No describir el proceso completo como «sin pérdida».
+
+### 5. Verificar calidad y recuperar los hotspots
+
+Comparar fuente y versión web con la misma cámara, escala, iluminación y nivel de zoom. Revisar contornos, dientes, cortes, fragmentos pequeños, texturas y suavizado desde varias orientaciones. Probar también en una pantalla móvil. Si hay diferencias que perjudican el uso educativo, aumentar el presupuesto de triángulos, la precisión o la resolución del mapa afectado y volver a generar desde la fuente.
+
+Después de cambiar la superficie, los hotspots antiguos pueden quedar dentro del hueso y desaparecer por la detección de oclusión. Abrir `?calibracion=1`, activar **Editar puntos** y seleccionar cada estructura sobre el GLB final. Copiar sus coordenadas locales al arreglo `annotations` del modelo en `js/data/models.json`, conservando sus identificadores, títulos y descripciones cuando sigan siendo adecuados. Comprobar cada ficha, la separación de los puntos y su oclusión al girar y acercar.
+
+Publicar el recurso con un nombre nuevo, actualizar únicamente su `path` en el catálogo y recargar el visor evitando la caché anterior. No aplicar las coordenadas ni las configuraciones de otra mandíbula al modelo nuevo.
+
+### Resultado de referencia
+
+| Medida | Mandíbula lisa de entrada | Versión web |
+| --- | --- | --- |
+| Tamaño | 39.219.356 bytes (39,22 MB) | 6.144.840 bytes (6,14 MB) |
+| Triángulos | 1.997.642 | 399.990 |
+| Vértices | 1.124.077 | 290.676 |
+| Tres texturas integradas | 4096 × 4096 px | 2048 × 2048 px |
+
+La reducción fue del **84,33 %**. El error relativo estimado de simplificación fue `0.000149504` (aproximadamente **0,015 %**), inferior al límite solicitado de `0.001`. El error máximo adicional por cuantización de posiciones fue `0.0000038147` en unidades locales. Estos resultados corresponden a esta entrada y no garantizan el mismo peso o calidad en otros modelos.
+
+[El informe de optimización](docs/ballistic-optimization.json) registra parámetros, errores, tamaños y hashes. Las [pruebas del modelo](tests/ballistic-model.test.mjs) comprueban la integridad del GLB, sus buffers decodificados, el presupuesto de tamaño y la distancia de los cinco anclajes a la superficie. Para otros modelos, adaptar las comprobaciones a su recurso y configuración; estas pruebas específicas no los validan automáticamente.
+
+```powershell
+node --test tests/catalog.test.mjs tests/ballistic-model.test.mjs
+```
+
+
 ## Modelos y dependencias
 
 - `modelos/web/mandibula-1.glb` y `modelos/web/mandibula-2.glb` se conservan como entradas ocultas del catálogo. Los OBJ originales siguen en sus respectivas carpetas.
