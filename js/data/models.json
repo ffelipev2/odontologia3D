@@ -100,22 +100,32 @@
                 0,
                 0
             ],
-            "description": "Modelo didáctico de una mandíbula con una línea de fractura reducida, una placa de osteosíntesis y tornillos de fijación. Permite explorar la relación entre el hueso y los elementos de fijación desde distintos ángulos. Selecciona los hotspots para identificar la placa, cada tornillo y la línea de fractura.",
+            "description": "Representación educativa simplificada de una mandíbula con una línea de fractura, una placa de osteosíntesis y tornillos de fijación. Selecciona los cinco hotspots para identificar el trazo de fractura, la placa, los tornillos, el cuerpo y la rama mandibular.",
             "annotations": [
                 {
-                    "id": "placa-osteosintesis",
-                    "title": "Placa de osteosíntesis",
-                    "description": "Elemento metálico alargado situado sobre la superficie de la mandíbula. En este modelo cruza la línea de fractura y presenta cuatro puntos de fijación con tornillos.",
+                    "id": "trazo-fractura",
+                    "title": "Trazo de fractura",
+                    "description": "Representa la interrupción de la continuidad del hueso mandibular a nivel del ángulo.",
                     "position": [
-                        0.7152707,
-                        -0.2408605,
-                        -0.1126843
+                        0.7339991,
+                        -0.394172,
+                        -0.2498267
                     ]
                 },
                 {
-                    "id": "tornillo-fijacion-1",
-                    "title": "Tornillo de fijación 1",
-                    "description": "Cabeza del tornillo 1 de los cuatro representados en el modelo. Se encuentra en uno de los orificios de la placa de osteosíntesis.",
+                    "id": "placa-osteosintesis",
+                    "title": "Placa de osteosíntesis",
+                    "description": "Dispositivo metálico que proporciona estabilidad a los fragmentos óseos y favorece su consolidación.",
+                    "position": [
+                        0.7147425,
+                        -0.2387709,
+                        -0.1045467
+                    ]
+                },
+                {
+                    "id": "tornillos-fijacion",
+                    "title": "Tornillos de fijación",
+                    "description": "Permiten anclar la placa al hueso y mantener la estabilidad de la osteosíntesis.",
                     "position": [
                         0.6925351,
                         -0.3169693,
@@ -123,43 +133,23 @@
                     ]
                 },
                 {
-                    "id": "tornillo-fijacion-2",
-                    "title": "Tornillo de fijación 2",
-                    "description": "Cabeza del tornillo 2 de los cuatro representados en el modelo. Se encuentra en uno de los orificios de la placa de osteosíntesis.",
+                    "id": "cuerpo-mandibular",
+                    "title": "Cuerpo mandibular",
+                    "description": "Porción horizontal de la mandíbula que contiene los dientes inferiores y participa en la masticación.",
                     "position": [
-                        0.7220538,
-                        -0.2670951,
-                        0.0220802
+                        0.4637624,
+                        -0.4356667,
+                        0.5060459
                     ]
                 },
                 {
-                    "id": "tornillo-fijacion-3",
-                    "title": "Tornillo de fijación 3",
-                    "description": "Cabeza del tornillo 3 de los cuatro representados en el modelo. Se encuentra en uno de los orificios de la placa de osteosíntesis.",
+                    "id": "rama-mandibular",
+                    "title": "Rama mandibular",
+                    "description": "Porción ascendente de la mandíbula que conecta el cuerpo mandibular con la región articular.",
                     "position": [
-                        0.7540122,
-                        -0.1926412,
-                        -0.1853066
-                    ]
-                },
-                {
-                    "id": "tornillo-fijacion-4",
-                    "title": "Tornillo de fijación 4",
-                    "description": "Cabeza del tornillo 4 de los cuatro representados en el modelo. Se encuentra en uno de los orificios de la placa de osteosíntesis.",
-                    "position": [
-                        0.7822012,
-                        -0.1531153,
-                        -0.3050693
-                    ]
-                },
-                {
-                    "id": "linea-fractura",
-                    "title": "Línea de fractura",
-                    "description": "Trazo oscuro que representa el recorrido de la fractura en la superficie mandibular. La placa de osteosíntesis cruza este trazo en el modelo.",
-                    "position": [
-                        0.6690019,
-                        -0.1215941,
-                        -0.0309903
+                        0.7997719,
+                        0.2823528,
+                        -0.376722
                     ]
                 }
             ]
