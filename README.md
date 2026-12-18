@@ -19,7 +19,7 @@ El sitio se puede publicar en un alojamiento estático. El servidor debe ofrecer
 - En teléfonos, usa **Cambiar modelo** e **Información** en la barra inferior. Los controles de cámara quedan en el lateral derecho y la guía de ejes gira con la vista. Puedes cerrar el panel desde su botón, tocando fuera o con **Escape**.
 - Si falla una carga, el visor conserva el último modelo visible y ofrece **Reintentar**. Puedes elegir otro modelo durante una descarga.
 - Al volver a un modelo en la misma pestaña se recuperan la orientación, el zoom y la posición de la vista. **Recentrar vista** devuelve la cámara al encuadre inicial.
-- En **Mandíbula 1**, **Implante dental en corte** y **Tercer molar inferior con inclusión horizontal**, selecciona un marcador turquesa para leer su ficha. **Anotaciones** muestra u oculta los puntos. Los marcadores desaparecen si la geometría los tapa al girar la vista.
+- En **Mandíbula 1**, **Implante dental en corte**, **Tercer molar inferior con inclusión horizontal** y **Molar en corte longitudinal**, selecciona un marcador turquesa para leer su ficha. **Anotaciones** muestra u oculta los puntos. Los marcadores desaparecen si la geometría los tapa al girar la vista.
 
 ## Calibración
 
@@ -34,7 +34,7 @@ Para crear una anotación, entra en el modo de calibración, activa **Editar pun
 - `modelos/web/mandibula-1.glb` y `modelos/web/mandibula-2.glb` se conservan como entradas ocultas del catálogo. Los OBJ originales siguen en sus respectivas carpetas.
 - `modelos/web/mandibula-3.glb` aparece como **Mandíbula 1** y es el modelo inicial del visor. Ocupa 3,55 MB e incluye 398.836 triángulos comprimidos con Meshopt. Los mapas de color, normales y metalicidad/rugosidad van integrados en el GLB a 2048 px.
 - `modelos/web/tercer-molar-inferior-horizontal.glb` pesa 11,19 MB, contiene 399.432 triángulos comprimidos con Meshopt y lleva integradas las texturas de color, normales y metalicidad/rugosidad a 2048 px. El visor abre el corte lateral y muestra ocho anotaciones calibradas para esta versión. El ZIP de la versión inicial, `20261218025104_fa6f9397.zip`, se conserva en Descargas.
-- `modelos/web/molar-corte-longitudinal.glb` se generó desde `20261218031934_182829ea.zip`. Pesa 4,12 MB y contiene 397.112 triángulos comprimidos con Meshopt. Lleva texturas integradas de hasta 1536 px y abre con el corte orientado hacia la cámara.
+- `modelos/web/molar-corte-longitudinal.glb` se generó desde `20261218031934_182829ea.zip`. Pesa 4,12 MB y contiene 397.112 triángulos comprimidos con Meshopt. Lleva texturas integradas de hasta 1536 px y abre con el corte orientado hacia la cámara. Incluye ocho anotaciones sobre el esmalte, la dentina, la cámara pulpar, el conducto radicular, la corona, la raíz, la furcación y el ápice. Sus coordenadas locales se obtuvieron seleccionando la superficie del modelo mediante el editor de puntos.
 - `modelos/web/implante-dental-corte.glb` se generó desde `20261218095932_cdeaeac0.zip`. Pesa 5,36 MB y contiene 398.238 triángulos comprimidos con Meshopt y texturas integradas de hasta 1536 px. La vista inicial muestra el implante y los dientes vecinos en corte frontal.
 - `vendor/three/` contiene Three.js r160 y los módulos que usa el visor. La licencia incluida acompaña a la dependencia.
 - `vendor/three-mesh-bvh/` contiene three-mesh-bvh 0.7.8 y su licencia MIT. Acelera la detección de oclusión y la selección de puntos sobre la superficie.

@@ -194,7 +194,57 @@
             "rotation": [0, 0, 0],
             "camera": [0, 15, 120],
             "target": [0, 0, 0],
-            "description": "Modelo didáctico de un molar seccionado. La vista inicial permite distinguir la corona, las raíces y el interior del diente."
+            "description": "Modelo didáctico de un molar seccionado. La vista inicial permite distinguir la corona, las raíces y el interior del diente.",
+            "annotations": [
+                {
+                    "id": "esmalte-dental",
+                    "title": "Esmalte dental",
+                    "description": "Tejido altamente mineralizado que protege la corona dental frente al desgaste y las agresiones externas.",
+                    "position": [-0.2250874, 0.9720602, 0.2214704]
+                },
+                {
+                    "id": "dentina",
+                    "title": "Dentina",
+                    "description": "Tejido mineralizado que constituye la mayor parte del diente y protege la pulpa dental.",
+                    "position": [0.203578, 0.85756, 0.1840953]
+                },
+                {
+                    "id": "camara-pulpar",
+                    "title": "Cámara pulpar",
+                    "description": "Espacio que contiene la pulpa dental, constituida por tejido conectivo, vasos sanguíneos y nervios.",
+                    "position": [-0.0008905, 0.7617046, 0.0924313]
+                },
+                {
+                    "id": "conducto-radicular",
+                    "title": "Conducto radicular",
+                    "description": "Conducto que contiene tejido pulpar y comunica la cámara pulpar con la región apical.",
+                    "position": [-0.1732056, 0.4055802, 0.0375555]
+                },
+                {
+                    "id": "corona-dental",
+                    "title": "Corona dental",
+                    "description": "Parte del diente que participa en la trituración de los alimentos.",
+                    "position": [0.1553924, 1.0245872, 0.2348869]
+                },
+                {
+                    "id": "raiz-dental",
+                    "title": "Raíz dental",
+                    "description": "Porción del diente que permite su anclaje al hueso alveolar.",
+                    "position": [0.2470884, 0.4709186, 0.0701181]
+                },
+                {
+                    "id": "furcacion-radicular",
+                    "title": "Furcación radicular",
+                    "description": "Zona anatómica en la que el tronco radicular se divide en dos o más raíces.",
+                    "position": [0.0019065, 0.5493741, 0.0914517]
+                },
+                {
+                    "id": "apice-radicular",
+                    "title": "Ápice radicular",
+                    "description": "Región terminal de la raíz dental, próxima al foramen apical.",
+                    "position": [0.1331298, 0.0458568, -0.0371432]
+                }
+            ]
         },
         {
             "id": "skull",
