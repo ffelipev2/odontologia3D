@@ -1,0 +1,67 @@
+{
+  "sourceBytes": 65768920,
+  "sourceSha256": "fb4634587964e32ffb1f947ee015ee708816502331793fcaed2ba525e3577c94",
+  "vertexAttributesBitIdenticalUnderPermutation": true,
+  "orientedTrianglesIdentical": true,
+  "sourceTriangleHash": "1030696ff81bd4f8dc54348d7d6d4fd2e6c605e8dba84c7783d5fb08ac1cdf08",
+  "geometry": [
+    {
+      "view": 0,
+      "originalBytes": 23971704,
+      "compressedBytes": 2284721,
+      "sourceSha256": "fd646df59d5763ac56c99d61ecbb8f14ae420b7f324b9ab873d9f50a6ac557cd",
+      "sha256": "7551fca07d5954f20f4d97e3050f08593712980a576bfac6daf17edc14df8f08",
+      "mode": "TRIANGLES"
+    },
+    {
+      "view": 1,
+      "originalBytes": 13488924,
+      "compressedBytes": 8270476,
+      "sourceSha256": "694993b2a66ced045803281981f6c58f2792ae890cef8283e1109bb5c1abaf86",
+      "sha256": "a493c72a1cc8264bd342908b26b87586ac718c228def7094ff77f36694085d11",
+      "mode": "ATTRIBUTES"
+    },
+    {
+      "view": 2,
+      "originalBytes": 8992616,
+      "compressedBytes": 5293864,
+      "sourceSha256": "8b4289be3f6202a4414e13cbeaa4e08743e546649f9c67cacd5650cc1a2f2e0f",
+      "sha256": "5e105339a46e7cb376d95abcf38069c51d577af4d14a4056f7202524ffde38c7",
+      "mode": "ATTRIBUTES"
+    },
+    {
+      "view": 3,
+      "originalBytes": 13488924,
+      "compressedBytes": 10612588,
+      "sourceSha256": "9f74ac7d2013d845c741b0d4eda03cee80f67181387765845ea81bc222fc8a2e",
+      "sha256": "f2929e7c46a612e06a0eb764ddc2ff2f5aca6c9051d6abda431a54833c279412",
+      "mode": "ATTRIBUTES"
+    }
+  ],
+  "textures": [
+    {
+      "view": 4,
+      "bytes": 3385674,
+      "sha256": "384df8ebe93d0e6037c8d6160ee9835f4a976fd781680e178fca4c9b2e04b448"
+    },
+    {
+      "view": 5,
+      "bytes": 1123441,
+      "sha256": "1142a8c0b8bbb64476bbcfa646a70300137b97b38d1bdbfdb6b818d0bf24340d"
+    },
+    {
+      "view": 6,
+      "bytes": 1315530,
+      "sha256": "320ea642528ef31904366ce5b9bbcf070a7c87e9d92cfdc859e346686a4abebf"
+    }
+  ],
+  "optimizedBytes": 32289196,
+  "optimizedSha256": "c1689f39cc07efba164648250b59af0a676739784e40013626c9ea1add81d806",
+  "reductionPercent": 50.91,
+  "vertexCount": 1124077,
+  "triangleCount": 1997642,
+  "compression": "EXT_meshopt_compression",
+  "encoder": "meshoptimizer 0.20.0",
+  "quantization": false,
+  "simplification": false
+}

@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { open, readFile, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { MeshoptDecoder } from '../vendor/three/addons/libs/meshopt_decoder.module.js';
 
 const data = JSON.parse(await readFile(new URL('../js/data/models.json', import.meta.url), 'utf8'));
 const model = data.models.find(item => item.id === 'bilateral-comminuted-mandibular-fracture-ballistic');
@@ -54,4 +56,34 @@ test('el recurso es un GLB completo y todos los puntos quedan dentro de su geome
     } finally {
         await file.close();
     }
+});
+
+test('la versión web conserva todos los buffers verificados y las texturas originales', async () => {
+    const metrics = JSON.parse(await readFile(new URL('../docs/ballistic-optimization.json', import.meta.url), 'utf8'));
+    const asset = await readFile(new URL('../' + model.path, import.meta.url));
+    const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+    assert.equal(asset.length, metrics.optimizedBytes);
+    assert.equal(hash(asset), metrics.optimizedSha256);
+    assert.ok(asset.length < metrics.sourceBytes * 0.5);
+    const jsonLength = asset.readUInt32LE(12);
+    const gltf = JSON.parse(asset.toString('utf8', 20, 20 + jsonLength));
+    const binary = asset.subarray(28 + jsonLength);
+    assert.ok(gltf.extensionsRequired.includes('EXT_meshopt_compression'));
+    await MeshoptDecoder.ready;
+    for (const expected of metrics.geometry) {
+        const view = gltf.bufferViews[expected.view];
+        const extension = view.extensions.EXT_meshopt_compression;
+        const decoded = new Uint8Array(view.byteLength);
+        MeshoptDecoder.decodeGltfBuffer(decoded, extension.count, extension.byteStride,
+            binary.subarray(extension.byteOffset, extension.byteOffset + extension.byteLength),
+            extension.mode, extension.filter);
+        assert.equal(hash(decoded), expected.sha256);
+    }
+    for (const expected of metrics.textures) {
+        const view = gltf.bufferViews[expected.view];
+        assert.equal(hash(binary.subarray(view.byteOffset, view.byteOffset + view.byteLength)), expected.sha256);
+    }
+    const primitive = gltf.meshes[0].primitives[0];
+    assert.equal(gltf.accessors[primitive.attributes.POSITION].count, metrics.vertexCount);
+    assert.equal(gltf.accessors[primitive.indices].count / 3, metrics.triangleCount);
 });

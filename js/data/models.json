@@ -191,7 +191,7 @@
             "id": "bilateral-comminuted-mandibular-fracture-ballistic",
             "name": "Fractura mandibular conminuta bilateral por proyectil balístico",
             "category": "Traumatología maxilofacial",
-            "path": "./modelos/web/fractura-mandibular-conminuta-bilateral-balistica.glb",
+            "path": "./modelos/web/fractura-mandibular-conminuta-bilateral-balistica-meshopt.glb",
             "mtl": null,
             "scale": [
                 100,
