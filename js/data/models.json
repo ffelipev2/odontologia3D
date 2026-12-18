@@ -191,7 +191,7 @@
             "id": "bilateral-comminuted-mandibular-fracture-ballistic",
             "name": "Fractura mandibular conminuta bilateral por proyectil balístico",
             "category": "Traumatología maxilofacial",
-            "path": "./modelos/web/fractura-mandibular-conminuta-bilateral-balistica-meshopt.glb",
+            "path": "./modelos/web/fractura-mandibular-conminuta-bilateral-balistica-web.glb",
             "mtl": null,
             "scale": [
                 100,
@@ -235,51 +235,31 @@
                     "id": "fractura-conminuta-derecha",
                     "title": "Fractura conminuta derecha",
                     "description": "Fragmentación del cuerpo y el ángulo mandibular derechos. Los segmentos óseos separados representan la interrupción de la continuidad del hueso en este modelo sintético.",
-                    "position": [
-                        -0.2058727,
-                        0.1672578,
-                        0.087288
-                    ]
+                    "position": [-0.2079113, 0.2068293, 0.0657729]
                 },
                 {
                     "id": "fractura-conminuta-izquierda",
                     "title": "Fractura conminuta izquierda",
                     "description": "Zona de fragmentación del cuerpo y el ángulo mandibular izquierdos, representada por varios segmentos óseos separados.",
-                    "position": [
-                        0.2709654,
-                        0.1837104,
-                        0.091241
-                    ]
+                    "position": [0.2645424, 0.1561396, 0.118314]
                 },
                 {
                     "id": "rama-mandibular-derecha-afectada",
                     "title": "Rama mandibular derecha afectada",
                     "description": "Porción ascendente derecha de la mandíbula, representada con interrupciones de su continuidad ósea. Se extiende desde la región del ángulo hacia la región articular.",
-                    "position": [
-                        -0.2095794,
-                        0.3499726,
-                        -0.0437426
-                    ]
+                    "position": [-0.2111236, 0.34971, -0.0429376]
                 },
                 {
                     "id": "fragmentos-oseos-desplazados",
                     "title": "Fragmentos óseos desplazados",
                     "description": "Porciones de hueso separadas de su posición de continuidad con la mandíbula. Permiten reconocer el desplazamiento de los fragmentos representados en este modelo.",
-                    "position": [
-                        -0.3060085,
-                        0.3846406,
-                        -0.0865578
-                    ]
+                    "position": [-0.3012513, 0.387507, -0.0853279]
                 },
                 {
                     "id": "segmento-anterior-mandibular",
                     "title": "Segmento anterior mandibular",
                     "description": "Región anterior del cuerpo mandibular, cercana a la sínfisis y a los dientes incisivos. Sirve de referencia para ubicar los lados derecho e izquierdo.",
-                    "position": [
-                        0.0472293,
-                        0.1066093,
-                        0.3223565
-                    ]
+                    "position": [0.0437682, 0.1072115, 0.323038]
                 }
             ]
         },

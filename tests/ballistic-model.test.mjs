@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { open, readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { Vector3, Triangle } from '../vendor/three/three.module.js';
 import { MeshoptDecoder } from '../vendor/three/addons/libs/meshopt_decoder.module.js';
 
 const data = JSON.parse(await readFile(new URL('../js/data/models.json', import.meta.url), 'utf8'));
@@ -58,18 +59,23 @@ test('el recurso es un GLB completo y todos los puntos quedan dentro de su geome
     }
 });
 
-test('la versión web conserva todos los buffers verificados y las texturas originales', async () => {
+test('la versión web cumple el presupuesto y sus buffers y texturas coinciden con el informe', async () => {
     const metrics = JSON.parse(await readFile(new URL('../docs/ballistic-optimization.json', import.meta.url), 'utf8'));
     const asset = await readFile(new URL('../' + model.path, import.meta.url));
     const hash = bytes => createHash('sha256').update(bytes).digest('hex');
     assert.equal(asset.length, metrics.optimizedBytes);
     assert.equal(hash(asset), metrics.optimizedSha256);
-    assert.ok(asset.length < metrics.sourceBytes * 0.5);
+    assert.ok(asset.length < 10_000_000);
+    assert.ok(asset.length < metrics.sourceBytes * 0.2);
+    assert.ok(metrics.triangleCount <= 400_000);
+    assert.ok(metrics.simplificationRelativeError <= 0.001);
+    assert.equal(metrics.borderLocked, true);
     const jsonLength = asset.readUInt32LE(12);
     const gltf = JSON.parse(asset.toString('utf8', 20, 20 + jsonLength));
     const binary = asset.subarray(28 + jsonLength);
     assert.ok(gltf.extensionsRequired.includes('EXT_meshopt_compression'));
     await MeshoptDecoder.ready;
+    const buffers = new Map();
     for (const expected of metrics.geometry) {
         const view = gltf.bufferViews[expected.view];
         const extension = view.extensions.EXT_meshopt_compression;
@@ -78,12 +84,34 @@ test('la versión web conserva todos los buffers verificados y las texturas orig
             binary.subarray(extension.byteOffset, extension.byteOffset + extension.byteLength),
             extension.mode, extension.filter);
         assert.equal(hash(decoded), expected.sha256);
+        buffers.set(expected.semantic, decoded);
     }
     for (const expected of metrics.textures) {
+        assert.equal(expected.width, 2048);
+        assert.equal(expected.height, 2048);
         const view = gltf.bufferViews[expected.view];
         assert.equal(hash(binary.subarray(view.byteOffset, view.byteOffset + view.byteLength)), expected.sha256);
     }
     const primitive = gltf.meshes[0].primitives[0];
     assert.equal(gltf.accessors[primitive.attributes.POSITION].count, metrics.vertexCount);
     assert.equal(gltf.accessors[primitive.indices].count / 3, metrics.triangleCount);
+    // Detect anchors buried by a future replacement of this GLB.
+    const indices = new Uint32Array(buffers.get('indices').buffer);
+    const positions = new Float32Array(buffers.get('POSITION').buffer);
+    assert.ok(positions.every(Number.isFinite));
+    assert.ok(indices.every(index => index < metrics.vertexCount));
+    const triangle = new Triangle(), closest = new Vector3();
+    for (const annotation of model.annotations) {
+        const point = new Vector3().fromArray(annotation.position);
+        let distance = Infinity;
+        for (let i = 0; i < indices.length; i += 3) {
+            triangle.a.fromArray(positions, indices[i] * 3);
+            triangle.b.fromArray(positions, indices[i + 1] * 3);
+            triangle.c.fromArray(positions, indices[i + 2] * 3);
+            triangle.closestPointToPoint(point, closest);
+            const candidate = point.distanceTo(closest);
+            if (Number.isFinite(candidate)) distance = Math.min(distance, candidate);
+        }
+        assert.ok(distance < 0.000001, `${annotation.title}: anchor off surface (${distance})`);
+    }
 });
