@@ -50,6 +50,27 @@
                 <canvas id="c" tabindex="0" aria-label="Modelo 3D interactivo"
                         aria-describedby="viewerHelp"></canvas>
                 <canvas id="orientation" width="152" height="152" aria-hidden="true" hidden></canvas>
+                <div class="annotation-controls">
+                    <button id="annotationsToggle" class="control annotation-toggle" type="button"
+                            aria-pressed="true" aria-controls="annotationMarkers" hidden>Anotaciones</button>
+                    <button id="annotationEdit" class="control" type="button" aria-pressed="false"
+                            aria-controls="annotationEditor" hidden>Editar puntos</button>
+                </div>
+                <div id="annotationMarkers" class="annotation-markers" role="group"
+                     aria-label="Anotaciones anatómicas" hidden></div>
+                <section id="annotationCard" class="annotation-card" role="dialog" aria-modal="false"
+                         aria-labelledby="annotationTitle" aria-describedby="annotationDescription" hidden>
+                    <h3 id="annotationTitle"></h3>
+                    <button id="annotationClose" class="control icon-control" type="button"
+                            aria-label="Cerrar anotación">×</button>
+                    <p id="annotationDescription"></p>
+                </section>
+                <section id="annotationEditor" class="annotation-editor" aria-label="Editar puntos de anotación" hidden>
+                    <p>Toca un punto de la superficie para obtener sus coordenadas locales.</p>
+                    <textarea id="annotationJson" aria-label="Coordenadas locales en JSON" readonly hidden></textarea>
+                    <button id="annotationCopy" class="control" type="button" hidden>Copiar JSON del punto</button>
+                    <div id="annotationCopyStatus" role="status"></div>
+                </section>
                 <div class="zoom-controls" role="group" aria-label="Controles de cámara">
                     <button id="zoomIn" class="control icon-control" type="button" aria-label="Acercar" disabled>+</button>
                     <button id="zoomOut" class="control icon-control" type="button" aria-label="Alejar" disabled>−</button>

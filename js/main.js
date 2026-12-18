@@ -5,6 +5,7 @@ import { orientationGuide } from './core/orientation.js';
 import { cameraBounds, fitDistance } from './core/framing.js';
 import { setupUI } from './core/ui.js';
 import { disposeObject } from './core/utils.js';
+import { setupAnnotations, validAnnotations } from './core/annotations.js';
 
 const poseAdjustments = {
     a: ['x', -0.2], d: ['x', 0.2],
@@ -19,6 +20,7 @@ async function readCatalog() {
     const { models } = await response.json();
     if (!Array.isArray(models) || !models.length || !models.every(model =>
         model && ['id', 'name', 'path'].every(key => typeof model[key] === 'string' && model[key].trim()) &&
+        (model.annotations === undefined || validAnnotations(model.annotations)) &&
         ['scale', 'position', 'rotation', 'camera', 'target'].every(key =>
             model[key] == null || (Array.isArray(model[key]) && model[key].length === 3 &&
                 model[key].every(Number.isFinite)))) ||
@@ -61,6 +63,7 @@ export async function init() {
     let fittedDistance = 1;
     const modelViews = new Map();
 
+    const annotations = setupAnnotations({ canvas, viewport, camera, calibration, requestRender });
     const ui = setupUI({ models, requestModel, reset, zoom, calibration, toggleCoords,
         copyCoords, formatCalibration, adjustPose, resetPose });
     const observeSize = new ResizeObserver(syncViewport);
@@ -71,12 +74,14 @@ export async function init() {
     canvas.addEventListener('webglcontextlost', event => {
         event.preventDefault();
         contextLost = true;
+        annotations.suspend(true);
         pending?.abort();
         pending = undefined;
         ui.showError('Se interrumpió el acceso a la GPU. Reintenta para recuperar el visor.', () => location.reload());
     });
     canvas.addEventListener('webglcontextrestored', () => {
         contextLost = false;
+        annotations.suspend(false);
         if (current) ui.showModel(current.model);
         else requestModel(models[0]);
         requestRender();
@@ -91,6 +96,7 @@ export async function init() {
             frame = 0;
             control.update();
             renderer.render(scene, camera);
+            annotations.update();
             if (current) drawOrientation(camera);
             if (coordsVisible && current) ui.updateCoords(coordinateValues());
         });
@@ -195,6 +201,7 @@ export async function init() {
                 return;
             }
             if (current) {
+                annotations.setModel(null);
                 modelViews.set(current.model.id, {
                     position: current.object.position.clone(),
                     rotation: current.object.rotation.clone(),
@@ -213,6 +220,7 @@ export async function init() {
             current = { model, object, sphere: null };
             scene.add(object);
             frameModel(saved);
+            annotations.setModel(object, model, current.sphere.radius);
             ui.showModel(model);
         } catch (error) {
             if (pending !== operation || operation.signal.aborted) return;

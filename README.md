@@ -19,12 +19,15 @@ El sitio se puede publicar en un alojamiento estático. El servidor debe ofrecer
 - En teléfonos, usa **Cambiar modelo** e **Información** en la barra inferior. Los controles de cámara quedan en el lateral derecho y la guía de ejes gira con la vista. Puedes cerrar el panel desde su botón, tocando fuera o con **Escape**.
 - Si falla una carga, el visor conserva el último modelo visible y ofrece **Reintentar**. Puedes elegir otro modelo durante una descarga.
 - Al volver a un modelo en la misma pestaña se recuperan la orientación, el zoom y la posición de la vista. **Recentrar vista** devuelve la cámara al encuadre inicial.
+- En **Implante dental en corte**, selecciona un marcador turquesa para leer su ficha. **Anotaciones** muestra u oculta los seis puntos. Los marcadores desaparecen si la geometría los tapa al girar la vista.
 
 ## Calibración
 
 Abre `index-test.html` o agrega `?calibracion=1` a la página principal. Activa **Ver coordenadas** en el catálogo y abre **Ajustar posición y giro** para usar los botones en pantalla. Con el visor enfocado también puedes usar **W/A/S/D/R/F** para mover el modelo y **Q/E** para girarlo. **Restaurar posición y giro** recupera los valores del catálogo. **Copiar JSON** incluye la posición, rotación, escala, cámara y objetivo.
 
 Cada modelo de `js/data/models.json` define su ruta, descripción y transformaciones. El encuadre automático usa sus dimensiones y la dirección de cámara configurada. Agrega `"framing": "manual"` junto a `camera` y `target` para conservar un encuadre calibrado. El visor admite GLB/glTF, OBJ con MTL opcional y STL.
+
+Para crear una anotación, entra en el modo de calibración, activa **Editar puntos** y toca o haz clic en una estructura de la superficie. **Copiar JSON del punto** devuelve `position` en coordenadas locales de la raíz del modelo. Añade ese campo a una entrada con `id` único, `title` y `description` en el arreglo `annotations` del modelo.
 
 ## Modelos y dependencias
 
@@ -33,4 +36,7 @@ Cada modelo de `js/data/models.json` define su ruta, descripción y transformaci
 - `modelos/web/molar-corte-longitudinal.glb` se generó desde `20261218031934_182829ea.zip`. Pesa 4,12 MB y contiene 397.112 triángulos comprimidos con Meshopt. Lleva texturas integradas de hasta 1536 px y abre con el corte orientado hacia la cámara.
 - `modelos/web/implante-dental-corte.glb` se generó desde `20261218095932_cdeaeac0.zip`. Pesa 5,36 MB y contiene 398.238 triángulos comprimidos con Meshopt y texturas integradas de hasta 1536 px. La vista inicial muestra el implante y los dientes vecinos en corte frontal.
 - `vendor/three/` contiene Three.js r160 y los módulos que usa el visor. La licencia incluida acompaña a la dependencia.
+- `vendor/three-mesh-bvh/` contiene three-mesh-bvh 0.7.8 y su licencia MIT. Acelera la detección de oclusión y la selección de puntos sobre la superficie.
 - `js/core/` separa la carga de modelos, la liberación de recursos y la interacción de la interfaz.
+
+Referencias para las anotaciones del implante y del hueso. [FDA](https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know) · [OpenStax](https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure).

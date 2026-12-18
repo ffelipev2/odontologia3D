@@ -103,7 +103,45 @@
             "rotation": [0, 0, 0],
             "camera": [0, 15, 120],
             "target": [0, 0, 0],
-            "description": "Modelo didáctico de un implante dental entre dos dientes. El corte muestra la corona, el tornillo del implante, la encía, el hueso y las raíces de los dientes vecinos."
+            "description": "Modelo didáctico de un implante dental entre dos dientes. El corte muestra la corona, el tornillo del implante, la encía, el hueso y las raíces de los dientes vecinos.",
+            "annotations": [
+                {
+                    "id": "corona-protesica",
+                    "title": "Corona protésica",
+                    "description": "Parte visible de la restauración. Reproduce la forma del diente y su superficie de masticación.",
+                    "position": [-0.0004801, 0.6411119, 0.1603516]
+                },
+                {
+                    "id": "pilar-protesico",
+                    "title": "Pilar protésico",
+                    "description": "Pieza de unión entre la corona y el cuerpo del implante. Atraviesa la encía y sirve de apoyo a la corona.",
+                    "position": [0.0034875, 0.4995506, 0.1078917]
+                },
+                {
+                    "id": "cuerpo-implante",
+                    "title": "Cuerpo del implante",
+                    "description": "Componente roscado que se aloja en el hueso y cumple la función de anclaje que tenía la raíz del diente.",
+                    "position": [0.0055717, 0.2951676, 0.1136825]
+                },
+                {
+                    "id": "encia",
+                    "title": "Encía",
+                    "description": "Tejido blando que recubre el hueso alveolar y rodea el cuello de los dientes y la zona donde emerge el pilar.",
+                    "position": [0.2689583, 0.4972949, 0.1534597]
+                },
+                {
+                    "id": "hueso-esponjoso",
+                    "title": "Hueso esponjoso",
+                    "description": "Parte interna del hueso, formada por una red de pequeñas placas y barras llamadas trabéculas. En el corte se reconoce por sus espacios porosos.",
+                    "position": [0.1238935, 0.1791547, 0.0875277]
+                },
+                {
+                    "id": "hueso-cortical",
+                    "title": "Hueso cortical",
+                    "description": "Capa externa, densa y compacta del hueso. En el corte se distingue como el borde que rodea el hueso esponjoso.",
+                    "position": [0.4335139, 0.1744989, 0.1402559]
+                }
+            ]
         }
     ]
 }
