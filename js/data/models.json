@@ -1,34 +1,8 @@
 {
     "models": [
         {
-            "id": "jaw",
-            "name": "Mandíbula 1",
-            "category": "Anatomía maxilofacial",
-            "path": "./modelos/web/mandibula-1.glb",
-            "mtl": null,
-            "scale": [1, 1, 1],
-            "position": [-5.03, -5.24, -6.83],
-            "rotation": [0, 0, 0],
-            "camera": [154.66, -38.62, 123.34],
-            "target": [0, 0, 0],
-            "description": "Representación tridimensional de la mandíbula humana, utilizada en prácticas de odontología y anatomía facial."
-        },
-        {
-            "id": "jaw2",
-            "name": "Mandíbula 2",
-            "category": "Anatomía maxilofacial",
-            "path": "./modelos/web/mandibula-2.glb",
-            "mtl": null,
-            "scale": [100, 100, 100],
-            "position": [2.17, -5.24, 12.57],
-            "rotation": [0, 0.05, 0],
-            "camera": [179.56, 58.22, 75.18],
-            "target": [8.6, -23.4, 6.4],
-            "description": "Mandíbula humana con textura superficial para observar su forma y la disposición de las piezas dentales."
-        },
-        {
             "id": "jaw3",
-            "name": "Mandíbula 3",
+            "name": "Mandíbula 1",
             "category": "Anatomía maxilofacial",
             "path": "./modelos/web/mandibula-3.glb",
             "mtl": null,
@@ -38,72 +12,6 @@
             "camera": [95, 38, 120],
             "target": [0, 0, 0],
             "description": "Modelo tridimensional de una mandíbula humana para explorar su forma y la disposición de los dientes."
-        },
-        {
-            "id": "third-molar-horizontal",
-            "name": "Tercer molar inferior con inclusión horizontal",
-            "category": "Anatomía dental",
-            "path": "./modelos/web/tercer-molar-inferior-horizontal.glb",
-            "mtl": null,
-            "scale": [100, 100, 100],
-            "position": [-3.2122, -43.0472, 1.43025],
-            "rotation": [0, 0, 0],
-            "camera": [0, 20, 120],
-            "target": [0, 0, 0],
-            "description": "Modelo tridimensional de un tercer molar inferior con inclusión horizontal para observar su orientación y su relación con las estructuras adyacentes."
-        },
-        {
-            "id": "skull",
-            "name": "Cráneo",
-            "category": "Anatomía craneofacial",
-            "path": "./modelos/3_skull/Skull.obj",
-            "mtl": "./modelos/3_skull/Skull.mtl",
-            "scale": [1, 1, 1],
-            "position": [3, 0.76, -11.01],
-            "rotation": [0, 0, 0],
-            "camera": [1.56, -57.66, 11.29],
-            "target": [1.65, -0.48, -2.64],
-            "description": "Modelo anatómico del cráneo humano, empleado para estudios craneofaciales y estructuras óseas del rostro."
-        },
-
-        {
-            "id": "human",
-            "name": "Humano",
-            "category": "Anatomía humana",
-            "path": "./modelos/human.obj",
-            "mtl": null,
-            "scale": [1, 1, 1],
-            "position": [0, -9.50, 0],
-            "rotation": [0, 0, 0],
-            "camera": [21.4, 7.68, 22.76],
-            "target": [0, 0, 0],
-            "description": "Modelo general del cuerpo humano. Sirve para ubicar la cabeza y la región craneofacial en relación con el resto del cuerpo."
-        },
-        {
-            "id": "tooth",
-            "name": "Diente",
-            "category": "Anatomía dental",
-            "path": "./modelos/tooth.stl",
-            "mtl": null,
-            "scale": [0.0015, 0.0015, 0.0015],
-            "position": [5.4, 0, 5.4],
-            "rotation": [0, 0, 0],
-            "camera": [4.49, -21.95, 17.04],
-            "target": [6.39, 2.25, 7.29],
-            "description": "Modelo STL de un diente humano."
-        },
-        {
-            "id": "molar-longitudinal-section",
-            "name": "Molar en corte longitudinal",
-            "category": "Anatomía dental",
-            "path": "./modelos/web/molar-corte-longitudinal.glb",
-            "mtl": null,
-            "scale": [100, 100, 100],
-            "position": [-0.65635, -56.36365, -2.58285],
-            "rotation": [0, 0, 0],
-            "camera": [0, 15, 120],
-            "target": [0, 0, 0],
-            "description": "Modelo didáctico de un molar seccionado. La vista inicial permite distinguir la corona, las raíces y el interior del diente."
         },
         {
             "id": "dental-implant-section",
@@ -155,6 +63,99 @@
                     "position": [0.4335139, 0.1744989, 0.1402559]
                 }
             ]
+        },
+        {
+            "id": "third-molar-horizontal",
+            "name": "Tercer molar inferior con inclusión horizontal",
+            "category": "Anatomía dental",
+            "path": "./modelos/web/tercer-molar-inferior-horizontal.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [-3.2122, -43.0472, 1.43025],
+            "rotation": [0, 0, 0],
+            "camera": [0, 20, 120],
+            "target": [0, 0, 0],
+            "description": "Modelo tridimensional de un tercer molar inferior con inclusión horizontal para observar su orientación y su relación con las estructuras adyacentes."
+        },
+        {
+            "id": "molar-longitudinal-section",
+            "name": "Molar en corte longitudinal",
+            "category": "Anatomía dental",
+            "path": "./modelos/web/molar-corte-longitudinal.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [-0.65635, -56.36365, -2.58285],
+            "rotation": [0, 0, 0],
+            "camera": [0, 15, 120],
+            "target": [0, 0, 0],
+            "description": "Modelo didáctico de un molar seccionado. La vista inicial permite distinguir la corona, las raíces y el interior del diente."
+        },
+        {
+            "id": "skull",
+            "name": "Cráneo",
+            "category": "Anatomía craneofacial",
+            "path": "./modelos/3_skull/Skull.obj",
+            "mtl": "./modelos/3_skull/Skull.mtl",
+            "scale": [1, 1, 1],
+            "position": [3, 0.76, -11.01],
+            "rotation": [0, 0, 0],
+            "camera": [1.56, -57.66, 11.29],
+            "target": [1.65, -0.48, -2.64],
+            "description": "Modelo anatómico del cráneo humano, empleado para estudios craneofaciales y estructuras óseas del rostro."
+        },
+        {
+            "id": "human",
+            "name": "Humano",
+            "category": "Anatomía humana",
+            "path": "./modelos/human.obj",
+            "mtl": null,
+            "scale": [1, 1, 1],
+            "position": [0, -9.50, 0],
+            "rotation": [0, 0, 0],
+            "camera": [21.4, 7.68, 22.76],
+            "target": [0, 0, 0],
+            "description": "Modelo general del cuerpo humano. Sirve para ubicar la cabeza y la región craneofacial en relación con el resto del cuerpo."
+        },
+        {
+            "id": "tooth",
+            "name": "Diente",
+            "category": "Anatomía dental",
+            "path": "./modelos/tooth.stl",
+            "mtl": null,
+            "scale": [0.0015, 0.0015, 0.0015],
+            "position": [5.4, 0, 5.4],
+            "rotation": [0, 0, 0],
+            "camera": [4.49, -21.95, 17.04],
+            "target": [6.39, 2.25, 7.29],
+            "description": "Modelo STL de un diente humano."
+        },
+        {
+            "id": "jaw",
+            "hidden": true,
+            "name": "Mandíbula 1",
+            "category": "Anatomía maxilofacial",
+            "path": "./modelos/web/mandibula-1.glb",
+            "mtl": null,
+            "scale": [1, 1, 1],
+            "position": [-5.03, -5.24, -6.83],
+            "rotation": [0, 0, 0],
+            "camera": [154.66, -38.62, 123.34],
+            "target": [0, 0, 0],
+            "description": "Representación tridimensional de la mandíbula humana, utilizada en prácticas de odontología y anatomía facial."
+        },
+        {
+            "id": "jaw2",
+            "hidden": true,
+            "name": "Mandíbula 2",
+            "category": "Anatomía maxilofacial",
+            "path": "./modelos/web/mandibula-2.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [2.17, -5.24, 12.57],
+            "rotation": [0, 0.05, 0],
+            "camera": [179.56, 58.22, 75.18],
+            "target": [8.6, -23.4, 6.4],
+            "description": "Mandíbula humana con textura superficial para observar su forma y la disposición de las piezas dentales."
         }
     ]
 }

@@ -20,6 +20,7 @@ async function readCatalog() {
     const { models } = await response.json();
     if (!Array.isArray(models) || !models.length || !models.every(model =>
         model && ['id', 'name', 'path'].every(key => typeof model[key] === 'string' && model[key].trim()) &&
+        (model.hidden === undefined || typeof model.hidden === 'boolean') &&
         (model.annotations === undefined || validAnnotations(model.annotations)) &&
         ['scale', 'position', 'rotation', 'camera', 'target'].every(key =>
             model[key] == null || (Array.isArray(model[key]) && model[key].length === 3 &&
@@ -27,7 +28,9 @@ async function readCatalog() {
         new Set(models.map(model => model.id)).size !== models.length) {
         throw new Error('El catálogo de modelos no es válido.');
     }
-    return models;
+    const visibleModels = models.filter(model => !model.hidden);
+    if (!visibleModels.length) throw new Error('El catálogo no tiene modelos visibles.');
+    return visibleModels;
 }
 
 export async function init() {

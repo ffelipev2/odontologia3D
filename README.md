@@ -25,14 +25,14 @@ El sitio se puede publicar en un alojamiento estático. El servidor debe ofrecer
 
 Abre `index-test.html` o agrega `?calibracion=1` a la página principal. Activa **Ver coordenadas** en el catálogo y abre **Ajustar posición y giro** para usar los botones en pantalla. Con el visor enfocado también puedes usar **W/A/S/D/R/F** para mover el modelo y **Q/E** para girarlo. **Restaurar posición y giro** recupera los valores del catálogo. **Copiar JSON** incluye la posición, rotación, escala, cámara y objetivo.
 
-Cada modelo de `js/data/models.json` define su ruta, descripción y transformaciones. El encuadre automático usa sus dimensiones y la dirección de cámara configurada. Agrega `"framing": "manual"` junto a `camera` y `target` para conservar un encuadre calibrado. El visor admite GLB/glTF, OBJ con MTL opcional y STL.
+Cada modelo de `js/data/models.json` define su ruta, descripción y transformaciones. El visor muestra las entradas en el orden del catálogo y abre la primera visible. Usa `"hidden": true` para retirar una entrada del menú. El encuadre automático usa las dimensiones del modelo y la dirección de cámara configurada. Agrega `"framing": "manual"` junto a `camera` y `target` para conservar un encuadre calibrado. El visor admite GLB/glTF, OBJ con MTL opcional y STL.
 
 Para crear una anotación, entra en el modo de calibración, activa **Editar puntos** y toca o haz clic en una estructura de la superficie. **Copiar JSON del punto** devuelve `position` en coordenadas locales de la raíz del modelo. Añade ese campo a una entrada con `id` único, `title` y `description` en el arreglo `annotations` del modelo.
 
 ## Modelos y dependencias
 
-- Las versiones GLB de Mandíbula 1 y Mandíbula 2 en `modelos/web/` usan geometría simplificada y compresión Meshopt. Las texturas de Mandíbula 2 se redujeron para su uso en el navegador. Los OBJ originales siguen en sus respectivas carpetas.
-- `modelos/web/mandibula-3.glb` ocupa 3,55 MB e incluye 398.836 triángulos comprimidos con Meshopt. Los mapas de color, normales y metalicidad/rugosidad van integrados en el GLB a 2048 px.
+- `modelos/web/mandibula-1.glb` y `modelos/web/mandibula-2.glb` se conservan como entradas ocultas del catálogo. Los OBJ originales siguen en sus respectivas carpetas.
+- `modelos/web/mandibula-3.glb` aparece como **Mandíbula 1** y es el modelo inicial del visor. Ocupa 3,55 MB e incluye 398.836 triángulos comprimidos con Meshopt. Los mapas de color, normales y metalicidad/rugosidad van integrados en el GLB a 2048 px.
 - `modelos/web/tercer-molar-inferior-horizontal.glb` incorpora el modelo del archivo `20261218025104_fa6f9397.zip` (OBJ `302f5cb931a4842d44d142d01f52f7d2.obj`). La versión web pesa aproximadamente 5,2 MB, contiene 399.432 triángulos y usa compresión Meshopt. Incluye las texturas de color, normales y metalicidad/rugosidad a 2048 px; no necesita archivos de textura externos. Su entrada en el catálogo utiliza encuadre automático y una vista lateral para mostrar el molar horizontal. El ZIP original se conserva en Descargas.
 - `modelos/web/molar-corte-longitudinal.glb` se generó desde `20261218031934_182829ea.zip`. Pesa 4,12 MB y contiene 397.112 triángulos comprimidos con Meshopt. Lleva texturas integradas de hasta 1536 px y abre con el corte orientado hacia la cámara.
 - `modelos/web/implante-dental-corte.glb` se generó desde `20261218095932_cdeaeac0.zip`. Pesa 5,36 MB y contiene 398.238 triángulos comprimidos con Meshopt y texturas integradas de hasta 1536 px. La vista inicial muestra el implante y los dientes vecinos en corte frontal.
