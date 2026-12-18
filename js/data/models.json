@@ -11,7 +11,63 @@
             "rotation": [0, 0, 0],
             "camera": [95, 38, 120],
             "target": [0, 0, 0],
-            "description": "Modelo tridimensional de una mandíbula humana para explorar su forma y la disposición de los dientes."
+            "description": "Modelo tridimensional de una mandíbula humana para explorar su forma y la disposición de los dientes.",
+            "annotations": [
+                {
+                    "id": "condilo-mandibular",
+                    "title": "Cóndilo mandibular",
+                    "description": "Extremo articular que se une al hueso temporal para formar la articulación temporomandibular.",
+                    "position": [0.3372388, 0.6848463, -0.2936178]
+                },
+                {
+                    "id": "apofisis-coronoides",
+                    "title": "Apófisis coronoides",
+                    "description": "Proyección anterior de la rama mandibular donde se inserta el músculo temporal.",
+                    "position": [0.3073778, 0.6605138, -0.0652147]
+                },
+                {
+                    "id": "escotadura-mandibular",
+                    "title": "Escotadura mandibular",
+                    "description": "Concavidad del borde superior de la rama situada entre la apófisis coronoides y la apófisis condilar.",
+                    "position": [0.2996003, 0.5602639, -0.1705833]
+                },
+                {
+                    "id": "rama-mandibular",
+                    "title": "Rama mandibular",
+                    "description": "Porción ascendente que conecta el cuerpo mandibular con las apófisis coronoides y condilar.",
+                    "position": [0.2906208, 0.4019348, -0.1204667]
+                },
+                {
+                    "id": "angulo-mandibular",
+                    "title": "Ángulo mandibular",
+                    "description": "Unión posteroinferior entre el cuerpo y la rama mandibular.",
+                    "position": [0.311686, 0.2526969, -0.2365271]
+                },
+                {
+                    "id": "cuerpo-mandibular",
+                    "title": "Cuerpo mandibular",
+                    "description": "Porción horizontal de la mandíbula que sostiene la dentición inferior.",
+                    "position": [0.2373568, 0.1627798, 0.0628571]
+                },
+                {
+                    "id": "agujero-mentoniano",
+                    "title": "Agujero mentoniano",
+                    "description": "Abertura en la cara externa del cuerpo mandibular por la que salen el nervio y los vasos mentonianos.",
+                    "position": [0.154936, 0.145384, 0.2194267]
+                },
+                {
+                    "id": "proceso-alveolar",
+                    "title": "Proceso alveolar",
+                    "description": "Porción ósea que contiene los alvéolos donde se alojan las raíces de los dientes inferiores.",
+                    "position": [0.1948313, 0.2549621, 0.1173546]
+                },
+                {
+                    "id": "sinfisis-mandibular",
+                    "title": "Sínfisis mandibular",
+                    "description": "Región de la línea media anterior donde se fusionaron las dos mitades de la mandíbula durante el desarrollo.",
+                    "position": [-0.0021079, 0.1168508, 0.3303908]
+                }
+            ]
         },
         {
             "id": "dental-implant-section",

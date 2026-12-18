@@ -75,6 +75,25 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         close.focus({ preventScroll: true });
     }
 
+    function markerAtPointer(event, target) {
+        if (event.detail === 0) return target;
+        const { left, top } = layer.getBoundingClientRect();
+        const x = event.clientX - left;
+        const y = event.clientY - top;
+        let closest = target;
+        let distance = Math.hypot(x - target.x, y - target.y);
+        // On small viewports the touch areas may overlap even when the dots are distinct.
+        for (const marker of markers) {
+            if (marker.button.hidden) continue;
+            const candidateDistance = Math.hypot(x - marker.x, y - marker.y);
+            if (candidateDistance < distance) {
+                distance = candidateDistance;
+                closest = marker;
+            }
+        }
+        return closest;
+    }
+
     function geometry() {
         if (surfaces) return surfaces;
         surfaces = [];
@@ -155,7 +174,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
                 button.setAttribute('aria-controls', card.id);
                 button.setAttribute('aria-expanded', 'false');
                 const marker = { entry, button, position: new Vector3().fromArray(entry.position), x: 0, y: 0 };
-                button.addEventListener('click', () => openCard(marker));
+                button.addEventListener('click', event => openCard(markerAtPointer(event, marker)));
                 return marker;
             });
             layer.replaceChildren(...markers.map(marker => marker.button));

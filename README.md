@@ -19,7 +19,7 @@ El sitio se puede publicar en un alojamiento estático. El servidor debe ofrecer
 - En teléfonos, usa **Cambiar modelo** e **Información** en la barra inferior. Los controles de cámara quedan en el lateral derecho y la guía de ejes gira con la vista. Puedes cerrar el panel desde su botón, tocando fuera o con **Escape**.
 - Si falla una carga, el visor conserva el último modelo visible y ofrece **Reintentar**. Puedes elegir otro modelo durante una descarga.
 - Al volver a un modelo en la misma pestaña se recuperan la orientación, el zoom y la posición de la vista. **Recentrar vista** devuelve la cámara al encuadre inicial.
-- En **Implante dental en corte**, selecciona un marcador turquesa para leer su ficha. **Anotaciones** muestra u oculta los seis puntos. Los marcadores desaparecen si la geometría los tapa al girar la vista.
+- En **Mandíbula 1** e **Implante dental en corte**, selecciona un marcador turquesa para leer su ficha. **Anotaciones** muestra u oculta los puntos. Los marcadores desaparecen si la geometría los tapa al girar la vista.
 
 ## Calibración
 
@@ -41,3 +41,5 @@ Para crear una anotación, entra en el modo de calibración, activa **Editar pun
 - `js/core/` separa la carga de modelos, la liberación de recursos y la interacción de la interfaz.
 
 Referencias para las anotaciones del implante y del hueso. [FDA](https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know) · [OpenStax](https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure).
+
+Referencias para las anotaciones de la mandíbula. [OpenStax](https://openstax.org/books/anatomy-and-physiology/pages/7-2-the-skull) · [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532292/).
