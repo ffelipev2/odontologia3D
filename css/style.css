@@ -173,7 +173,7 @@ button:disabled { cursor: default; opacity: .5; }
 }
 
 .viewer-toolbar p { margin: .2rem 0 0; color: var(--muted); font-size: clamp(.88rem, 2.9vw, 1.05rem); }
-.viewer-surface { position: relative; min-height: 0; min-width: 0; overflow: hidden; isolation: isolate; }
+.viewer-surface { position: relative; min-height: 0; min-width: 0; overflow: clip; isolation: isolate; }
 
 .viewer-surface::before {
     position: absolute;
