@@ -70,6 +70,39 @@
             ]
         },
         {
+            "id": "mandibular-fracture-osteosynthesis",
+            "name": "Fractura mandibular con osteosíntesis",
+            "category": "Cirugía maxilofacial",
+            "path": "./modelos/web/fractura-mandibular-osteosintesis.glb",
+            "mtl": null,
+            "scale": [
+                100,
+                100,
+                100
+            ],
+            "position": [
+                0,
+                0,
+                0
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "camera": [
+                120,
+                38,
+                95
+            ],
+            "target": [
+                0,
+                0,
+                0
+            ],
+            "description": "Modelo didáctico de una mandíbula con una línea de fractura reducida, una placa de osteosíntesis y tornillos de fijación. Permite explorar la relación entre el hueso y los elementos de fijación desde distintos ángulos."
+        },
+        {
             "id": "dental-implant-section",
             "name": "Implante dental en corte",
             "category": "Implantología",
