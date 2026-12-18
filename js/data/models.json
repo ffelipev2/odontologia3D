@@ -131,7 +131,57 @@
             "rotation": [0, 0, 0],
             "camera": [0, 20, 120],
             "target": [0, 0, 0],
-            "description": "Modelo tridimensional de un tercer molar inferior con inclusión horizontal para observar su orientación y su relación con las estructuras adyacentes."
+            "description": "Modelo tridimensional de un tercer molar inferior con inclusión horizontal para observar su orientación y su relación con las estructuras adyacentes.",
+            "annotations": [
+                {
+                    "id": "tercer-molar-incluido",
+                    "title": "Tercer molar incluido",
+                    "description": "Pieza dentaria retenida en posición horizontal, con su corona orientada hacia el segundo molar.",
+                    "position": [0.0209443, 0.2849358, 0.0774889]
+                },
+                {
+                    "id": "raices-tercer-molar",
+                    "title": "Raíces del tercer molar",
+                    "description": "Porciones radiculares de la pieza incluida.",
+                    "position": [-0.1039717, 0.23746, 0.0660682]
+                },
+                {
+                    "id": "segundo-molar-inferior",
+                    "title": "Segundo molar inferior",
+                    "description": "Pieza adyacente al tercer molar incluido.",
+                    "position": [0.133948, 0.3946757, 0.0642501]
+                },
+                {
+                    "id": "primer-molar-inferior",
+                    "title": "Primer molar inferior",
+                    "description": "Pieza dentaria que participa en la trituración de alimentos.",
+                    "position": [0.286341, 0.3954342, 0.0676463]
+                },
+                {
+                    "id": "nervio-alveolar-inferior",
+                    "title": "Nervio alveolar inferior",
+                    "description": "Estructura nerviosa representada en amarillo, que recorre el canal mandibular.",
+                    "position": [0.1196737, 0.1087124, 0.0660378]
+                },
+                {
+                    "id": "hueso-trabecular",
+                    "title": "Hueso trabecular",
+                    "description": "Tejido óseo interno de estructura porosa.",
+                    "position": [-0.1304141, 0.3345128, 0.0167002]
+                },
+                {
+                    "id": "hueso-cortical",
+                    "title": "Hueso cortical",
+                    "description": "Capa ósea compacta que proporciona soporte estructural.",
+                    "position": [0.3561448, 0.0544202, 0.0779452]
+                },
+                {
+                    "id": "rama-mandibular",
+                    "title": "Rama mandibular",
+                    "description": "Porción ascendente de la mandíbula.",
+                    "position": [-0.247241, 0.5551921, 0.0630344]
+                }
+            ]
         },
         {
             "id": "molar-longitudinal-section",
