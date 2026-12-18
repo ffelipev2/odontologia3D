@@ -27,6 +27,19 @@
             "description": "Mandíbula humana con textura superficial para observar su forma y la disposición de las piezas dentales."
         },
         {
+            "id": "jaw3",
+            "name": "Mandíbula 3",
+            "category": "Anatomía maxilofacial",
+            "path": "./modelos/web/mandibula-3.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [0.211, -36.11, 1.98],
+            "rotation": [0, 0, 0],
+            "camera": [95, 38, 120],
+            "target": [0, 0, 0],
+            "description": "Modelo tridimensional de una mandíbula humana para explorar su forma y la disposición de los dientes."
+        },
+        {
             "id": "third-molar-horizontal",
             "name": "Tercer molar inferior con inclusión horizontal",
             "category": "Anatomía dental",
