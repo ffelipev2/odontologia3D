@@ -1,4 +1,5 @@
 import { setupCatalog } from './catalog.js';
+import { setupModelInfo } from './model-info.js';
 
 export function setupUI({ models, groups, requestModel, reset, zoom, calibration, toggleCoords,
     copyCoords, formatCalibration, adjustPose, resetPose }) {
@@ -8,6 +9,7 @@ export function setupUI({ models, groups, requestModel, reset, zoom, calibration
     const sidebar = byId('sidebar');
     const menuToggle = byId('menuToggle');
     const info = byId('infoPanel');
+    const showModelInfo = setupModelInfo(info);
     const infoToggle = byId('infoToggle');
     const infoDock = byId('infoDock');
     const backdrop = byId('drawerBackdrop');
@@ -140,6 +142,7 @@ export function setupUI({ models, groups, requestModel, reset, zoom, calibration
             byId('orientation').hidden = false;
             byId('modelTitle').textContent = model.name;
             byId('modelDescription').textContent = model.description ?? '';
+            showModelInfo(model);
             catalog.setActive(model.id);
             controls.forEach(button => { button.disabled = false; });
         },

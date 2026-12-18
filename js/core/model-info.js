@@ -1,0 +1,48 @@
+// Optional source details belong to the selected model, never to the whole catalog.
+export function setupModelInfo(container) {
+    const section = document.createElement('section');
+    section.className = 'model-source';
+    section.hidden = true;
+    section.setAttribute('aria-labelledby', 'model-source-title');
+    container.append(section);
+
+    function paragraph(text) {
+        const element = document.createElement('p');
+        element.textContent = text;
+        return element;
+    }
+
+    function externalLink(text, url) {
+        const link = document.createElement('a');
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:') throw new Error('La referencia debe usar HTTPS.');
+        link.href = parsed.href;
+        link.textContent = text;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        return link;
+    }
+
+    return function showModelInfo(model) {
+        section.replaceChildren();
+        const provenance = model.provenance;
+        section.hidden = !provenance;
+        if (!provenance) return;
+        const heading = document.createElement('h3');
+        heading.id = 'model-source-title';
+        heading.textContent = 'Procedencia del modelo';
+        section.append(heading, paragraph(provenance.description));
+        const reference = provenance.reference;
+        if (!reference) return;
+        const bibliography = document.createElement('h3');
+        bibliography.textContent = 'Referencia bibliográfica';
+        const publication = paragraph(reference.citation);
+        const doi = document.createElement('p');
+        doi.append(externalLink(`DOI: ${reference.doi}`, reference.url));
+        const license = document.createElement('p');
+        license.append('Licencia de la publicación: ',
+            externalLink(reference.license, reference.licenseUrl), '.');
+        section.append(bibliography, publication, doi, license,
+            paragraph(provenance.licenseNote));
+    };
+}

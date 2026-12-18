@@ -5,15 +5,15 @@ import { catalogGroups } from '../js/core/catalog.js';
 
 const catalog = JSON.parse(await readFile(new URL('../js/data/models.json', import.meta.url), 'utf8'));
 
-test('las cuatro categorías contienen exactamente los seis modelos, en el orden solicitado', () => {
+test('las cuatro categorías contienen exactamente los siete modelos, en el orden solicitado', () => {
     const groups = catalogGroups(catalog.models, catalog.categories);
     assert.deepEqual(groups.map(group => [group.name, group.models.map(model => model.id)]), [
         ['Anatomía craneofacial', ['jaw3']],
         ['Anatomía dental', ['molar-longitudinal-section', 'tooth']],
-        ['Traumatología maxilofacial', ['mandibular-fracture-osteosynthesis']],
+        ['Traumatología maxilofacial', ['mandibular-fracture-osteosynthesis', 'bilateral-comminuted-mandibular-fracture-ballistic']],
         ['Implantología y cirugía', ['dental-implant-section', 'third-molar-horizontal']]
     ]);
-    assert.equal(groups.flatMap(group => group.models).length, 6);
+    assert.equal(groups.flatMap(group => group.models).length, 7);
     assert.equal(groups[0].models[0], catalog.models[0]);
 });
 

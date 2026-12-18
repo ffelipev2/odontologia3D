@@ -19,7 +19,8 @@
             "id": "traumatologia-maxilofacial",
             "name": "Traumatología maxilofacial",
             "models": [
-                "mandibular-fracture-osteosynthesis"
+                "mandibular-fracture-osteosynthesis",
+                "bilateral-comminuted-mandibular-fracture-ballistic"
             ]
         },
         {
@@ -182,6 +183,102 @@
                         0.7997719,
                         0.2823528,
                         -0.376722
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "bilateral-comminuted-mandibular-fracture-ballistic",
+            "name": "Fractura mandibular conminuta bilateral por proyectil balístico",
+            "category": "Traumatología maxilofacial",
+            "path": "./modelos/web/fractura-mandibular-conminuta-bilateral-balistica.glb",
+            "mtl": null,
+            "scale": [
+                100,
+                100,
+                100
+            ],
+            "position": [
+                -4.9404383,
+                -34.945941,
+                1.3472348
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "camera": [
+                0,
+                25,
+                120
+            ],
+            "target": [
+                0,
+                0,
+                0
+            ],
+            "description": "Representación tridimensional de una fractura mandibular compleja, caracterizada por múltiples fragmentos óseos que comprometen bilateralmente el cuerpo y los ángulos mandibulares, con afectación adicional de la rama mandibular derecha.",
+            "provenance": {
+                "description": "Modelo sintético generado mediante inteligencia artificial, inspirado en un caso clínico publicado por Palmeira et al. (2025). No corresponde a una reconstrucción directa de la tomografía del paciente y requiere validación anatómica especializada.",
+                "reference": {
+                    "citation": "Palmeira, J. T., et al. (2025). Bilateral Comminuted Mandibular Fracture Caused by Gunshot Wound: Case Report Using Prototyping to Assist Surgical Planning. Brazilian Journal of Case Reports, 5(1), bjcr30.",
+                    "doi": "10.52600/2763-583X.bjcr.2025.5.1.bjcr30",
+                    "url": "https://doi.org/10.52600/2763-583X.bjcr.2025.5.1.bjcr30",
+                    "license": "CC BY 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+                },
+                "licenseNote": "La licencia CC BY 4.0 corresponde a la publicación de referencia. No se atribuye automáticamente esta licencia al modelo generado."
+            },
+            "annotations": [
+                {
+                    "id": "fractura-conminuta-derecha",
+                    "title": "Fractura conminuta derecha",
+                    "description": "Fragmentación del cuerpo y el ángulo mandibular derechos. Los segmentos óseos separados representan la interrupción de la continuidad del hueso en este modelo sintético.",
+                    "position": [
+                        -0.2058727,
+                        0.1672578,
+                        0.087288
+                    ]
+                },
+                {
+                    "id": "fractura-conminuta-izquierda",
+                    "title": "Fractura conminuta izquierda",
+                    "description": "Zona de fragmentación del cuerpo y el ángulo mandibular izquierdos, representada por varios segmentos óseos separados.",
+                    "position": [
+                        0.2709654,
+                        0.1837104,
+                        0.091241
+                    ]
+                },
+                {
+                    "id": "rama-mandibular-derecha-afectada",
+                    "title": "Rama mandibular derecha afectada",
+                    "description": "Porción ascendente derecha de la mandíbula, representada con interrupciones de su continuidad ósea. Se extiende desde la región del ángulo hacia la región articular.",
+                    "position": [
+                        -0.2095794,
+                        0.3499726,
+                        -0.0437426
+                    ]
+                },
+                {
+                    "id": "fragmentos-oseos-desplazados",
+                    "title": "Fragmentos óseos desplazados",
+                    "description": "Porciones de hueso separadas de su posición de continuidad con la mandíbula. Permiten reconocer el desplazamiento de los fragmentos representados en este modelo.",
+                    "position": [
+                        -0.3060085,
+                        0.3846406,
+                        -0.0865578
+                    ]
+                },
+                {
+                    "id": "segmento-anterior-mandibular",
+                    "title": "Segmento anterior mandibular",
+                    "description": "Región anterior del cuerpo mandibular, cercana a la sínfisis y a los dientes incisivos. Sirve de referencia para ubicar los lados derecho e izquierdo.",
+                    "position": [
+                        0.0472293,
+                        0.1066093,
+                        0.3223565
                     ]
                 }
             ]
