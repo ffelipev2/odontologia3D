@@ -1,4 +1,36 @@
 {
+    "categories": [
+        {
+            "id": "anatomia-craneofacial",
+            "name": "Anatomía craneofacial",
+            "models": [
+                "jaw3"
+            ]
+        },
+        {
+            "id": "anatomia-dental",
+            "name": "Anatomía dental",
+            "models": [
+                "molar-longitudinal-section",
+                "tooth"
+            ]
+        },
+        {
+            "id": "traumatologia-maxilofacial",
+            "name": "Traumatología maxilofacial",
+            "models": [
+                "mandibular-fracture-osteosynthesis"
+            ]
+        },
+        {
+            "id": "implantologia-cirugia",
+            "name": "Implantología y cirugía",
+            "models": [
+                "dental-implant-section",
+                "third-molar-horizontal"
+            ]
+        }
+    ],
     "models": [
         {
             "id": "jaw3",

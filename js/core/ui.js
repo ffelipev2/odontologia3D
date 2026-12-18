@@ -1,4 +1,6 @@
-export function setupUI({ models, requestModel, reset, zoom, calibration, toggleCoords,
+import { setupCatalog } from './catalog.js';
+
+export function setupUI({ models, groups, requestModel, reset, zoom, calibration, toggleCoords,
     copyCoords, formatCalibration, adjustPose, resetPose }) {
     const byId = id => document.getElementById(id);
     const mobile = matchMedia('(max-width: 800px), (max-width: 1100px) and (max-height: 500px)');
@@ -17,7 +19,6 @@ export function setupUI({ models, requestModel, reset, zoom, calibration, toggle
     const error = byId('viewerError');
     const retry = byId('retry');
     const controls = ['btn-reset', 'zoomIn', 'zoomOut'].map(byId);
-    const modelButtons = new Map();
     let menuOpen = false;
     let infoOpen = false;
     let infoTrigger = infoToggle;
@@ -66,23 +67,17 @@ export function setupUI({ models, requestModel, reset, zoom, calibration, toggle
         (mobile.matches ? menuToggle : coordsToggle).focus();
     }
 
-    for (const model of models) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'model-button';
-        button.textContent = model.name;
-        button.setAttribute('aria-pressed', 'false');
-        button.addEventListener('click', () => {
+    const catalog = setupCatalog({
+        container: byId('modelList'), groups, initialModelId: models[0].id,
+        onSelect(model) {
             if (mobile.matches) {
                 menuOpen = false;
                 syncPanels();
                 canvas.focus({ preventScroll: true });
             }
             requestModel(model);
-        });
-        modelButtons.set(model.id, button);
-        byId('modelList').append(button);
-    }
+        }
+    });
 
     menuToggle.addEventListener('click', () => togglePanel('catalog'));
     byId('closeMenu').addEventListener('click', () => togglePanel('catalog'));
@@ -145,9 +140,7 @@ export function setupUI({ models, requestModel, reset, zoom, calibration, toggle
             byId('orientation').hidden = false;
             byId('modelTitle').textContent = model.name;
             byId('modelDescription').textContent = model.description ?? '';
-            for (const [id, button] of modelButtons) {
-                button.setAttribute('aria-pressed', String(id === model.id));
-            }
+            catalog.setActive(model.id);
             controls.forEach(button => { button.disabled = false; });
         },
         showError(message, retryAction) {

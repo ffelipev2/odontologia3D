@@ -147,6 +147,68 @@ button:disabled { cursor: default; opacity: .5; }
 .model-list { display: grid; gap: .5rem; margin: .9rem 0; }
 .model-button { width: 100%; font-weight: 550; text-align: left; padding-left: .85rem; }
 .model-button[aria-pressed="true"] { box-shadow: inset 3px 0 var(--accent); }
+/* Grouped catalog: retain the viewer palette and existing drawer layout. */
+.catalog .model-list { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+.catalog-group { min-width: 0; }
+.catalog-heading { margin: 0; font-size: .9rem; line-height: 1.3; }
+.catalog-category-toggle {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    width: 100%;
+    min-height: 44px;
+    padding: .6rem .15rem;
+    border: 0;
+    border-radius: 4px;
+    color: inherit;
+    background: transparent;
+    font-weight: 650;
+    text-align: left;
+}
+.catalog-category-toggle:hover:not([aria-disabled="true"]) { color: var(--accent); }
+.catalog-category-toggle[aria-disabled="true"] { cursor: default; }
+.catalog-chevron {
+    flex: none;
+    width: .4rem;
+    height: .4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    color: var(--muted);
+    transform: rotate(-45deg);
+    transition: transform .2s ease;
+}
+.catalog-category-toggle[aria-expanded="true"] .catalog-chevron { transform: rotate(45deg); }
+.catalog-category-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .2s ease, opacity .16s ease;
+}
+.catalog-group[data-expanded="true"] > .catalog-category-content { grid-template-rows: 1fr; opacity: 1; }
+.catalog-category-clip { min-height: 0; overflow: hidden; }
+.catalog-models { display: grid; gap: .2rem; padding: .15rem 0 .6rem .8rem; }
+.catalog .model-button {
+    min-width: 0;
+    padding: .5rem .65rem .5rem .8rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    font-size: .87rem;
+    font-weight: 450;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.catalog-model-label { display: block; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.catalog .model-button:hover { background: #24354b; }
+.catalog .model-button[aria-pressed="true"] {
+    color: #ffe4ac;
+    background: #2a2c30;
+    font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+    .catalog-chevron, .catalog-category-content { transition: none; }
+}
+
 .info-panel p { color: var(--muted); overflow-wrap: anywhere; }
 .drawer-backdrop { display: none; }
 

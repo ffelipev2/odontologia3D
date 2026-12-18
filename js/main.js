@@ -4,6 +4,7 @@ import { loadModel } from './core/loader.js';
 import { orientationGuide } from './core/orientation.js';
 import { cameraBounds, fitDistance } from './core/framing.js';
 import { setupUI } from './core/ui.js';
+import { catalogGroups } from './core/catalog.js';
 import { disposeObject } from './core/utils.js';
 import { setupAnnotations, validAnnotations } from './core/annotations.js';
 
@@ -17,7 +18,7 @@ const poseAdjustments = {
 async function readCatalog() {
     const response = await fetch('./js/data/models.json');
     if (!response.ok) throw new Error(`Catálogo no disponible: HTTP ${response.status}`);
-    const { models } = await response.json();
+    const { models, categories } = await response.json();
     if (!Array.isArray(models) || !models.length || !models.every(model =>
         model && ['id', 'name', 'path'].every(key => typeof model[key] === 'string' && model[key].trim()) &&
         (model.hidden === undefined || typeof model.hidden === 'boolean') &&
@@ -30,7 +31,7 @@ async function readCatalog() {
     }
     const visibleModels = models.filter(model => !model.hidden);
     if (!visibleModels.length) throw new Error('El catálogo no tiene modelos visibles.');
-    return visibleModels;
+    return { models: visibleModels, groups: catalogGroups(models, categories) };
 }
 
 export async function init() {
@@ -39,7 +40,7 @@ export async function init() {
     const viewport = document.getElementById('viewport');
     if (calibration) document.title = 'Calibración · Visor Anatómico 3D';
 
-    const models = await readCatalog();
+    const { models, groups } = await readCatalog();
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -67,7 +68,7 @@ export async function init() {
     const modelViews = new Map();
 
     const annotations = setupAnnotations({ canvas, viewport, camera, calibration, requestRender });
-    const ui = setupUI({ models, requestModel, reset, zoom, calibration, toggleCoords,
+    const ui = setupUI({ models, groups, requestModel, reset, zoom, calibration, toggleCoords,
         copyCoords, formatCalibration, adjustPose, resetPose });
     const observeSize = new ResizeObserver(syncViewport);
     observeSize.observe(viewport);

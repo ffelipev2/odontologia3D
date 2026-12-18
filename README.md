@@ -21,11 +21,27 @@ El sitio se puede publicar en un alojamiento estático. El servidor debe ofrecer
 - Al volver a un modelo en la misma pestaña se recuperan la orientación, el zoom y la posición de la vista. **Recentrar vista** devuelve la cámara al encuadre inicial.
 - En **Mandíbula y dentición en 3D**, **Fractura mandibular con osteosíntesis**, **Implante dental en corte**, **Tercer molar inferior con inclusión horizontal** y **Molar en corte longitudinal**, selecciona un marcador turquesa para leer su ficha. **Anotaciones** muestra u oculta los puntos. Los marcadores desaparecen si la geometría los tapa al girar la vista.
 
+## Categorías del catálogo
+
+`js/data/models.json` centraliza tanto `models` (archivos y configuraciones 3D) como `categories` (agrupación y orden del menú). Cada categoría tiene `id`, `name` y un arreglo `models` con los identificadores de sus modelos:
+
+```json
+{ "id": "anatomia-dental", "name": "Anatomía dental", "models": ["molar-longitudinal-section", "tooth"] }
+```
+
+Para incorporar un modelo, añadir su configuración a `models` y su identificador a la categoría correspondiente. Para incorporar una categoría, añadir otra entrada a `categories`. El HTML del menú no requiere cambios. Las categorías vacías y los modelos ocultos no se muestran; se rechazan referencias inexistentes, repetidas o modelos visibles sin categoría.
+
+Las secciones se expanden de forma independiente. La categoría del modelo activo permanece abierta, y la selección se actualiza al completar la carga. Las otras secciones conservan su apertura hasta que el usuario las cambie. Los botones exponen su expansión, selección y región asociada para tecnologías de asistencia; el contenido contraído queda fuera de la navegación por teclado. El panel conserva el desplazamiento vertical y el cajón móvil existentes, y las transiciones respetan la preferencia de reducir movimiento.
+
+`js/core/catalog.js` valida la agrupación y construye el menú. Las categorías del menú son independientes del campo `category` de cada modelo, que conserva la descripción temática mostrada en el visor y su panel de información.
+
+Pruebas del catálogo, sin dependencias adicionales: `node --test tests/catalog.test.mjs`.
+
 ## Calibración
 
 Abre `index-test.html` o agrega `?calibracion=1` a la página principal. Activa **Ver coordenadas** en el catálogo y abre **Ajustar posición y giro** para usar los botones en pantalla. Con el visor enfocado también puedes usar **W/A/S/D/R/F** para mover el modelo y **Q/E** para girarlo. **Restaurar posición y giro** recupera los valores del catálogo. **Copiar JSON** incluye la posición, rotación, escala, cámara y objetivo.
 
-Cada modelo de `js/data/models.json` define su ruta, descripción y transformaciones. El visor muestra las entradas en el orden del catálogo y abre la primera visible. Usa `"hidden": true` para retirar una entrada del menú. El encuadre automático usa las dimensiones del modelo y la dirección de cámara configurada. Agrega `"framing": "manual"` junto a `camera` y `target` para conservar un encuadre calibrado. El visor admite GLB/glTF, OBJ con MTL opcional y STL.
+Cada modelo de `js/data/models.json` define su ruta, descripción y transformaciones. El visor abre la primera entrada visible de `models`. El menú se agrupa y ordena mediante el arreglo `categories` del mismo JSON. Usa `"hidden": true` para retirar una entrada del menú. El encuadre automático usa las dimensiones del modelo y la dirección de cámara configurada. Agrega `"framing": "manual"` junto a `camera` y `target` para conservar un encuadre calibrado. El visor admite GLB/glTF, OBJ con MTL opcional y STL.
 
 Para crear una anotación, entra en el modo de calibración, activa **Editar puntos** y toca o haz clic en una estructura de la superficie. **Copiar JSON del punto** devuelve `position` en coordenadas locales de la raíz del modelo. Añade ese campo a una entrada con `id` único, `title` y `description` en el arreglo `annotations` del modelo.
 
