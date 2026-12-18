@@ -78,6 +78,19 @@
             "camera": [4.49, -21.95, 17.04],
             "target": [6.39, 2.25, 7.29],
             "description": "Modelo STL de un diente humano."
+        },
+        {
+            "id": "molar-longitudinal-section",
+            "name": "Molar en corte longitudinal",
+            "category": "Anatomía dental",
+            "path": "./modelos/web/molar-corte-longitudinal.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [-0.65635, -56.36365, -2.58285],
+            "rotation": [0, 0, 0],
+            "camera": [0, 15, 120],
+            "target": [0, 0, 0],
+            "description": "Modelo didáctico de un molar seccionado. La vista inicial permite distinguir la corona, las raíces y el interior del diente."
         }
     ]
 }

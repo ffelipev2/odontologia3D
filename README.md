@@ -1,6 +1,6 @@
 # Visor Anatómico 3D · Odontología
 
-Visor educativo para explorar modelos de mandíbula, tercer molar inferior con inclusión horizontal, cráneo, cuerpo humano y un diente. Three.js, los cargadores y los modelos necesarios se sirven desde el mismo sitio. El visor requiere un navegador moderno compatible con WebGL y mapas de importación.
+Visor educativo para explorar modelos de mandíbula, cráneo, cuerpo humano, un diente, un tercer molar con inclusión horizontal y un molar en corte longitudinal. Three.js, los cargadores y los modelos necesarios se sirven desde el mismo sitio. El visor requiere un navegador moderno compatible con WebGL y mapas de importación.
 
 ## Ejecutar localmente
 
@@ -30,5 +30,6 @@ Cada modelo de `js/data/models.json` define su ruta, descripción y transformaci
 
 - `modelos/web/` contiene las versiones GLB de las dos mandíbulas. Su geometría se simplificó y comprimió con Meshopt. Las texturas de la segunda mandíbula se redujeron para su uso en el navegador. Los OBJ originales siguen en sus respectivas carpetas.
 - `modelos/web/tercer-molar-inferior-horizontal.glb` incorpora el modelo del archivo `20261218025104_fa6f9397.zip` (OBJ `302f5cb931a4842d44d142d01f52f7d2.obj`). La versión web pesa aproximadamente 5,2 MB, contiene 399.432 triángulos y usa compresión Meshopt. Incluye las texturas de color, normales y metalicidad/rugosidad a 2048 px; no necesita archivos de textura externos. Su entrada en el catálogo utiliza encuadre automático y una vista lateral para mostrar el molar horizontal. El ZIP original se conserva en Descargas.
+- `modelos/web/molar-corte-longitudinal.glb` se generó desde `20261218031934_182829ea.zip`. Pesa 4,12 MB y contiene 397.112 triángulos comprimidos con Meshopt. Lleva texturas integradas de hasta 1536 px y abre con el corte orientado hacia la cámara.
 - `vendor/three/` contiene Three.js r160 y los módulos que usa el visor. La licencia incluida acompaña a la dependencia.
 - `js/core/` separa la carga de modelos, la liberación de recursos y la interacción de la interfaz.
