@@ -91,6 +91,19 @@
             "camera": [0, 15, 120],
             "target": [0, 0, 0],
             "description": "Modelo didáctico de un molar seccionado. La vista inicial permite distinguir la corona, las raíces y el interior del diente."
+        },
+        {
+            "id": "dental-implant-section",
+            "name": "Implante dental en corte",
+            "category": "Implantología",
+            "path": "./modelos/web/implante-dental-corte.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [0.1222, -38.86865, 1.6025],
+            "rotation": [0, 0, 0],
+            "camera": [0, 15, 120],
+            "target": [0, 0, 0],
+            "description": "Modelo didáctico de un implante dental entre dos dientes. El corte muestra la corona, el tornillo del implante, la encía, el hueso y las raíces de los dientes vecinos."
         }
     ]
 }
