@@ -332,7 +332,7 @@
             "id": "perdida-osea-craneofacial-balistica",
             "name": "Pérdida ósea craneofacial por proyectil balístico",
             "category": "Traumatología maxilofacial",
-            "path": "./modelos/web/perdida-osea-craneofacial-balistica-web.glb",
+            "path": "./modelos/web/perdida-osea-craneofacial-balistica-final.glb",
             "mtl": null,
             "scale": [100, 100, 100],
             "position": [-0.704, -47.5365, 10.913],
