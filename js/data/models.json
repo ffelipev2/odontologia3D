@@ -108,6 +108,7 @@
         {
             "id": "mandibular-fracture-osteosynthesis",
             "name": "Fractura mandibular con osteosíntesis",
+            "hidden": true,
             "category": "Cirugía maxilofacial",
             "path": "./modelos/web/fractura-mandibular-osteosintesis.glb",
             "mtl": null,
