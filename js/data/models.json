@@ -222,7 +222,7 @@
             ],
             "description": "Representación tridimensional de una fractura mandibular compleja, caracterizada por múltiples fragmentos óseos que comprometen bilateralmente el cuerpo y los ángulos mandibulares, con afectación adicional de la rama mandibular derecha.",
             "provenance": {
-                "description": "Modelo sintético generado mediante inteligencia artificial, inspirado en un caso clínico publicado por Palmeira et al. (2025). No corresponde a una reconstrucción directa de la tomografía del paciente y requiere validación anatómica especializada.",
+                "description": "Representación educativa sintética e independiente de la tomografía del paciente, inspirada en el caso clínico publicado por Palmeira et al. (2025).",
                 "reference": {
                     "citation": "Palmeira, J. T., et al. (2025). Bilateral Comminuted Mandibular Fracture Caused by Gunshot Wound: Case Report Using Prototyping to Assist Surgical Planning. Brazilian Journal of Case Reports, 5(1), bjcr30.",
                     "doi": "10.52600/2763-583X.bjcr.2025.5.1.bjcr30",
@@ -278,7 +278,7 @@
             "target": [0, 0, 0],
             "description": "Representación tridimensional de un traumatismo panfacial complejo por impacto balístico. Se observan discontinuidades en el maxilar superior, la órbita izquierda, los huesos nasales, el frontal, la bóveda craneal y ambos cuerpos mandibulares. El caso de referencia también describe una fractura del paladar duro, cuyo trazo no se distingue con claridad en la malla.",
             "provenance": {
-                "description": "Modelo sintético generado mediante inteligencia artificial, inspirado en el caso clínico número 2 y las figuras 2A y 2C de Singerman et al. (2025). Es una representación educativa independiente de la reconstrucción tomográfica del paciente y requiere validación anatómica especializada.",
+                "description": "Representación educativa sintética e independiente de la tomografía del paciente, inspirada en el caso clínico 2 y las figuras 2A y 2C de Singerman et al. (2025).",
                 "reference": {
                     "citation": "Singerman, K. W., Morisada, M. V., Kriet, J. D., Flynn, J. P., & Humphrey, C. D. (2025). Virtual Surgical Planning for Management of Acute Maxillofacial Trauma. Craniomaxillofacial Trauma & Reconstruction, 18(1), 18.",
                     "doi": "10.3390/cmtr18010018",
@@ -339,12 +339,8 @@
             "camera": [42, 10, 120],
             "target": [0, 0, 0],
             "description": "Representación educativa de un defecto óseo craneofacial extenso secundario a una lesión balística. La pérdida de estructuras del tercio medio e inferior del rostro compromete el maxilar, la mandíbula, los huesos nasales, el hueso cigomático y el reborde infraorbitario. El modelo representa la condición previa a la reconstrucción quirúrgica.",
-            "thumbnail": {
-                "path": "./img/perdida-osea-craneofacial-balistica.jpg",
-                "alt": "Vista oblicua del modelo con pérdida ósea en el tercio medio e inferior de la cara"
-            },
             "provenance": {
-                "description": "Modelo anatómico sintético generado mediante inteligencia artificial con Tencent Hunyuan3D, inspirado en el caso 1, figura 1 de Mayo et al. (2022). Se elaboró de forma independiente de la segmentación tomográfica del paciente. Las regiones ausentes de la referencia visual se completaron de manera ilustrativa. Uso exclusivamente educativo, fuera del ámbito del diagnóstico y la planificación quirúrgica. Requiere validación anatómica especializada.",
+                "description": "Representación sintética de uso exclusivamente educativo, independiente de la tomografía del paciente. Se inspira en la figura 1 del caso clínico 1 de Mayo et al. (2022).",
                 "reference": {
                     "citation": "Mayo, W., Haji Mohamad, A., Zazo, H., Zazo, A., Alhashemi, M., Meslmany, A., & Haddad, B. (2022). Facial defects reconstruction by titanium mesh bending using 3D printing technology: A report of two cases. Annals of Medicine and Surgery, 78, 103837.",
                     "doi": "10.1016/j.amsu.2022.103837",

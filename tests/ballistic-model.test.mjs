@@ -27,9 +27,8 @@ test('el modelo balístico ocupa Traumatología y tiene cinco anotaciones con co
 });
 
 test('la procedencia distingue el modelo sintético de la TC y la licencia de la publicación', () => {
-    assert.match(model.provenance.description, /inteligencia artificial/);
-    assert.match(model.provenance.description, /No corresponde a una reconstrucción directa/);
-    assert.match(model.provenance.description, /validación anatómica especializada/);
+    assert.match(model.provenance.description, /Representación educativa sintética/);
+    assert.match(model.provenance.description, /independiente de la tomografía del paciente/);
     assert.equal(model.provenance.reference.doi, '10.52600/2763-583X.bjcr.2025.5.1.bjcr30');
     assert.equal(model.provenance.reference.url, 'https://doi.org/' + model.provenance.reference.doi);
     assert.equal(model.provenance.reference.license, 'CC BY 4.0');
