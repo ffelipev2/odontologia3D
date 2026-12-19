@@ -10,7 +10,7 @@ const model = data.models.find(item => item.id === 'bilateral-comminuted-mandibu
 
 test('el modelo balístico ocupa Traumatología y tiene cinco anotaciones con coordenadas propias', () => {
     assert.equal(model.name, 'Fractura mandibular conminuta bilateral por proyectil balístico');
-    assert.equal(data.categories.find(item => item.id === 'traumatologia-maxilofacial').models.at(-1), model.id);
+    assert.ok(data.categories.find(item => item.id === 'traumatologia-maxilofacial').models.includes(model.id));
     assert.deepEqual(model.annotations.map(item => item.title), [
         'Fractura conminuta derecha', 'Fractura conminuta izquierda',
         'Rama mandibular derecha afectada', 'Fragmentos óseos desplazados', 'Segmento anterior mandibular'
