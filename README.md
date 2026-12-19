@@ -44,7 +44,7 @@ Abre `index-test.html` o agrega `?calibracion=1` a la página principal. Activa 
 
 Cada modelo de `js/data/models.json` define su ruta, descripción y transformaciones. El visor abre la primera entrada visible de `models`. El menú se agrupa y ordena mediante el arreglo `categories` del mismo JSON. Usa `"hidden": true` para retirar una entrada del menú. El encuadre automático usa las dimensiones del modelo y la dirección de cámara configurada. Agrega `"framing": "manual"` junto a `camera` y `target` para conservar un encuadre calibrado. El visor admite GLB/glTF, OBJ con MTL opcional y STL.
 
-Para crear una anotación, entra en el modo de calibración, activa **Editar puntos** y toca o haz clic en una estructura de la superficie. **Copiar JSON del punto** devuelve `position` en coordenadas locales de la raíz del modelo. Añade ese campo a una entrada con `id` único, `title` y `description` en el arreglo `annotations` del modelo.
+Para crear una anotación, entra en el modo de calibración, activa **Editar puntos** y toca o haz clic en una estructura de la superficie. **Copiar JSON del punto** devuelve `position` en coordenadas locales de la raíz del modelo. Añade ese campo a una entrada con `id` único, `title` y `description` en el arreglo `annotations` del modelo. Usa `alternatePosition` para registrar un segundo punto sobre la misma estructura que se pueda mostrar cuando el principal quede oculto.
 
 ## Reducir el peso de otros modelos GLB
 

@@ -77,15 +77,6 @@
                     <button id="btn-reset" class="control icon-control" type="button" aria-label="Recentrar vista"
                             title="Recentrar vista" disabled><span class="center-symbol" aria-hidden="true"></span></button>
                 </div>
-                <div id="loadingOverlay" class="viewer-message" role="status">
-                    <span class="spinner" aria-hidden="true"></span>
-                    <span id="loader-title">Iniciando visor…</span>
-                    <progress id="loader-progress" max="100" aria-label="Progreso de la descarga" hidden></progress>
-                </div>
-                <div id="viewerError" class="viewer-message viewer-error" hidden>
-                    <p id="errorText" role="alert"></p>
-                    <button id="retry" class="control" type="button">Reintentar</button>
-                </div>
                 <section id="coordsPanel" class="coords-panel" aria-labelledby="coordsTitle" hidden>
                     <div class="panel-head">
                         <h2 id="coordsTitle">Coordenadas</h2>
@@ -124,10 +115,21 @@
                     <textarea id="coordsJson" aria-label="JSON de calibración" readonly hidden></textarea>
                 </section>
             </div>
-            <p id="viewerHelp" class="viewer-help">
-                Arrastra para rotar <span class="hint-separator">·</span>
-                <span class="help-desktop">Rueda para acercar</span><span class="help-mobile">Pellizca para acercar</span>
-            </p>
+            <div class="viewer-footer">
+                <p id="viewerHelp" class="viewer-help">
+                    Arrastra para rotar <span class="hint-separator">·</span>
+                    <span class="help-desktop">Rueda para acercar</span><span class="help-mobile">Pellizca para acercar</span>
+                </p>
+                <div id="loadingOverlay" class="viewer-message" role="status">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="loader-title">Iniciando visor…</span>
+                    <progress id="loader-progress" max="100" aria-label="Progreso de la descarga" hidden></progress>
+                </div>
+                <div id="viewerError" class="viewer-message viewer-error" hidden>
+                    <p id="errorText" role="alert"></p>
+                    <button id="retry" class="control" type="button">Reintentar</button>
+                </div>
+            </div>
         </main>
 
         <aside id="infoPanel" class="panel info-panel" aria-labelledby="modelTitle" hidden>

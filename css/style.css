@@ -380,23 +380,52 @@ button:disabled { cursor: default; opacity: .5; }
 .zoom-controls {
     position: absolute;
     z-index: 1;
-    top: .55rem;
-    right: max(1rem, env(safe-area-inset-right));
+    top: .3rem;
+    right: max(.6rem, env(safe-area-inset-right));
     display: grid;
-    gap: .45rem;
+    gap: .15rem;
 }
 
-.zoom-controls button {
+.zoom-controls .control,
+.zoom-controls .control:hover:not(:disabled) {
+    border: 0;
+    background: transparent;
+}
+
+.zoom-controls .control {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    width: 46px;
-    min-height: 46px;
+    width: 44px;
+    height: 44px;
     place-items: center;
-    background: #182638ed;
-    font-size: 1.55rem;
+    padding: 0;
+    font-size: 1.3rem;
     font-weight: 450;
     line-height: 1;
-    box-shadow: inset 0 1px 0 #f4f8ff10, 0 3px 12px #050a1540;
 }
+
+.zoom-controls .control::before {
+    position: absolute;
+    z-index: -1;
+    inset: 4px;
+    border: 1px solid #38485e;
+    border-radius: 9px;
+    background: #182638ed;
+    box-shadow: inset 0 1px 0 #f4f8ff10, 0 3px 12px #050a1540;
+    content: "";
+}
+
+.zoom-controls .control:hover:not(:disabled)::before { background: #24354b; border-color: #66738a; }
+.zoom-controls .center-symbol { width: 20px; height: 20px; }
+
+.viewer-footer {
+    display: grid;
+    justify-items: center;
+    padding-inline: max(.55rem, env(safe-area-inset-left)) max(.55rem, env(safe-area-inset-right));
+}
+
+.viewer-footer:has(.viewer-message:not([hidden])) .viewer-help { display: none; }
 
 .viewer-help {
     margin: 0;
@@ -410,28 +439,23 @@ button:disabled { cursor: default; opacity: .5; }
 .help-mobile { display: none; }
 
 .viewer-message {
-    position: absolute;
-    z-index: 1;
-    top: .65rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(24rem, calc(100% - 7.25rem));
+    width: min(32rem, 100%);
+    margin: .3rem 0 .65rem;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: .45rem .65rem;
-    padding: .65rem .8rem;
+    padding: .4rem .65rem;
     border: 1px solid var(--line);
     border-radius: 10px;
     background: #152137f5;
-    font-size: .9rem;
-    pointer-events: none;
+    font-size: .85rem;
+    overflow-wrap: anywhere;
 }
 
 .viewer-message progress { grid-column: 2; width: 100%; accent-color: var(--accent); }
-.viewer-error { grid-template-columns: minmax(0, 1fr); border-color: #a46c76; pointer-events: auto; }
+.viewer-error { grid-template-columns: minmax(0, 1fr) auto; border-color: #a46c76; }
 .viewer-error p { margin: 0; }
-.viewer-error button { justify-self: start; }
 
 .spinner {
     width: 1rem;
@@ -554,8 +578,6 @@ button:disabled { cursor: default; opacity: .5; }
         box-shadow: 0 -16px 35px #02050a80;
     }
     #orientation { width: 72px; height: 72px; }
-    .zoom-controls { top: .05rem; right: max(.8rem, env(safe-area-inset-right)); gap: .32rem; }
-    .zoom-controls button { width: 44px; min-height: 44px; }
     .drawer-backdrop {
         position: absolute;
         z-index: 2;

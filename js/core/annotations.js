@@ -2,11 +2,14 @@ import { MathUtils, Raycaster, Vector2, Vector3 } from 'three';
 import { acceleratedRaycast, MeshBVH } from '../../vendor/three-mesh-bvh/index.module.js';
 import { setupAnnotationEditor } from './annotation-editor.js';
 
+const validPosition = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
+
 export function validAnnotations(entries) {
     return Array.isArray(entries) && entries.every(entry =>
         entry && ['id', 'title', 'description'].every(key =>
             typeof entry[key] === 'string' && entry[key].trim()) &&
-        Array.isArray(entry.position) && entry.position.length === 3 && entry.position.every(Number.isFinite)) &&
+        validPosition(entry.position) &&
+        (entry.alternatePosition === undefined || validPosition(entry.alternatePosition))) &&
         new Set(entries.map(entry => entry.id)).size === entries.length;
 }
 
@@ -73,7 +76,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         marker.button.setAttribute('aria-expanded', 'true');
         positionCard(marker, viewport.clientWidth, viewport.clientHeight);
         close.focus({ preventScroll: true });
-        if (model.focusAnnotations) focusPoint(object.localToWorld(marker.position.clone()));
+        if (model.focusAnnotations) focusPoint(object.localToWorld(marker.visiblePosition.clone()));
     }
 
     function markerAtPointer(event, target) {
@@ -113,6 +116,19 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         const cosine = raycaster.ray.direction.dot(forward);
         raycaster.near = camera.near / cosine;
         raycaster.far = Math.min(camera.far / cosine, maxDistance);
+    }
+
+    function visiblePosition(positions) {
+        for (const position of positions) {
+            world.copy(position).applyMatrix4(object.matrixWorld);
+            projected.copy(world).project(camera);
+            const inFrame = Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1 && Math.abs(projected.z) <= 1;
+            if (!inFrame) continue;
+            // Stop just short of the anchor so its own triangle does not hide it.
+            setRay(projected.x, projected.y, camera.position.distanceTo(world) - epsilon);
+            if (!raycaster.intersectObjects(geometry(), false).length) return position;
+        }
+        return null;
     }
 
     function pick(clientX, clientY) {
@@ -174,7 +190,9 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
                 button.setAttribute('aria-label', entry.title);
                 button.setAttribute('aria-controls', card.id);
                 button.setAttribute('aria-expanded', 'false');
-                const marker = { entry, button, position: new Vector3().fromArray(entry.position), x: 0, y: 0 };
+                const positions = [entry.position, entry.alternatePosition].filter(Boolean)
+                    .map(values => new Vector3().fromArray(values));
+                const marker = { entry, button, positions, visiblePosition: null, x: 0, y: 0 };
                 button.addEventListener('click', event => openCard(markerAtPointer(event, marker)));
                 return marker;
             });
@@ -195,16 +213,9 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
             const height = viewport.clientHeight;
             camera.getWorldDirection(forward);
             for (const marker of markers) {
-                world.copy(marker.position).applyMatrix4(object.matrixWorld);
-                projected.copy(world).project(camera);
-                let visible = Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1 && Math.abs(projected.z) <= 1;
-                if (visible) {
-                    // Stop just short of the anchor to ignore numerical error at its own triangle.
-                    setRay(projected.x, projected.y, camera.position.distanceTo(world) - epsilon);
-                    visible = !raycaster.intersectObjects(geometry(), false).length;
-                }
-                marker.button.hidden = !visible;
-                if (visible) {
+                marker.visiblePosition = visiblePosition(marker.positions);
+                marker.button.hidden = !marker.visiblePosition;
+                if (marker.visiblePosition) {
                     marker.x = (projected.x + 1) * width / 2;
                     marker.y = (1 - projected.y) * height / 2;
                     marker.button.style.transform = `translate(${marker.x}px, ${marker.y}px) translate(-50%, -50%)`;

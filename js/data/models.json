@@ -434,19 +434,22 @@
                     "id": "reborde-orbitario-superior-derecho",
                     "title": "Fractura del reborde orbitario superior derecho",
                     "description": "Discontinuidad del borde óseo que delimita superiormente la órbita y contribuye a proteger su contenido.",
-                    "position": [-0.1217567, 0.5715666, 0.1945581]
+                    "position": [-0.1217567, 0.5715666, 0.1945581],
+                    "alternatePosition": [-0.2504401, 0.573759, 0.1872644]
                 },
                 {
                     "id": "hueso-frontal-derecho",
                     "title": "Fractura del hueso frontal derecho",
                     "description": "Alteración de la continuidad del hueso frontal en la región próxima a la órbita derecha.",
-                    "position": [-0.2125566, 0.6543713, 0.1616196]
+                    "position": [-0.2125566, 0.6543713, 0.1616196],
+                    "alternatePosition": [-0.2934426, 0.6754523, 0.0574424]
                 },
                 {
                     "id": "hueso-temporal-derecho",
                     "title": "Fractura del hueso temporal derecho",
                     "description": "Lesión ósea en la región lateral del cráneo, por encima del arco cigomático derecho.",
-                    "position": [-0.2812626, 0.556966, 0.0676085]
+                    "position": [-0.2812626, 0.556966, 0.0676085],
+                    "alternatePosition": [-0.2745387, 0.5721908, 0.0150569]
                 }
             ]
         },
