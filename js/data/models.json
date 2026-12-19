@@ -22,7 +22,8 @@
                 "mandibular-fracture-osteosynthesis",
                 "bilateral-comminuted-mandibular-fracture-ballistic",
                 "panfacial-fracture-ballistic",
-                "perdida-osea-craneofacial-balistica"
+                "perdida-osea-craneofacial-balistica",
+                "fractura-orbitocigomatica-frontotemporal-balistica"
             ]
         },
         {
@@ -387,7 +388,65 @@
                     "id": "soporte-dentoalveolar",
                     "title": "Pérdida de soporte dentoalveolar",
                     "description": "Ausencia de segmentos alveolares que compromete el soporte de las piezas dentarias y la continuidad de las arcadas.",
-                    "position": [-0.0494554, 0.3050533, 0.2310179]
+                    "position": [-0.0492888, 0.3048893, 0.2310467]
+                }
+            ]
+        },
+        {
+            "id": "fractura-orbitocigomatica-frontotemporal-balistica",
+            "name": "Fractura orbito-cigomática y frontotemporal por proyectil balístico",
+            "category": "Traumatología maxilofacial",
+            "path": "./modelos/web/fractura-orbitocigomatica-frontotemporal-balistica-web.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [-2.3645, -47.1825, 11.5035],
+            "rotation": [0, 0, 0],
+            "camera": [-55, 14, 120],
+            "target": [0, 0, 0],
+            "description": "Representación anatómica educativa de un traumatismo craneofacial por proyectil balístico, caracterizado por fracturas unilaterales del complejo cigomático-maxilar, el arco cigomático, el reborde orbitario superior y los huesos frontal y temporal del lado derecho. El modelo representa la condición previa a la reconstrucción quirúrgica.",
+            "provenance": {
+                "description": "Representación sintética de uso exclusivamente educativo, independiente de la tomografía del paciente. Se inspira en la figura 10 del caso clínico 4 de Momeni Roochi y Razmara (2020).",
+                "reference": {
+                    "citation": "Momeni Roochi, M., & Razmara, F. (2020). Maxillofacial gunshot injures and their therapeutic challenges: Case series. Clinical Case Reports, 8(6), 1094–1100.",
+                    "doi": "10.1002/ccr3.2827",
+                    "url": "https://doi.org/10.1002/ccr3.2827",
+                    "fullTextUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7303870/",
+                    "license": "CC BY 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+                },
+                "licenseNote": "La licencia CC BY 4.0 corresponde exclusivamente a la publicación de referencia. El GLB es un recurso independiente."
+            },
+            "focusAnnotations": true,
+            "annotations": [
+                {
+                    "id": "complejo-cigomatico-maxilar-derecho",
+                    "title": "Fractura del complejo cigomático-maxilar derecho",
+                    "description": "Compromiso de las estructuras óseas que conforman el pómulo, el soporte lateral del tercio medio facial y parte de la órbita.",
+                    "position": [-0.1970937, 0.3632003, 0.203496]
+                },
+                {
+                    "id": "arco-cigomatico-derecho",
+                    "title": "Fractura del arco cigomático derecho",
+                    "description": "Alteración de la continuidad del arco óseo lateral que puede comprometer la función mandibular y la apertura bucal.",
+                    "position": [-0.3046054, 0.4249133, -0.0024043]
+                },
+                {
+                    "id": "reborde-orbitario-superior-derecho",
+                    "title": "Fractura del reborde orbitario superior derecho",
+                    "description": "Discontinuidad del borde óseo que delimita superiormente la órbita y contribuye a proteger su contenido.",
+                    "position": [-0.1217567, 0.5715666, 0.1945581]
+                },
+                {
+                    "id": "hueso-frontal-derecho",
+                    "title": "Fractura del hueso frontal derecho",
+                    "description": "Alteración de la continuidad del hueso frontal en la región próxima a la órbita derecha.",
+                    "position": [-0.2125566, 0.6543713, 0.1616196]
+                },
+                {
+                    "id": "hueso-temporal-derecho",
+                    "title": "Fractura del hueso temporal derecho",
+                    "description": "Lesión ósea en la región lateral del cráneo, por encima del arco cigomático derecho.",
+                    "position": [-0.2812626, 0.556966, 0.0676085]
                 }
             ]
         },
