@@ -31,6 +31,13 @@ export function setupModelInfo(container) {
         const heading = document.createElement('h3');
         heading.id = 'model-source-title';
         heading.textContent = 'Procedencia del modelo';
+        if (model.thumbnail) {
+            const image = document.createElement('img');
+            image.className = 'model-thumbnail';
+            image.src = model.thumbnail.path;
+            image.alt = model.thumbnail.alt;
+            section.append(image);
+        }
         section.append(heading, paragraph(provenance.description));
         const reference = provenance.reference;
         if (!reference) return;
@@ -42,7 +49,12 @@ export function setupModelInfo(container) {
         const license = document.createElement('p');
         license.append('Licencia de la publicación: ',
             externalLink(reference.license, reference.licenseUrl), '.');
-        section.append(bibliography, publication, doi, license,
-            paragraph(provenance.licenseNote));
+        section.append(bibliography, publication, doi);
+        if (reference.fullTextUrl) {
+            const fullText = document.createElement('p');
+            fullText.append(externalLink('Publicación completa', reference.fullTextUrl));
+            section.append(fullText);
+        }
+        section.append(license, paragraph(provenance.licenseNote));
     };
 }

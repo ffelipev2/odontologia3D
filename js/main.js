@@ -7,6 +7,7 @@ import { setupUI } from './core/ui.js';
 import { catalogGroups } from './core/catalog.js';
 import { disposeObject } from './core/utils.js';
 import { setupAnnotations, validAnnotations } from './core/annotations.js';
+import { setupAnnotationFocus } from './core/annotation-focus.js';
 
 const poseAdjustments = {
     a: ['x', -0.2], d: ['x', 0.2],
@@ -67,7 +68,9 @@ export async function init() {
     let fittedDistance = 1;
     const modelViews = new Map();
 
-    const annotations = setupAnnotations({ canvas, viewport, camera, calibration, requestRender });
+    const annotationFocus = setupAnnotationFocus(control, requestRender);
+    const annotations = setupAnnotations({ canvas, viewport, camera, calibration, requestRender,
+        focusPoint: annotationFocus.aimAt });
     const ui = setupUI({ models, groups, requestModel, reset, zoom, calibration, toggleCoords,
         copyCoords, formatCalibration, adjustPose, resetPose });
     const observeSize = new ResizeObserver(syncViewport);
@@ -78,6 +81,7 @@ export async function init() {
     canvas.addEventListener('webglcontextlost', event => {
         event.preventDefault();
         contextLost = true;
+        annotationFocus.cancel();
         annotations.suspend(true);
         pending?.abort();
         pending = undefined;
@@ -96,8 +100,9 @@ export async function init() {
 
     function requestRender() {
         if (frame || contextLost) return;
-        frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(time => {
             frame = 0;
+            annotationFocus.update(time);
             control.update();
             renderer.render(scene, camera);
             annotations.update();
@@ -128,6 +133,7 @@ export async function init() {
         const width = viewport.clientWidth;
         const height = viewport.clientHeight;
         if (width < 1 || height < 1) return;
+        annotationFocus.cancel();
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 800 ? 1.5 : 2));
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
@@ -150,6 +156,7 @@ export async function init() {
     }
 
     function frameModel(saved) {
+        annotationFocus.cancel();
         // OrbitControls applies pending damping deltas on update. Consume them before placing the camera.
         const damping = control.enableDamping;
         control.enableDamping = false;
@@ -185,6 +192,7 @@ export async function init() {
 
     async function requestModel(model) {
         if (contextLost) return;
+        annotationFocus.cancel();
         pending?.abort();
         pending = undefined;
         if (current?.model.id === model.id) {
@@ -238,6 +246,7 @@ export async function init() {
 
     function zoom(factor) {
         if (!current) return;
+        annotationFocus.cancel();
         const distance = camera.position.clone().sub(control.target);
         distance.setLength(THREE.MathUtils.clamp(distance.length() * factor,
             control.minDistance, control.maxDistance));
@@ -266,6 +275,7 @@ export async function init() {
 
     function adjustPose(key) {
         if (!coordsVisible || !current || !Object.hasOwn(poseAdjustments, key)) return false;
+        annotationFocus.cancel();
         const [field, change] = poseAdjustments[key];
         if (field === 'rotation') current.object.rotation.y += change;
         else current.object.position[field] += change;
@@ -317,6 +327,7 @@ export async function init() {
         if (!current || event.ctrlKey || event.altKey || event.metaKey) return;
         const angles = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] };
         if (Object.hasOwn(angles, event.key)) {
+            annotationFocus.cancel();
             const displacement = camera.position.clone().sub(control.target);
             const spherical = new THREE.Spherical().setFromVector3(displacement);
             const [theta, phi] = angles[event.key];

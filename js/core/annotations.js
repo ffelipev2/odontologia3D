@@ -10,7 +10,7 @@ export function validAnnotations(entries) {
         new Set(entries.map(entry => entry.id)).size === entries.length;
 }
 
-export function setupAnnotations({ canvas, viewport, camera, calibration, requestRender }) {
+export function setupAnnotations({ canvas, viewport, camera, calibration, requestRender, focusPoint }) {
     const toggle = document.getElementById('annotationsToggle');
     const edit = document.getElementById('annotationEdit');
     const layer = document.getElementById('annotationMarkers');
@@ -73,6 +73,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         marker.button.setAttribute('aria-expanded', 'true');
         positionCard(marker, viewport.clientWidth, viewport.clientHeight);
         close.focus({ preventScroll: true });
+        if (model.focusAnnotations) focusPoint(object.localToWorld(marker.position.clone()));
     }
 
     function markerAtPointer(event, target) {

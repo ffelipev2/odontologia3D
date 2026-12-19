@@ -21,7 +21,8 @@
             "models": [
                 "mandibular-fracture-osteosynthesis",
                 "bilateral-comminuted-mandibular-fracture-ballistic",
-                "panfacial-fracture-ballistic"
+                "panfacial-fracture-ballistic",
+                "perdida-osea-craneofacial-balistica"
             ]
         },
         {
@@ -323,6 +324,74 @@
                     "title": "Fracturas de la bóveda craneal",
                     "description": "Discontinuidades óseas que se extienden por la superficie superior de la bóveda craneal.",
                     "position": [0.1152384, 0.8467893, 0.0993676]
+                }
+            ]
+        },
+        {
+            "id": "perdida-osea-craneofacial-balistica",
+            "name": "Pérdida ósea craneofacial por proyectil balístico",
+            "category": "Traumatología maxilofacial",
+            "path": "./modelos/web/perdida-osea-craneofacial-balistica-web.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [-0.704, -47.5365, 10.913],
+            "rotation": [0, 0, 0],
+            "camera": [42, 10, 120],
+            "target": [0, 0, 0],
+            "description": "Representación educativa de un defecto óseo craneofacial extenso secundario a una lesión balística. La pérdida de estructuras del tercio medio e inferior del rostro compromete el maxilar, la mandíbula, los huesos nasales, el hueso cigomático y el reborde infraorbitario. El modelo representa la condición previa a la reconstrucción quirúrgica.",
+            "thumbnail": {
+                "path": "./img/perdida-osea-craneofacial-balistica.jpg",
+                "alt": "Vista oblicua del modelo con pérdida ósea en el tercio medio e inferior de la cara"
+            },
+            "provenance": {
+                "description": "Modelo anatómico sintético generado mediante inteligencia artificial con Tencent Hunyuan3D, inspirado en el caso 1, figura 1 de Mayo et al. (2022). Se elaboró de forma independiente de la segmentación tomográfica del paciente. Las regiones ausentes de la referencia visual se completaron de manera ilustrativa. Uso exclusivamente educativo, fuera del ámbito del diagnóstico y la planificación quirúrgica. Requiere validación anatómica especializada.",
+                "reference": {
+                    "citation": "Mayo, W., Haji Mohamad, A., Zazo, H., Zazo, A., Alhashemi, M., Meslmany, A., & Haddad, B. (2022). Facial defects reconstruction by titanium mesh bending using 3D printing technology: A report of two cases. Annals of Medicine and Surgery, 78, 103837.",
+                    "doi": "10.1016/j.amsu.2022.103837",
+                    "url": "https://doi.org/10.1016/j.amsu.2022.103837",
+                    "fullTextUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9207074/",
+                    "license": "CC BY 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+                },
+                "licenseNote": "La licencia CC BY 4.0 se indica exclusivamente para el artículo. El GLB es un recurso generado de forma independiente."
+            },
+            "focusAnnotations": true,
+            "annotations": [
+                {
+                    "id": "perdida-osea-maxilar",
+                    "title": "Pérdida ósea maxilar",
+                    "description": "Ausencia de una porción del maxilar que compromete la continuidad del tercio medio facial y el soporte dentario.",
+                    "position": [0.1082757, 0.4100568, 0.197281]
+                },
+                {
+                    "id": "defecto-mandibular",
+                    "title": "Defecto óseo mandibular",
+                    "description": "Pérdida de continuidad de la mandíbula, que altera su integridad estructural y puede afectar la función masticatoria.",
+                    "position": [0.1877496, 0.084296, 0.1971872]
+                },
+                {
+                    "id": "huesos-nasales",
+                    "title": "Compromiso de los huesos nasales",
+                    "description": "Pérdida de estructuras óseas que conforman el soporte de la región nasal.",
+                    "position": [-0.0316099, 0.5896802, 0.2689605]
+                },
+                {
+                    "id": "reborde-infraorbitario",
+                    "title": "Defecto del reborde infraorbitario",
+                    "description": "Alteración de la estructura ósea que delimita inferiormente la órbita.",
+                    "position": [0.1930439, 0.5164004, 0.2178653]
+                },
+                {
+                    "id": "compromiso-cigomatico",
+                    "title": "Compromiso cigomático",
+                    "description": "Pérdida ósea en la región que contribuye al contorno lateral del rostro y al soporte del complejo orbitario.",
+                    "position": [0.2763317, 0.4182405, 0.1469477]
+                },
+                {
+                    "id": "soporte-dentoalveolar",
+                    "title": "Pérdida de soporte dentoalveolar",
+                    "description": "Ausencia de segmentos alveolares que compromete el soporte de las piezas dentarias y la continuidad de las arcadas.",
+                    "position": [-0.0488979, 0.3033501, 0.2307046]
                 }
             ]
         },
