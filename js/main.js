@@ -30,9 +30,9 @@ async function readCatalog() {
         new Set(models.map(model => model.id)).size !== models.length) {
         throw new Error('El catálogo de modelos no es válido.');
     }
-    const visibleModels = models.filter(model => !model.hidden);
-    if (!visibleModels.length) throw new Error('El catálogo no tiene modelos visibles.');
-    return { models: visibleModels, groups: catalogGroups(models, categories) };
+    const groups = catalogGroups(models, categories);
+    if (!groups.length) throw new Error('El catálogo no tiene modelos visibles.');
+    return groups;
 }
 
 export async function init() {
@@ -41,7 +41,8 @@ export async function init() {
     const viewport = document.getElementById('viewport');
     if (calibration) document.title = 'Calibración · Visor Anatómico 3D';
 
-    const { models, groups } = await readCatalog();
+    const groups = await readCatalog();
+    const initialModel = groups[0].models[0];
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -71,7 +72,7 @@ export async function init() {
     const annotationFocus = setupAnnotationFocus(control, requestRender);
     const annotations = setupAnnotations({ canvas, viewport, camera, calibration, requestRender,
         focusPoint: annotationFocus.aimAt });
-    const ui = setupUI({ models, groups, requestModel, reset, zoom, calibration, toggleCoords,
+    const ui = setupUI({ initialModelId: initialModel.id, groups, requestModel, reset, zoom, calibration, toggleCoords,
         copyCoords, formatCalibration, adjustPose, resetPose });
     const observeSize = new ResizeObserver(syncViewport);
     observeSize.observe(viewport);
@@ -91,12 +92,12 @@ export async function init() {
         contextLost = false;
         annotations.suspend(false);
         if (current) ui.showModel(current.model);
-        else requestModel(models[0]);
+        else requestModel(initialModel);
         requestRender();
     });
 
     syncViewport();
-    await requestModel(models[0]);
+    await requestModel(initialModel);
 
     function requestRender() {
         if (frame || contextLost) return;

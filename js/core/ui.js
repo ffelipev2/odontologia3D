@@ -1,7 +1,7 @@
 import { setupCatalog } from './catalog.js';
 import { setupModelInfo } from './model-info.js';
 
-export function setupUI({ models, groups, requestModel, reset, zoom, calibration, toggleCoords,
+export function setupUI({ initialModelId, groups, requestModel, reset, zoom, calibration, toggleCoords,
     copyCoords, formatCalibration, adjustPose, resetPose }) {
     const byId = id => document.getElementById(id);
     const mobile = matchMedia('(max-width: 800px), (max-width: 1100px) and (max-height: 500px)');
@@ -70,7 +70,7 @@ export function setupUI({ models, groups, requestModel, reset, zoom, calibration
     }
 
     const catalog = setupCatalog({
-        container: byId('modelList'), groups, initialModelId: models[0].id,
+        container: byId('modelList'), groups, initialModelId,
         onSelect(model) {
             if (mobile.matches) {
                 menuOpen = false;

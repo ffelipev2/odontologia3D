@@ -8,18 +8,17 @@ const catalog = JSON.parse(await readFile(new URL('../js/data/models.json', impo
 test('las cuatro categorías contienen exactamente los diez modelos visibles, en el orden solicitado', () => {
     const groups = catalogGroups(catalog.models, catalog.categories);
     assert.deepEqual(groups.map(group => [group.name, group.models.map(model => model.id)]), [
-        ['Anatomía craneofacial', ['jaw3']],
-        ['Anatomía dental', ['molar-longitudinal-section', 'tooth']],
         ['Traumatología maxilofacial', [
             'bilateral-comminuted-mandibular-fracture-ballistic',
             'panfacial-fracture-ballistic', 'perdida-osea-craneofacial-balistica',
             'fractura-orbitocigomatica-frontotemporal-balistica',
             'fractura-mandibular-conminuta-balistica-preoperatorio'
         ]],
+        ['Anatomía craneofacial', ['jaw3']],
+        ['Anatomía dental', ['molar-longitudinal-section', 'tooth']],
         ['Implantología y cirugía', ['dental-implant-section', 'third-molar-horizontal']]
     ]);
     assert.equal(groups.flatMap(group => group.models).length, 10);
-    assert.equal(groups[0].models[0], catalog.models[0]);
 });
 
 test('se puede ampliar el catálogo con datos, sin cambiar la interfaz', () => {

@@ -1,6 +1,18 @@
 {
     "categories": [
         {
+            "id": "traumatologia-maxilofacial",
+            "name": "Traumatología maxilofacial",
+            "models": [
+                "mandibular-fracture-osteosynthesis",
+                "bilateral-comminuted-mandibular-fracture-ballistic",
+                "panfacial-fracture-ballistic",
+                "perdida-osea-craneofacial-balistica",
+                "fractura-orbitocigomatica-frontotemporal-balistica",
+                "fractura-mandibular-conminuta-balistica-preoperatorio"
+            ]
+        },
+        {
             "id": "anatomia-craneofacial",
             "name": "Anatomía craneofacial",
             "models": [
@@ -13,18 +25,6 @@
             "models": [
                 "molar-longitudinal-section",
                 "tooth"
-            ]
-        },
-        {
-            "id": "traumatologia-maxilofacial",
-            "name": "Traumatología maxilofacial",
-            "models": [
-                "mandibular-fracture-osteosynthesis",
-                "bilateral-comminuted-mandibular-fracture-ballistic",
-                "panfacial-fracture-ballistic",
-                "perdida-osea-craneofacial-balistica",
-                "fractura-orbitocigomatica-frontotemporal-balistica",
-                "fractura-mandibular-conminuta-balistica-preoperatorio"
             ]
         },
         {
