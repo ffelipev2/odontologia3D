@@ -208,6 +208,7 @@
         },
         {
             "id": "bilateral-comminuted-mandibular-fracture-ballistic",
+            "caseId": "01",
             "name": "Fractura mandibular conminuta bilateral por proyectil balístico",
             "category": "Traumatología maxilofacial",
             "path": "./modelos/traumatologia-maxilofacial/caso-01-fractura-mandibular-conminuta-bilateral-balistica.glb",
@@ -284,6 +285,7 @@
         },
         {
             "id": "panfacial-fracture-ballistic",
+            "caseId": "02",
             "name": "Fractura panfacial por proyectil balístico",
             "category": "Traumatología maxilofacial",
             "path": "./modelos/traumatologia-maxilofacial/caso-02-fractura-panfacial-balistica.glb",
@@ -346,6 +348,7 @@
         },
         {
             "id": "perdida-osea-craneofacial-balistica",
+            "caseId": "03",
             "name": "Pérdida ósea craneofacial por proyectil balístico",
             "category": "Traumatología maxilofacial",
             "path": "./modelos/traumatologia-maxilofacial/caso-03-perdida-osea-craneofacial-balistica.glb",
@@ -410,6 +413,7 @@
         },
         {
             "id": "fractura-orbitocigomatica-frontotemporal-balistica",
+            "caseId": "04",
             "name": "Fractura orbito-cigomática y frontotemporal por proyectil balístico",
             "category": "Traumatología maxilofacial",
             "path": "./modelos/traumatologia-maxilofacial/caso-04-fractura-orbitocigomatica-frontotemporal-balistica.glb",

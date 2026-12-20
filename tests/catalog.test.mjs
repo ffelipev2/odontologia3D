@@ -19,6 +19,7 @@ test('las cuatro categorías mantienen las diez entradas del menú en el orden s
         ['Implantología y cirugía', ['dental-implant-section', 'third-molar-horizontal']]
     ]);
     assert.equal(groups.flatMap(group => group.entries).length, 10);
+    assert.deepEqual(groups[0].entries.map(([model]) => model.caseId), ['01', '02', '03', '04', '05']);
 });
 
 test('el caso 05 agrupa sus dos etapas bajo una sola entrada con referencia compartida', () => {
