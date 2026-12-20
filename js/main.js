@@ -19,7 +19,7 @@ const poseAdjustments = {
 async function readCatalog() {
     const response = await fetch('./js/data/models.json');
     if (!response.ok) throw new Error(`Catálogo no disponible: HTTP ${response.status}`);
-    const { models, categories } = await response.json();
+    const { models, categories, cases = {} } = await response.json();
     if (!Array.isArray(models) || !models.length || !models.every(model =>
         model && ['id', 'name', 'path'].every(key => typeof model[key] === 'string' && model[key].trim()) &&
         (model.hidden === undefined || typeof model.hidden === 'boolean') &&
@@ -32,7 +32,7 @@ async function readCatalog() {
     }
     const groups = catalogGroups(models, categories);
     if (!groups.length) throw new Error('El catálogo no tiene modelos visibles.');
-    return groups;
+    return { groups, cases };
 }
 
 export async function init() {
@@ -41,8 +41,8 @@ export async function init() {
     const viewport = document.getElementById('viewport');
     if (calibration) document.title = 'Calibración · Visor Anatómico 3D';
 
-    const groups = await readCatalog();
-    const initialModel = groups[0].models[0];
+    const { groups, cases } = await readCatalog();
+    const initialModel = groups[0].entries[0][0];
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -72,7 +72,7 @@ export async function init() {
     const annotationFocus = setupAnnotationFocus(control, requestRender);
     const annotations = setupAnnotations({ canvas, viewport, camera, calibration, requestRender,
         focusPoint: annotationFocus.aimAt });
-    const ui = setupUI({ initialModelId: initialModel.id, groups, requestModel, reset, zoom, calibration, toggleCoords,
+    const ui = setupUI({ initialModelId: initialModel.id, groups, cases, requestModel, reset, zoom, calibration, toggleCoords,
         copyCoords, formatCalibration, adjustPose, resetPose });
     const observeSize = new ResizeObserver(syncViewport);
     observeSize.observe(viewport);
@@ -156,7 +156,7 @@ export async function init() {
         frameModel();
     }
 
-    function frameModel(saved) {
+    function frameModel(saved, comparisonView) {
         annotationFocus.cancel();
         // OrbitControls applies pending damping deltas on update. Consume them before placing the camera.
         const damping = control.enableDamping;
@@ -175,7 +175,10 @@ export async function init() {
         direction.normalize();
         current.cameraBounds = cameraBounds(object, sphere.center, direction, camera.up);
         fittedDistance = defaultDistance();
-        if (saved) {
+        if (comparisonView) {
+            control.target.copy(sphere.center).addScaledVector(comparisonView.targetOffset, sphere.radius);
+            camera.position.copy(control.target).addScaledVector(comparisonView.cameraOffset, fittedDistance);
+        } else if (saved) {
             const zoomScale = model.framing === 'manual' ? 1 : viewportScale() / saved.viewportScale;
             control.target.copy(saved.target);
             camera.position.copy(saved.target).addScaledVector(saved.offset, zoomScale);
@@ -202,7 +205,7 @@ export async function init() {
         }
         const operation = new AbortController();
         pending = operation;
-        ui.start(model.name);
+        ui.start(model);
         try {
             const object = await loadModel(model, {
                 signal: operation.signal,
@@ -213,6 +216,10 @@ export async function init() {
                 disposeObject(object);
                 return;
             }
+            const comparisonView = model.caseId && current?.model.caseId === model.caseId ? {
+                cameraOffset: camera.position.clone().sub(control.target).divideScalar(fittedDistance),
+                targetOffset: control.target.clone().sub(current.sphere.center).divideScalar(current.sphere.radius)
+            } : null;
             if (current) {
                 annotations.setModel(null);
                 modelViews.set(current.model.id, {
@@ -232,7 +239,7 @@ export async function init() {
             }
             current = { model, object, sphere: null };
             scene.add(object);
-            frameModel(saved);
+            frameModel(saved, comparisonView);
             annotations.setModel(object, model, current.sphere.radius);
             ui.showModel(model);
         } catch (error) {

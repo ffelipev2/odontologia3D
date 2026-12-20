@@ -1,7 +1,12 @@
 import { setupCatalog } from './catalog.js';
 import { setupModelInfo } from './model-info.js';
 
-export function setupUI({ initialModelId, groups, requestModel, reset, zoom, calibration, toggleCoords,
+const stageLabels = {
+    preoperatorio: 'Preoperatorio',
+    postoperatorio: 'Postoperatorio'
+};
+
+export function setupUI({ initialModelId, groups, cases, requestModel, reset, zoom, calibration, toggleCoords,
     copyCoords, formatCalibration, adjustPose, resetPose }) {
     const byId = id => document.getElementById(id);
     const mobile = matchMedia('(max-width: 800px), (max-width: 1100px) and (max-height: 500px)');
@@ -9,7 +14,7 @@ export function setupUI({ initialModelId, groups, requestModel, reset, zoom, cal
     const sidebar = byId('sidebar');
     const menuToggle = byId('menuToggle');
     const info = byId('infoPanel');
-    const showModelInfo = setupModelInfo(info);
+    const showModelInfo = setupModelInfo(info, cases);
     const infoToggle = byId('infoToggle');
     const infoDock = byId('infoDock');
     const backdrop = byId('drawerBackdrop');
@@ -20,11 +25,33 @@ export function setupUI({ initialModelId, groups, requestModel, reset, zoom, cal
     const progress = byId('loader-progress');
     const error = byId('viewerError');
     const retry = byId('retry');
+    const caseStages = byId('caseStages');
     const controls = ['btn-reset', 'zoomIn', 'zoomOut'].map(byId);
     let menuOpen = false;
     let infoOpen = false;
     let infoTrigger = infoToggle;
     let displayedModel;
+    let displayedStages;
+
+    function showCaseStages(stages, id) {
+        if (stages !== displayedStages) {
+            displayedStages = stages;
+            caseStages.hidden = stages.length < 2;
+            const buttons = caseStages.hidden ? [] : stages.map(model => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'control';
+                button.value = model.id;
+                button.textContent = stageLabels[model.stage] ?? model.stage;
+                button.addEventListener('click', () => requestModel(model));
+                return button;
+            });
+            caseStages.replaceChildren(...buttons);
+        }
+        for (const button of caseStages.children) {
+            button.setAttribute('aria-pressed', String(button.value === id));
+        }
+    }
 
     function clearExport() {
         byId('coordsJson').hidden = true;
@@ -116,11 +143,12 @@ export function setupUI({ initialModelId, groups, requestModel, reset, zoom, cal
     syncPanels();
 
     return {
-        start(name) {
+        start(model) {
             error.hidden = true;
             loading.hidden = false;
             progress.hidden = true;
-            byId('loader-title').textContent = `Cargando ${name}…`;
+            const stage = stageLabels[model.stage];
+            byId('loader-title').textContent = `Cargando ${model.name}${stage ? ` · ${stage}` : ''}…`;
         },
         progress(value) {
             progress.hidden = false;
@@ -140,10 +168,11 @@ export function setupUI({ initialModelId, groups, requestModel, reset, zoom, cal
             category.textContent = model.category ?? '';
             category.hidden = !model.category;
             byId('orientation').hidden = false;
-            byId('modelTitle').textContent = model.name;
+            const stage = stageLabels[model.stage];
+            byId('modelTitle').textContent = stage ? `${model.name} · ${stage}` : model.name;
             byId('modelDescription').textContent = model.description ?? '';
             showModelInfo(model);
-            catalog.setActive(model.id);
+            showCaseStages(catalog.setActive(model.id), model.id);
             controls.forEach(button => { button.disabled = false; });
         },
         showError(message, retryAction) {

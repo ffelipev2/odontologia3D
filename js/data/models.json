@@ -9,7 +9,8 @@
                 "panfacial-fracture-ballistic",
                 "perdida-osea-craneofacial-balistica",
                 "fractura-orbitocigomatica-frontotemporal-balistica",
-                "fractura-mandibular-conminuta-balistica-preoperatorio"
+                "fractura-mandibular-conminuta-balistica-preoperatorio",
+                "fractura-mandibular-conminuta-balistica-postoperatorio"
             ]
         },
         {
@@ -36,6 +37,19 @@
             ]
         }
     ],
+    "cases": {
+        "05": {
+            "reference": {
+                "citation": "Pampin F, Sanhueza V, Echeverry V, Henríquez A, Salvador I, Bustos A. Manejo de fractura mandibular conminuta por impacto balístico con tutor externo en conjunto con placas de osteosíntesis. Reporte de caso y revisión de la literatura. Revista Médica Herediana. 2025;36(2):157–162.",
+                "doi": "10.20453/rmh.v36i2.5912",
+                "url": "https://doi.org/10.20453/rmh.v36i2.5912",
+                "fullTextUrl": "https://revistas.upch.edu.pe/RMH/article/view/5912",
+                "license": "CC BY 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "licenseNote": "La licencia CC BY 4.0 corresponde a la publicación de referencia. Los GLB son recursos independientes."
+        }
+    },
     "models": [
         {
             "id": "jaw3",
@@ -459,7 +473,7 @@
             "id": "fractura-mandibular-conminuta-balistica-preoperatorio",
             "caseId": "05",
             "stage": "preoperatorio",
-            "name": "Fractura mandibular conminuta por proyectil balístico — Preoperatorio",
+            "name": "Fractura mandibular conminuta por proyectil balístico",
             "category": "Traumatología maxilofacial",
             "path": "./modelos/traumatologia-maxilofacial/caso-05-fractura-mandibular-conminuta-balistica-preoperatorio.glb",
             "mtl": null,
@@ -470,16 +484,7 @@
             "target": [0, 0, 0],
             "description": "Representación tridimensional de una fractura mandibular conminuta por impacto balístico, con múltiples fragmentos óseos en la sínfisis, la parasínfisis y el cuerpo mandibular izquierdo, asociada a una fractura orbitocigomática del mismo lado. El modelo muestra la condición previa al tratamiento quirúrgico.",
             "provenance": {
-                "description": "Caso 05, etapa preoperatoria. Recreación anatómica educativa basada en la figura 1 del caso clínico publicado por Pampin y colaboradores (2025).",
-                "reference": {
-                    "citation": "Pampin F, Sanhueza V, Echeverry V, Henríquez A, Salvador I, Bustos A. Manejo de fractura mandibular conminuta por impacto balístico con tutor externo en conjunto con placas de osteosíntesis. Reporte de caso y revisión de la literatura. Revista Médica Herediana. 2025;36(2):157–162.",
-                    "doi": "10.20453/rmh.v36i2.5912",
-                    "url": "https://doi.org/10.20453/rmh.v36i2.5912",
-                    "fullTextUrl": "https://revistas.upch.edu.pe/RMH/article/view/5912",
-                    "license": "CC BY 4.0",
-                    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-                },
-                "licenseNote": "La licencia CC BY 4.0 corresponde a la publicación de referencia. El GLB es un recurso independiente."
+                "description": "Caso 05, etapa preoperatoria. Recreación anatómica educativa basada en la figura 1 del caso clínico publicado por Pampin y colaboradores (2025)."
             },
             "focusAnnotations": true,
             "annotations": [
@@ -493,7 +498,8 @@
                     "id": "parasinfisis-izquierda",
                     "title": "Parasínfisis izquierda",
                     "description": "Zona de discontinuidad ósea adyacente a la sínfisis mandibular.",
-                    "position": [0.0647577, 0.1404256, 0.2040133]
+                    "position": [0.088026, 0.1394809, 0.2235502],
+                    "alternatePosition": [0.1078979, 0.1284716, 0.2222959]
                 },
                 {
                     "id": "cuerpo-mandibular-izquierdo",
@@ -518,6 +524,75 @@
                     "title": "Alteración de la continuidad mandibular",
                     "description": "Borde óseo que delimita la interrupción de la continuidad estructural de la mandíbula en la región afectada.",
                     "position": [0.1204696, 0.1790582, 0.1739441]
+                }
+            ]
+        },
+        {
+            "id": "fractura-mandibular-conminuta-balistica-postoperatorio",
+            "caseId": "05",
+            "stage": "postoperatorio",
+            "name": "Fractura mandibular conminuta por proyectil balístico",
+            "category": "Traumatología maxilofacial",
+            "path": "./modelos/traumatologia-maxilofacial/caso-05-fractura-mandibular-balistica-postoperatorio-optimizado.glb",
+            "mtl": null,
+            "scale": [100, 100, 100],
+            "position": [0.9245, -44.3195, 15.1467],
+            "rotation": [0, 0, 0],
+            "camera": [62, 7, 120],
+            "target": [0, 0, 0],
+            "description": "Representación tridimensional del estado postoperatorio de una fractura mandibular conminuta por impacto balístico, tratada mediante fijación externa modular y una placa de osteosíntesis en el borde inferior mandibular. El modelo permite observar los segmentos óseos estabilizados y los elementos de fijación utilizados.",
+            "provenance": {
+                "description": "Caso 05, etapa postoperatoria. Recreación anatómica educativa basada en las figuras 2 y 3 del caso clínico publicado por Pampin y colaboradores (2025)."
+            },
+            "focusAnnotations": true,
+            "annotations": [
+                {
+                    "id": "tutor-externo-modular",
+                    "title": "Tutor externo modular",
+                    "description": "Sistema de fijación externo que estabiliza los segmentos mandibulares afectados.",
+                    "position": [0.2925552, 0.282716, -0.0492268]
+                },
+                {
+                    "id": "pines-fijacion-osea",
+                    "title": "Pines de fijación ósea",
+                    "description": "Elementos de anclaje que conectan la mandíbula con el sistema de fijación externa.",
+                    "position": [0.1053915, 0.0850549, 0.159345]
+                },
+                {
+                    "id": "barras-conexion",
+                    "title": "Barras de conexión",
+                    "description": "Componentes estructurales que unen los elementos del tutor externo.",
+                    "position": [-0.0607957, 0.0279324, 0.2382126]
+                },
+                {
+                    "id": "abrazaderas-fijacion",
+                    "title": "Abrazaderas de fijación",
+                    "description": "Piezas que conectan los pines con las barras del sistema de fijación.",
+                    "position": [0.2470773, 0.1894085, 0.0419909]
+                },
+                {
+                    "id": "placa-osteosintesis",
+                    "title": "Placa de osteosíntesis",
+                    "description": "Elemento de fijación interna situado en el borde inferior mandibular. Se aprecia mejor desde abajo.",
+                    "position": [0.0019838, 0.0627416, 0.2263774]
+                },
+                {
+                    "id": "tornillos-osteosintesis",
+                    "title": "Tornillos de osteosíntesis",
+                    "description": "Elementos que sujetan la placa al hueso mandibular.",
+                    "position": [0.0548117, 0.073596, 0.2079692]
+                },
+                {
+                    "id": "fragmentos-mandibulares-estabilizados",
+                    "title": "Fragmentos mandibulares estabilizados",
+                    "description": "Segmentos óseos de la fractura conminuta que siguen siendo visibles tras el tratamiento.",
+                    "position": [0.0434979, 0.12579, 0.1870066]
+                },
+                {
+                    "id": "fractura-orbitocigomatica-izquierda",
+                    "title": "Fractura orbitocigomática izquierda",
+                    "description": "Lesión del pómulo y el reborde orbitario izquierdo asociada al traumatismo inicial.",
+                    "position": [0.166323, 0.4345593, 0.1393871]
                 }
             ]
         },

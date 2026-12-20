@@ -13,15 +13,21 @@ export function catalogGroups(models, categories) {
             throw new Error('Las categorías del catálogo no son válidas.');
         }
         categoryIds.add(category.id);
-        const entries = category.models.map(id => {
+        const visibleModels = category.models.map(id => {
             if (!byId.has(id) || assigned.has(id)) {
                 throw new Error(`Modelo inexistente o repetido en el catálogo: ${id}`);
             }
             assigned.add(id);
             return byId.get(id);
         }).filter(model => !model.hidden);
-        return { id: category.id, name: category.name, models: entries };
-    }).filter(group => group.models.length);
+        const entries = new Map();
+        for (const model of visibleModels) {
+            const key = model.caseId ? `case:${model.caseId}` : `model:${model.id}`;
+            if (!entries.has(key)) entries.set(key, []);
+            entries.get(key).push(model);
+        }
+        return { id: category.id, name: category.name, entries: [...entries.values()] };
+    }).filter(group => group.entries.length);
     if (models.some(model => !model.hidden && !assigned.has(model.id))) {
         throw new Error('Hay modelos visibles sin una categoría asignada.');
     }
@@ -30,6 +36,7 @@ export function catalogGroups(models, categories) {
 
 export function setupCatalog({ container, groups, initialModelId, onSelect }) {
     const modelButtons = new Map();
+    const menuEntries = [];
     const groupStates = [];
     let activeGroup;
 
@@ -74,18 +81,21 @@ export function setupCatalog({ container, groups, initialModelId, onSelect }) {
         const state = { section, toggle, region };
         groupStates.push(state);
 
-        for (const model of group.models) {
+        for (const stages of group.entries) {
+            const model = stages[0];
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'model-button';
             button.dataset.model = model.id;
             const modelLabel = document.createElement('span');
             modelLabel.className = 'catalog-model-label';
-            modelLabel.textContent = model.name;
+            modelLabel.textContent = model.caseId ? `Caso ${model.caseId} · ${model.name}` : model.name;
             button.append(modelLabel);
             button.setAttribute('aria-pressed', 'false');
-            button.addEventListener('click', () => onSelect(model));
-            modelButtons.set(model.id, { button, state });
+            const entry = { button, state, stages, lastModel: model };
+            button.addEventListener('click', () => onSelect(entry.lastModel));
+            menuEntries.push(entry);
+            for (const stage of stages) modelButtons.set(stage.id, entry);
             list.append(button);
         }
         clip.append(list);
@@ -94,14 +104,15 @@ export function setupCatalog({ container, groups, initialModelId, onSelect }) {
         fragment.append(section);
         toggle.addEventListener('click', () =>
             expand(state, toggle.getAttribute('aria-expanded') !== 'true'));
-        expand(state, group.models.some(model => model.id === initialModelId));
+        expand(state, modelButtons.get(initialModelId)?.state === state);
     });
     container.replaceChildren(fragment);
 
     return {
         setActive(id) {
             const selected = modelButtons.get(id);
-            if (!selected) return;
+            if (!selected) return [];
+            selected.lastModel = selected.stages.find(model => model.id === id);
             activeGroup = selected.state;
             expand(activeGroup, true);
             for (const state of groupStates) {
@@ -109,12 +120,14 @@ export function setupCatalog({ container, groups, initialModelId, onSelect }) {
                 state.toggle.setAttribute('aria-disabled', String(active));
                 state.toggle.title = active ? 'La categoría del modelo activo permanece abierta' : '';
             }
-            for (const [modelId, { button }] of modelButtons) {
-                const active = modelId === id;
+            for (const entry of menuEntries) {
+                const { button } = entry;
+                const active = entry === selected;
                 button.setAttribute('aria-pressed', String(active));
                 if (active) button.setAttribute('aria-current', 'true');
                 else button.removeAttribute('aria-current');
             }
+            return selected.stages;
         }
     };
 }

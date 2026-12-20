@@ -235,6 +235,25 @@ button:disabled { cursor: default; opacity: .5; }
 }
 
 .viewer-toolbar p { margin: .2rem 0 0; color: var(--muted); font-size: clamp(.88rem, 2.9vw, 1.05rem); }
+
+.case-stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: .45rem;
+}
+
+.case-stages .control {
+    min-height: 44px;
+    font-size: .88rem;
+}
+
+.case-stages .control[aria-pressed="true"] {
+    color: #ffe3a6;
+    border-color: #b99659;
+    background: #382f26;
+}
+
 .viewer-surface { position: relative; min-height: 0; min-width: 0; overflow: clip; isolation: isolate; }
 
 .viewer-surface::before {

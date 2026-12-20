@@ -1,5 +1,5 @@
 // Optional source details belong to the selected model, never to the whole catalog.
-export function setupModelInfo(container) {
+export function setupModelInfo(container, cases) {
     const section = document.createElement('section');
     section.className = 'model-source';
     section.hidden = true;
@@ -32,7 +32,8 @@ export function setupModelInfo(container) {
         heading.id = 'model-source-title';
         heading.textContent = 'Procedencia del modelo';
         section.append(heading, paragraph(provenance.description));
-        const reference = provenance.reference;
+        const source = cases[model.caseId] ?? provenance;
+        const reference = source.reference;
         if (!reference) return;
         const bibliography = document.createElement('h3');
         bibliography.textContent = 'Referencia bibliográfica';
@@ -48,6 +49,6 @@ export function setupModelInfo(container) {
             fullText.append(externalLink('Publicación completa', reference.fullTextUrl));
             section.append(fullText);
         }
-        section.append(license, paragraph(provenance.licenseNote));
+        section.append(license, paragraph(source.licenseNote));
     };
 }

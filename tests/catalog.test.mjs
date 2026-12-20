@@ -5,9 +5,9 @@ import { catalogGroups } from '../js/core/catalog.js';
 
 const catalog = JSON.parse(await readFile(new URL('../js/data/models.json', import.meta.url), 'utf8'));
 
-test('las cuatro categorías contienen exactamente los diez modelos visibles, en el orden solicitado', () => {
+test('las cuatro categorías mantienen las diez entradas del menú en el orden solicitado', () => {
     const groups = catalogGroups(catalog.models, catalog.categories);
-    assert.deepEqual(groups.map(group => [group.name, group.models.map(model => model.id)]), [
+    assert.deepEqual(groups.map(group => [group.name, group.entries.map(([model]) => model.id)]), [
         ['Traumatología maxilofacial', [
             'bilateral-comminuted-mandibular-fracture-ballistic',
             'panfacial-fracture-ballistic', 'perdida-osea-craneofacial-balistica',
@@ -18,7 +18,19 @@ test('las cuatro categorías contienen exactamente los diez modelos visibles, en
         ['Anatomía dental', ['molar-longitudinal-section', 'tooth']],
         ['Implantología y cirugía', ['dental-implant-section', 'third-molar-horizontal']]
     ]);
-    assert.equal(groups.flatMap(group => group.models).length, 10);
+    assert.equal(groups.flatMap(group => group.entries).length, 10);
+});
+
+test('el caso 05 agrupa sus dos etapas bajo una sola entrada con referencia compartida', () => {
+    const [trauma] = catalogGroups(catalog.models, catalog.categories);
+    const stages = trauma.entries.at(-1);
+    assert.deepEqual(stages.map(model => [model.caseId, model.stage]), [
+        ['05', 'preoperatorio'],
+        ['05', 'postoperatorio']
+    ]);
+    assert.equal(new Set(stages.map(model => model.path)).size, 2);
+    assert.deepEqual(stages.map(model => model.annotations.length), [6, 8]);
+    assert.equal(catalog.cases['05'].reference.doi, '10.20453/rmh.v36i2.5912');
 });
 
 test('se puede ampliar el catálogo con datos, sin cambiar la interfaz', () => {
@@ -26,7 +38,7 @@ test('se puede ampliar el catálogo con datos, sin cambiar la interfaz', () => {
     const groups = catalogGroups([...catalog.models, model], [
         ...catalog.categories, { id: 'future-category', name: 'Future category', models: ['future'] }
     ]);
-    assert.equal(groups.at(-1).models[0], model);
+    assert.equal(groups.at(-1).entries[0][0], model);
 });
 
 test('los modelos ocultos y las categorías vacías no generan elementos de relleno', () => {
