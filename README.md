@@ -159,7 +159,9 @@ node --test tests/catalog.test.mjs tests/ballistic-model.test.mjs
 
 ## Modelos y dependencias
 
-Los archivos se agrupan según su categoría del catálogo. Los nombres `caso-01` a `caso-04` siguen el orden en **Traumatología maxilofacial**. La numeración de cada publicación se conserva en su ficha.
+Los archivos se agrupan según su categoría del catálogo. Los nombres `caso-01` a `caso-05` siguen el orden en **Traumatología maxilofacial**. La numeración de cada publicación se conserva en su ficha.
+
+El caso 05 registra la etapa preoperatoria en `modelos/traumatologia-maxilofacial/caso-05-fractura-mandibular-conminuta-balistica-preoperatorio.glb`. Para incorporar el postoperatorio, añade una entrada con ID y archivo propios inmediatamente después del preoperatorio, comparte `"caseId": "05"` y asigna `"stage": "postoperatorio"`. Cada etapa tendrá su propio encuadre y sus propias anotaciones.
 
 - `modelos/anatomia-craneofacial/mandibula-y-denticion.glb` aparece como **Mandíbula y dentición en 3D** y es el modelo inicial del visor. Ocupa 5,29 MB e incluye 398.836 triángulos comprimidos con Meshopt. Los mapas de color, normales y metalicidad/rugosidad van integrados en el GLB a 2048 px.
 - **Fractura mandibular con osteosíntesis** está oculto temporalmente con `"hidden": true` en su entrada del catálogo. Cambia la propiedad a `false` para mostrarlo de nuevo en **Traumatología maxilofacial**. El GLB en `modelos/reservados/fractura-mandibular-con-osteosintesis.glb` conserva la línea de fractura, la placa, cuatro tornillos y las texturas integradas. La entrada conserva la descripción y los cinco puntos calibrados. [Miniatura del modelo](img/fractura-mandibular-osteosintesis.jpg).
