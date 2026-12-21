@@ -24,7 +24,12 @@ body {
     overflow: hidden;
 }
 
-body.static-view { display: block; height: auto; overflow: auto; }
+[data-viewer-state="fallback"] body { display: block; height: auto; overflow: auto; }
+[data-viewer-state="fallback"] #workspace,
+[data-viewer-state="fallback"] #viewerActions,
+[data-viewer-state="fallback"] #viewerDock,
+[data-viewer-state="loading"] #staticCatalog,
+[data-viewer-state="ready"] #staticCatalog { display: none; }
 .static-catalog { max-width: 56rem; margin-inline: auto; padding: 1.25rem 1rem 3rem; }
 .static-catalog a { color: var(--accent); }
 .static-catalog h1 { margin-top: 0; }

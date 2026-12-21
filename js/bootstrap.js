@@ -1,19 +1,16 @@
-const staticCatalog = document.getElementById('staticCatalog');
-const viewer = ['workspace', 'viewerActions', 'viewerDock'].map(id => document.getElementById(id));
-
-function setInteractive(ready) {
-    document.body.classList.toggle('static-view', !ready);
-    staticCatalog.hidden = ready;
-    for (const element of viewer) element.hidden = !ready;
+function setViewerState(state) {
+    document.documentElement.dataset.viewerState = state;
 }
 
 try {
     const context = document.getElementById('c').getContext('webgl2', { alpha: true, antialias: true });
     if (context) {
-        const { init } = await import('./main.js');
-        await init({ context, setInteractive });
+        const { init } = await import('./main.js?v=viewer-states');
+        await init({ context, setViewerState });
+    } else {
+        setViewerState('fallback');
     }
 } catch (error) {
-    setInteractive(false);
+    setViewerState('fallback');
     console.warn('Se muestra el catálogo estático del visor.', error);
 }

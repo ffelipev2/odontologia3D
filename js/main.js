@@ -35,7 +35,7 @@ async function readCatalog() {
     return { groups, cases };
 }
 
-export async function init({ context, setInteractive }) {
+export async function init({ context, setViewerState }) {
     const calibration = new URLSearchParams(location.search).get('calibracion') === '1';
     const canvas = document.getElementById('c');
     const viewport = document.getElementById('viewport');
@@ -86,19 +86,20 @@ export async function init({ context, setInteractive }) {
         annotations.suspend(true);
         pending?.abort();
         pending = undefined;
-        setInteractive(false);
+        setViewerState('fallback');
     });
     canvas.addEventListener('webglcontextrestored', () => {
         contextLost = false;
         annotations.suspend(false);
-        setInteractive(true);
+        setViewerState('loading');
         syncViewport();
-        if (current) ui.showModel(current.model);
-        else requestModel(initialModel);
+        if (current) {
+            ui.showModel(current.model);
+            setViewerState('ready');
+        } else requestModel(initialModel);
         requestRender();
     });
 
-    setInteractive(true);
     syncViewport();
     await requestModel(initialModel);
 
@@ -206,6 +207,7 @@ export async function init({ context, setInteractive }) {
             ui.showModel(model);
             return;
         }
+        const hadModel = Boolean(current);
         const operation = new AbortController();
         pending = operation;
         ui.start(model);
@@ -245,10 +247,11 @@ export async function init({ context, setInteractive }) {
             frameModel(saved, comparisonView);
             annotations.setModel(object, model, current.sphere.radius);
             ui.showModel(model);
+            if (!hadModel) setViewerState('ready');
         } catch (error) {
             if (pending !== operation || operation.signal.aborted) return;
             console.error(`No se pudo cargar ${model.id}:`, error);
-            if (!current) setInteractive(false);
+            if (!hadModel) setViewerState('fallback');
             else ui.showError(`No se pudo cargar ${model.name}. Puedes reintentar o elegir otro modelo.`,
                 () => requestModel(model));
         } finally {
