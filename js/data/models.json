@@ -537,7 +537,7 @@
             "stage": "postoperatorio",
             "name": "Fractura mandibular conminuta por proyectil balístico",
             "category": "Traumatología maxilofacial",
-            "path": "./modelos/traumatologia-maxilofacial/caso-05-fractura-mandibular-balistica-postoperatorio-optimizado.glb",
+            "path": "./modelos/traumatologia-maxilofacial/caso-05-fractura-mandibular-balistica-postoperatorio-corregido-v2.glb",
             "mtl": null,
             "scale": [100, 100, 100],
             "position": [0.9245, -44.3195, 15.1467],
@@ -551,28 +551,22 @@
             "focusAnnotations": true,
             "annotations": [
                 {
-                    "id": "tutor-externo-modular",
-                    "title": "Tutor externo modular",
-                    "description": "Sistema de fijación externo que estabiliza los segmentos mandibulares afectados.",
-                    "position": [0.2925552, 0.282716, -0.0492268]
-                },
-                {
-                    "id": "pines-fijacion-osea",
-                    "title": "Pines de fijación ósea",
-                    "description": "Elementos de anclaje que conectan la mandíbula con el sistema de fijación externa.",
-                    "position": [0.1053915, 0.0850549, 0.159345]
-                },
-                {
                     "id": "barras-conexion",
-                    "title": "Barras de conexión",
-                    "description": "Componentes estructurales que unen los elementos del tutor externo.",
+                    "title": "Barras de fibra de carbono",
+                    "description": "Elementos que conectan los componentes del sistema de fijación externa.",
                     "position": [-0.0607957, 0.0279324, 0.2382126]
                 },
                 {
                     "id": "abrazaderas-fijacion",
-                    "title": "Abrazaderas de fijación",
-                    "description": "Piezas que conectan los pines con las barras del sistema de fijación.",
+                    "title": "Abrazaderas de conexión",
+                    "description": "Componentes que vinculan los pines con las barras del fijador externo.",
                     "position": [0.2470773, 0.1894085, 0.0419909]
+                },
+                {
+                    "id": "pines-fijacion-osea",
+                    "title": "Pines de fijación ósea",
+                    "description": "Elementos que anclan el sistema de fijación externa al hueso mandibular.",
+                    "position": [0.2386897, 0.2822266, -0.0511856]
                 },
                 {
                     "id": "placa-osteosintesis",
@@ -588,15 +582,16 @@
                 },
                 {
                     "id": "fragmentos-mandibulares-estabilizados",
-                    "title": "Fragmentos mandibulares estabilizados",
+                    "title": "Fragmentos óseos mandibulares",
                     "description": "Segmentos óseos de la fractura conminuta que siguen siendo visibles tras el tratamiento.",
                     "position": [0.0434979, 0.12579, 0.1870066]
                 },
                 {
-                    "id": "fractura-orbitocigomatica-izquierda",
-                    "title": "Fractura orbitocigomática izquierda",
-                    "description": "Lesión del pómulo y el reborde orbitario izquierdo asociada al traumatismo inicial.",
-                    "position": [0.166323, 0.4345593, 0.1393871]
+                    "id": "zona-fractura-mandibular",
+                    "title": "Zona de fractura mandibular",
+                    "description": "Discontinuidad ósea en el cuerpo mandibular izquierdo, en la región afectada por la fractura conminuta.",
+                    "position": [0.1130362, 0.1942136, 0.1424921],
+                    "alternatePosition": [0.1138853, 0.1853213, 0.1448307]
                 }
             ]
         },

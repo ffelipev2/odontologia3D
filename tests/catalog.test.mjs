@@ -30,7 +30,7 @@ test('el caso 05 agrupa sus dos etapas bajo una sola entrada con referencia comp
         ['05', 'postoperatorio']
     ]);
     assert.equal(new Set(stages.map(model => model.path)).size, 2);
-    assert.deepEqual(stages.map(model => model.annotations.length), [6, 8]);
+    assert.deepEqual(stages.map(model => model.annotations.length), [6, 7]);
     assert.equal(catalog.cases['05'].reference.doi, '10.20453/rmh.v36i2.5912');
 });
 
