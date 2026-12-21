@@ -35,7 +35,7 @@ async function readCatalog() {
     return { groups, cases };
 }
 
-export async function init() {
+export async function init({ context, setInteractive }) {
     const calibration = new URLSearchParams(location.search).get('calibracion') === '1';
     const canvas = document.getElementById('c');
     const viewport = document.getElementById('viewport');
@@ -43,7 +43,7 @@ export async function init() {
 
     const { groups, cases } = await readCatalog();
     const initialModel = groups[0].entries[0][0];
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
@@ -86,16 +86,19 @@ export async function init() {
         annotations.suspend(true);
         pending?.abort();
         pending = undefined;
-        ui.showError('Se interrumpió el acceso a la GPU. Reintenta para recuperar el visor.', () => location.reload());
+        setInteractive(false);
     });
     canvas.addEventListener('webglcontextrestored', () => {
         contextLost = false;
         annotations.suspend(false);
+        setInteractive(true);
+        syncViewport();
         if (current) ui.showModel(current.model);
         else requestModel(initialModel);
         requestRender();
     });
 
+    setInteractive(true);
     syncViewport();
     await requestModel(initialModel);
 
@@ -245,7 +248,8 @@ export async function init() {
         } catch (error) {
             if (pending !== operation || operation.signal.aborted) return;
             console.error(`No se pudo cargar ${model.id}:`, error);
-            ui.showError(`No se pudo cargar ${model.name}. Puedes reintentar o elegir otro modelo.`,
+            if (!current) setInteractive(false);
+            else ui.showError(`No se pudo cargar ${model.name}. Puedes reintentar o elegir otro modelo.`,
                 () => requestModel(model));
         } finally {
             if (pending === operation) pending = undefined;

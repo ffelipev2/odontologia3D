@@ -1,11 +1,19 @@
+const staticCatalog = document.getElementById('staticCatalog');
+const viewer = ['workspace', 'viewerActions', 'viewerDock'].map(id => document.getElementById(id));
+
+function setInteractive(ready) {
+    document.body.classList.toggle('static-view', !ready);
+    staticCatalog.hidden = ready;
+    for (const element of viewer) element.hidden = !ready;
+}
+
 try {
-    const { init } = await import('./main.js');
-    await init();
+    const context = document.getElementById('c').getContext('webgl2', { alpha: true, antialias: true });
+    if (context) {
+        const { init } = await import('./main.js');
+        await init({ context, setInteractive });
+    }
 } catch (error) {
-    console.error('No se pudo iniciar el visor:', error);
-    document.getElementById('loadingOverlay').hidden = true;
-    document.getElementById('errorText').textContent =
-        'No se pudo iniciar el visor. Verifica que WebGL esté disponible y que el sitio se haya cargado por completo.';
-    document.getElementById('viewerError').hidden = false;
-    document.getElementById('retry').onclick = () => location.reload();
+    setInteractive(false);
+    console.warn('Se muestra el catálogo estático del visor.', error);
 }

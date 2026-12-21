@@ -12,12 +12,14 @@ py -m http.server 8000 --bind 127.0.0.1
 
 El sitio se puede publicar en un alojamiento estático. El servidor debe ofrecer los archivos JavaScript y los modelos de `modelos/`. Las rutas relativas también funcionan cuando el sitio se publica dentro de una subcarpeta.
 
+El HTML inicial incluye las fichas que se muestran cuando WebGL o JavaScript no están disponibles. Al añadir o actualizar un modelo, guarda una captura real en `img/previews/<id>.jpg` y ejecuta `node scripts/render-static-catalog.mjs` para actualizar las fichas en `index.html`. Para comprobar que el HTML coincide con el catálogo, usa el mismo comando con `--check`.
+
 ## Usar el visor
 
 - Arrastra con un dedo o con el botón izquierdo para rotar. Pellizca o usa la rueda para hacer zoom. Para desplazar, arrastra con dos dedos o con el botón derecho.
 - Con el visor enfocado, usa las flechas para rotar, los signos `+` y `−` para acercar o alejar y **Inicio** para volver al encuadre. También están disponibles los botones de zoom y **Recentrar vista**.
 - En teléfonos, usa **Cambiar modelo** e **Información** en la barra inferior. Los controles de cámara quedan en el lateral derecho y la guía de ejes gira con la vista. Puedes cerrar el panel desde su botón, tocando fuera o con **Escape**.
-- Si falla una carga, el visor conserva el último modelo visible y ofrece **Reintentar**. Puedes elegir otro modelo durante una descarga.
+- Si falla una carga con un modelo ya visible, el visor conserva ese modelo y ofrece **Reintentar**. Si falla la carga inicial, se muestran las fichas estáticas. Puedes elegir otro modelo durante una descarga.
 - Al volver a un modelo en la misma pestaña se recuperan la orientación, el zoom y la posición de la vista. **Recentrar vista** devuelve la cámara al encuadre inicial.
 - En los modelos que muestran el botón **Anotaciones**, selecciona un marcador turquesa para leer su ficha. El botón muestra u oculta los puntos. Los marcadores desaparecen si la geometría los tapa al girar la vista.
 - En **Pérdida ósea craneofacial por proyectil balístico**, la cámara se orienta hacia el punto seleccionado. **Recentrar vista** recupera el encuadre general. La publicación de referencia está en **Información**.

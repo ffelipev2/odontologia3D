@@ -3,7 +3,19 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Visor Anatómico 3D · Odontología</title>
+    <title>Visor Anatómico 3D de Odontología | Anatomía dental y maxilofacial</title>
+    <meta name="description" content="Explora modelos 3D de anatomía dental, implantes y casos clínicos de traumatología maxilofacial con fichas educativas y anotaciones interactivas.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://felipeflores.tech/odontologia3D/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:url" content="https://felipeflores.tech/odontologia3D/">
+    <meta property="og:title" content="Visor Anatómico 3D de Odontología">
+    <meta property="og:description" content="Explora modelos 3D de anatomía dental, implantes y casos clínicos de traumatología maxilofacial con fichas educativas y anotaciones interactivas.">
+    <meta property="og:image" content="https://felipeflores.tech/odontologia3D/img/previews/bilateral-comminuted-mandibular-fracture-ballistic.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Modelo anatómico 3D de una fractura mandibular bilateral">
     <link rel="icon" href="img/logo.png">
     <link rel="stylesheet" href="css/style.css">
     <script type="importmap">
@@ -15,13 +27,13 @@
         }
     </script>
 </head>
-<body>
+<body class="static-view">
     <header class="navbar">
         <div class="brand">
             <img src="img/logo.png" alt="Universidad San Sebastián" width="56" height="56">
             <span>Visor Anatómico 3D</span>
         </div>
-        <div class="nav-actions">
+        <div class="nav-actions" id="viewerActions" hidden>
             <button id="infoToggle" class="control header-info" type="button" aria-label="Ver información"
                     aria-controls="infoPanel" aria-expanded="false">
                 <span class="info-symbol" aria-hidden="true">i</span>
@@ -30,7 +42,322 @@
         </div>
     </header>
 
-    <div class="workspace" id="workspace">
+    <!-- BEGIN STATIC CATALOG -->
+    <main id="staticCatalog" class="static-catalog" aria-labelledby="staticTitle">
+        <h1 id="staticTitle">Visor Anatómico 3D de Odontología</h1>
+        <div class="static-actions">
+            <details id="staticModelMenu">
+                <summary class="control">Cambiar modelo</summary>
+                <nav aria-label="Seleccionar una ficha de modelo">
+                    <ul>
+                        <li><a href="#ficha-bilateral-comminuted-mandibular-fracture-ballistic">Caso 01 · Fractura mandibular conminuta bilateral por proyectil balístico</a></li>
+                        <li><a href="#ficha-panfacial-fracture-ballistic">Caso 02 · Fractura panfacial por proyectil balístico</a></li>
+                        <li><a href="#ficha-perdida-osea-craneofacial-balistica">Caso 03 · Pérdida ósea craneofacial por proyectil balístico</a></li>
+                        <li><a href="#ficha-fractura-orbitocigomatica-frontotemporal-balistica">Caso 04 · Fractura orbito-cigomática y frontotemporal por proyectil balístico</a></li>
+                        <li><a href="#ficha-fractura-mandibular-conminuta-balistica-preoperatorio">Caso 05 · Fractura mandibular conminuta por proyectil balístico · Preoperatorio</a></li>
+                        <li><a href="#ficha-fractura-mandibular-conminuta-balistica-postoperatorio">Caso 05 · Fractura mandibular conminuta por proyectil balístico · Postoperatorio</a></li>
+                        <li><a href="#ficha-jaw3">Mandíbula y dentición en 3D</a></li>
+                        <li><a href="#ficha-molar-longitudinal-section">Molar en corte longitudinal</a></li>
+                        <li><a href="#ficha-tooth">Diente</a></li>
+                        <li><a href="#ficha-dental-implant-section">Implante dental en corte</a></li>
+                        <li><a href="#ficha-third-molar-horizontal">Tercer molar inferior con inclusión horizontal</a></li>
+                    </ul>
+                </nav>
+            </details>
+            <a class="control" href="./">Reintentar visor 3D</a>
+        </div>
+        <section aria-labelledby="fichas-traumatologia-maxilofacial">
+            <h2 id="fichas-traumatologia-maxilofacial">Traumatología maxilofacial</h2>
+            <article id="ficha-bilateral-comminuted-mandibular-fracture-ballistic" aria-labelledby="ficha-bilateral-comminuted-mandibular-fracture-ballistic-titulo">
+                <h3 id="ficha-bilateral-comminuted-mandibular-fracture-ballistic-titulo">Caso 01 · Fractura mandibular conminuta bilateral por proyectil balístico</h3>
+                <img src="img/previews/bilateral-comminuted-mandibular-fracture-ballistic.jpg" alt="Fractura mandibular conminuta bilateral por proyectil balístico" width="1200" height="630" decoding="async">
+                <p>Representación tridimensional de una fractura mandibular compleja, caracterizada por múltiples fragmentos óseos que comprometen bilateralmente el cuerpo y los ángulos mandibulares, con afectación adicional de la rama mandibular derecha.</p>
+                <p>Representación educativa sintética e independiente de la tomografía del paciente, inspirada en el caso clínico publicado por Palmeira et al. (2025).</p>
+                <p><cite>Palmeira, J. T., et al. (2025). Bilateral Comminuted Mandibular Fracture Caused by Gunshot Wound: Case Report Using Prototyping to Assist Surgical Planning. Brazilian Journal of Case Reports, 5(1), bjcr30.</cite> <a href="https://doi.org/10.52600/2763-583X.bjcr.2025.5.1.bjcr30">DOI: 10.52600/2763-583X.bjcr.2025.5.1.bjcr30</a></p>
+                <p>Licencia de la publicación: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+                <p>La licencia CC BY 4.0 corresponde a la publicación de referencia. No se atribuye automáticamente esta licencia al modelo generado.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Fractura conminuta derecha</dt>
+                        <dd>Fragmentación del cuerpo y el ángulo mandibular derechos. Los segmentos óseos separados representan la interrupción de la continuidad del hueso en este modelo sintético.</dd>
+                        <dt>Fractura conminuta izquierda</dt>
+                        <dd>Zona de fragmentación del cuerpo y el ángulo mandibular izquierdos, representada por varios segmentos óseos separados.</dd>
+                        <dt>Rama mandibular derecha afectada</dt>
+                        <dd>Porción ascendente derecha de la mandíbula, representada con interrupciones de su continuidad ósea. Se extiende desde la región del ángulo hacia la región articular.</dd>
+                        <dt>Fragmentos óseos desplazados</dt>
+                        <dd>Porciones de hueso separadas de su posición de continuidad con la mandíbula. Permiten reconocer el desplazamiento de los fragmentos representados en este modelo.</dd>
+                        <dt>Segmento anterior mandibular</dt>
+                        <dd>Región anterior del cuerpo mandibular, cercana a la sínfisis y a los dientes incisivos. Sirve de referencia para ubicar los lados derecho e izquierdo.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+            <article id="ficha-panfacial-fracture-ballistic" aria-labelledby="ficha-panfacial-fracture-ballistic-titulo">
+                <h3 id="ficha-panfacial-fracture-ballistic-titulo">Caso 02 · Fractura panfacial por proyectil balístico</h3>
+                <img src="img/previews/panfacial-fracture-ballistic.jpg" alt="Fractura panfacial por proyectil balístico" width="720" height="540" loading="lazy" decoding="async">
+                <p>Representación tridimensional de un traumatismo panfacial complejo por impacto balístico. Se observan discontinuidades en el maxilar superior, la órbita izquierda, los huesos nasales, el frontal, la bóveda craneal y ambos cuerpos mandibulares. El caso de referencia también describe una fractura del paladar duro, cuyo trazo no se distingue con claridad en la malla.</p>
+                <p>Representación educativa sintética e independiente de la tomografía del paciente, inspirada en el caso clínico 2 y las figuras 2A y 2C de Singerman et al. (2025).</p>
+                <p><cite>Singerman, K. W., Morisada, M. V., Kriet, J. D., Flynn, J. P., &amp; Humphrey, C. D. (2025). Virtual Surgical Planning for Management of Acute Maxillofacial Trauma. Craniomaxillofacial Trauma &amp; Reconstruction, 18(1), 18.</cite> <a href="https://doi.org/10.3390/cmtr18010018">DOI: 10.3390/cmtr18010018</a></p>
+                <p>Licencia de la publicación: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+                <p>CC BY 4.0 corresponde a la publicación de referencia. El GLB generado se identifica como un recurso independiente.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Fractura del complejo maxilar izquierdo</dt>
+                        <dd>Fragmentación de las estructuras óseas del tercio medio facial izquierdo. El caso de referencia describe un patrón combinado Le Fort I, II y III.</dd>
+                        <dt>Fractura orbitaria izquierda</dt>
+                        <dd>Fragmentación de las estructuras óseas que conforman la órbita izquierda, visible dentro de la cavidad orbitaria.</dd>
+                        <dt>Fractura de los huesos nasales</dt>
+                        <dd>Pérdida de continuidad ósea en el puente nasal, en la región central del macizo facial.</dd>
+                        <dt>Fractura mandibular bilateral</dt>
+                        <dd>Discontinuidad de ambos cuerpos mandibulares con desplazamiento del segmento anterior. El punto señala un borde de ese segmento.</dd>
+                        <dt>Fractura del hueso frontal</dt>
+                        <dd>Discontinuidad ósea en la región frontal y supraorbitaria izquierda, por encima de la órbita.</dd>
+                        <dt>Fracturas de la bóveda craneal</dt>
+                        <dd>Discontinuidades óseas que se extienden por la superficie superior de la bóveda craneal.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+            <article id="ficha-perdida-osea-craneofacial-balistica" aria-labelledby="ficha-perdida-osea-craneofacial-balistica-titulo">
+                <h3 id="ficha-perdida-osea-craneofacial-balistica-titulo">Caso 03 · Pérdida ósea craneofacial por proyectil balístico</h3>
+                <img src="img/previews/perdida-osea-craneofacial-balistica.jpg" alt="Pérdida ósea craneofacial por proyectil balístico" width="720" height="540" loading="lazy" decoding="async">
+                <p>Representación educativa de un defecto óseo craneofacial extenso secundario a una lesión balística. La pérdida de estructuras del tercio medio e inferior del rostro compromete el maxilar, la mandíbula, los huesos nasales, el hueso cigomático y el reborde infraorbitario. El modelo representa la condición previa a la reconstrucción quirúrgica.</p>
+                <p>Representación sintética de uso exclusivamente educativo, independiente de la tomografía del paciente. Se inspira en la figura 1 del caso clínico 1 de Mayo et al. (2022).</p>
+                <p><cite>Mayo, W., Haji Mohamad, A., Zazo, H., Zazo, A., Alhashemi, M., Meslmany, A., &amp; Haddad, B. (2022). Facial defects reconstruction by titanium mesh bending using 3D printing technology: A report of two cases. Annals of Medicine and Surgery, 78, 103837.</cite> <a href="https://doi.org/10.1016/j.amsu.2022.103837">DOI: 10.1016/j.amsu.2022.103837</a></p>
+                <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9207074/">Publicación completa</a></p>
+                <p>Licencia de la publicación: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+                <p>La licencia CC BY 4.0 se indica exclusivamente para el artículo. El GLB es un recurso generado de forma independiente.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Pérdida ósea maxilar</dt>
+                        <dd>Ausencia de una porción del maxilar que compromete la continuidad del tercio medio facial y el soporte dentario.</dd>
+                        <dt>Defecto óseo mandibular</dt>
+                        <dd>Pérdida de continuidad de la mandíbula, que altera su integridad estructural y puede afectar la función masticatoria.</dd>
+                        <dt>Compromiso de los huesos nasales</dt>
+                        <dd>Pérdida de estructuras óseas que conforman el soporte de la región nasal.</dd>
+                        <dt>Defecto del reborde infraorbitario</dt>
+                        <dd>Alteración de la estructura ósea que delimita inferiormente la órbita.</dd>
+                        <dt>Compromiso cigomático</dt>
+                        <dd>Pérdida ósea en la región que contribuye al contorno lateral del rostro y al soporte del complejo orbitario.</dd>
+                        <dt>Pérdida de soporte dentoalveolar</dt>
+                        <dd>Ausencia de segmentos alveolares que compromete el soporte de las piezas dentarias y la continuidad de las arcadas.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+            <article id="ficha-fractura-orbitocigomatica-frontotemporal-balistica" aria-labelledby="ficha-fractura-orbitocigomatica-frontotemporal-balistica-titulo">
+                <h3 id="ficha-fractura-orbitocigomatica-frontotemporal-balistica-titulo">Caso 04 · Fractura orbito-cigomática y frontotemporal por proyectil balístico</h3>
+                <img src="img/previews/fractura-orbitocigomatica-frontotemporal-balistica.jpg" alt="Fractura orbito-cigomática y frontotemporal por proyectil balístico" width="720" height="540" loading="lazy" decoding="async">
+                <p>Representación anatómica educativa de un traumatismo craneofacial por proyectil balístico, caracterizado por fracturas unilaterales del complejo cigomático-maxilar, el arco cigomático, el reborde orbitario superior y los huesos frontal y temporal del lado derecho. El modelo representa la condición previa a la reconstrucción quirúrgica.</p>
+                <p>Representación sintética de uso exclusivamente educativo, independiente de la tomografía del paciente. Se inspira en la figura 10 del caso clínico 4 de Momeni Roochi y Razmara (2020).</p>
+                <p><cite>Momeni Roochi, M., &amp; Razmara, F. (2020). Maxillofacial gunshot injures and their therapeutic challenges: Case series. Clinical Case Reports, 8(6), 1094–1100.</cite> <a href="https://doi.org/10.1002/ccr3.2827">DOI: 10.1002/ccr3.2827</a></p>
+                <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7303870/">Publicación completa</a></p>
+                <p>Licencia de la publicación: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+                <p>La licencia CC BY 4.0 corresponde exclusivamente a la publicación de referencia. El GLB es un recurso independiente.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Fractura del complejo cigomático-maxilar derecho</dt>
+                        <dd>Compromiso de las estructuras óseas que conforman el pómulo, el soporte lateral del tercio medio facial y parte de la órbita.</dd>
+                        <dt>Fractura del arco cigomático derecho</dt>
+                        <dd>Alteración de la continuidad del arco óseo lateral que puede comprometer la función mandibular y la apertura bucal.</dd>
+                        <dt>Fractura del reborde orbitario superior derecho</dt>
+                        <dd>Discontinuidad del borde óseo que delimita superiormente la órbita y contribuye a proteger su contenido.</dd>
+                        <dt>Fractura del hueso frontal derecho</dt>
+                        <dd>Alteración de la continuidad del hueso frontal en la región próxima a la órbita derecha.</dd>
+                        <dt>Fractura del hueso temporal derecho</dt>
+                        <dd>Lesión ósea en la región lateral del cráneo, por encima del arco cigomático derecho.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+            <article id="ficha-fractura-mandibular-conminuta-balistica-preoperatorio" aria-labelledby="ficha-fractura-mandibular-conminuta-balistica-preoperatorio-titulo">
+                <h3 id="ficha-fractura-mandibular-conminuta-balistica-preoperatorio-titulo">Caso 05 · Fractura mandibular conminuta por proyectil balístico · Preoperatorio</h3>
+                <img src="img/previews/fractura-mandibular-conminuta-balistica-preoperatorio.jpg" alt="Fractura mandibular conminuta por proyectil balístico" width="720" height="540" loading="lazy" decoding="async">
+                <p>Representación tridimensional de una fractura mandibular conminuta por impacto balístico, con múltiples fragmentos óseos en la sínfisis, la parasínfisis y el cuerpo mandibular izquierdo, asociada a una fractura orbitocigomática del mismo lado. El modelo muestra la condición previa al tratamiento quirúrgico.</p>
+                <p>Caso 05, etapa preoperatoria. Recreación anatómica educativa basada en la figura 1 del caso clínico publicado por Pampin y colaboradores (2025).</p>
+                <p><cite>Pampin F, Sanhueza V, Echeverry V, Henríquez A, Salvador I, Bustos A. Manejo de fractura mandibular conminuta por impacto balístico con tutor externo en conjunto con placas de osteosíntesis. Reporte de caso y revisión de la literatura. Revista Médica Herediana. 2025;36(2):157–162.</cite> <a href="https://doi.org/10.20453/rmh.v36i2.5912">DOI: 10.20453/rmh.v36i2.5912</a></p>
+                <p><a href="https://revistas.upch.edu.pe/RMH/article/view/5912">Publicación completa</a></p>
+                <p>Licencia de la publicación: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+                <p>La licencia CC BY 4.0 corresponde a la publicación de referencia. Los GLB son recursos independientes.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Sínfisis mandibular</dt>
+                        <dd>Región anterior de la mandíbula afectada por la fragmentación ósea.</dd>
+                        <dt>Parasínfisis izquierda</dt>
+                        <dd>Zona de discontinuidad ósea adyacente a la sínfisis mandibular.</dd>
+                        <dt>Cuerpo mandibular izquierdo</dt>
+                        <dd>Segmento mandibular comprometido por la fractura conminuta.</dd>
+                        <dt>Fragmentos óseos</dt>
+                        <dd>Segmentos óseos resultantes de la fractura, visibles junto al borde inferior de la mandíbula.</dd>
+                        <dt>Complejo orbitocigomático izquierdo</dt>
+                        <dd>Región del pómulo y del borde de la órbita izquierda con una fractura asociada al traumatismo.</dd>
+                        <dt>Alteración de la continuidad mandibular</dt>
+                        <dd>Borde óseo que delimita la interrupción de la continuidad estructural de la mandíbula en la región afectada.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+            <article id="ficha-fractura-mandibular-conminuta-balistica-postoperatorio" aria-labelledby="ficha-fractura-mandibular-conminuta-balistica-postoperatorio-titulo">
+                <h3 id="ficha-fractura-mandibular-conminuta-balistica-postoperatorio-titulo">Caso 05 · Fractura mandibular conminuta por proyectil balístico · Postoperatorio</h3>
+                <img src="img/previews/fractura-mandibular-conminuta-balistica-postoperatorio.jpg" alt="Fractura mandibular conminuta por proyectil balístico" width="720" height="540" loading="lazy" decoding="async">
+                <p>Representación tridimensional del estado postoperatorio de una fractura mandibular conminuta por impacto balístico, tratada mediante fijación externa modular y una placa de osteosíntesis en el borde inferior mandibular. El modelo permite observar los segmentos óseos estabilizados y los elementos de fijación utilizados.</p>
+                <p>Caso 05, etapa postoperatoria. Recreación anatómica educativa basada en las figuras 2 y 3 del caso clínico publicado por Pampin y colaboradores (2025).</p>
+                <p><cite>Pampin F, Sanhueza V, Echeverry V, Henríquez A, Salvador I, Bustos A. Manejo de fractura mandibular conminuta por impacto balístico con tutor externo en conjunto con placas de osteosíntesis. Reporte de caso y revisión de la literatura. Revista Médica Herediana. 2025;36(2):157–162.</cite> <a href="https://doi.org/10.20453/rmh.v36i2.5912">DOI: 10.20453/rmh.v36i2.5912</a></p>
+                <p><a href="https://revistas.upch.edu.pe/RMH/article/view/5912">Publicación completa</a></p>
+                <p>Licencia de la publicación: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+                <p>La licencia CC BY 4.0 corresponde a la publicación de referencia. Los GLB son recursos independientes.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Barras de fibra de carbono</dt>
+                        <dd>Elementos que conectan los componentes del sistema de fijación externa.</dd>
+                        <dt>Abrazaderas de conexión</dt>
+                        <dd>Componentes que vinculan los pines con las barras del fijador externo.</dd>
+                        <dt>Pines de fijación ósea</dt>
+                        <dd>Elementos que anclan el sistema de fijación externa al hueso mandibular.</dd>
+                        <dt>Placa de osteosíntesis</dt>
+                        <dd>Elemento de fijación interna situado en el borde inferior mandibular. Se aprecia mejor desde abajo.</dd>
+                        <dt>Tornillos de osteosíntesis</dt>
+                        <dd>Elementos que sujetan la placa al hueso mandibular.</dd>
+                        <dt>Fragmentos óseos mandibulares</dt>
+                        <dd>Segmentos óseos de la fractura conminuta que siguen siendo visibles tras el tratamiento.</dd>
+                        <dt>Zona de fractura mandibular</dt>
+                        <dd>Discontinuidad ósea en el cuerpo mandibular izquierdo, en la región afectada por la fractura conminuta.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+        </section>
+        <section aria-labelledby="fichas-anatomia-craneofacial">
+            <h2 id="fichas-anatomia-craneofacial">Anatomía craneofacial</h2>
+            <article id="ficha-jaw3" aria-labelledby="ficha-jaw3-titulo">
+                <h3 id="ficha-jaw3-titulo">Mandíbula y dentición en 3D</h3>
+                <img src="img/previews/jaw3.jpg" alt="Mandíbula y dentición en 3D" width="720" height="540" loading="lazy" decoding="async">
+                <p>Modelo tridimensional de una mandíbula humana para explorar su forma y la disposición de los dientes.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Cóndilo mandibular</dt>
+                        <dd>Extremo articular que se une al hueso temporal para formar la articulación temporomandibular.</dd>
+                        <dt>Apófisis coronoides</dt>
+                        <dd>Proyección anterior de la rama mandibular donde se inserta el músculo temporal.</dd>
+                        <dt>Escotadura mandibular</dt>
+                        <dd>Concavidad del borde superior de la rama situada entre la apófisis coronoides y la apófisis condilar.</dd>
+                        <dt>Rama mandibular</dt>
+                        <dd>Porción ascendente que conecta el cuerpo mandibular con las apófisis coronoides y condilar.</dd>
+                        <dt>Ángulo mandibular</dt>
+                        <dd>Unión posteroinferior entre el cuerpo y la rama mandibular.</dd>
+                        <dt>Cuerpo mandibular</dt>
+                        <dd>Porción horizontal de la mandíbula que sostiene la dentición inferior.</dd>
+                        <dt>Agujero mentoniano</dt>
+                        <dd>Abertura en la cara externa del cuerpo mandibular por la que salen el nervio y los vasos mentonianos.</dd>
+                        <dt>Proceso alveolar</dt>
+                        <dd>Porción ósea que contiene los alvéolos donde se alojan las raíces de los dientes inferiores.</dd>
+                        <dt>Sínfisis mandibular</dt>
+                        <dd>Región de la línea media anterior donde se fusionaron las dos mitades de la mandíbula durante el desarrollo.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+        </section>
+        <section aria-labelledby="fichas-anatomia-dental">
+            <h2 id="fichas-anatomia-dental">Anatomía dental</h2>
+            <article id="ficha-molar-longitudinal-section" aria-labelledby="ficha-molar-longitudinal-section-titulo">
+                <h3 id="ficha-molar-longitudinal-section-titulo">Molar en corte longitudinal</h3>
+                <img src="img/previews/molar-longitudinal-section.jpg" alt="Molar en corte longitudinal" width="720" height="540" loading="lazy" decoding="async">
+                <p>Modelo didáctico de un molar seccionado. La vista inicial permite distinguir la corona, las raíces y el interior del diente.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Esmalte dental</dt>
+                        <dd>Tejido altamente mineralizado que protege la corona dental frente al desgaste y las agresiones externas.</dd>
+                        <dt>Dentina</dt>
+                        <dd>Tejido mineralizado que constituye la mayor parte del diente y protege la pulpa dental.</dd>
+                        <dt>Cámara pulpar</dt>
+                        <dd>Espacio que contiene la pulpa dental, constituida por tejido conectivo, vasos sanguíneos y nervios.</dd>
+                        <dt>Conducto radicular</dt>
+                        <dd>Conducto que contiene tejido pulpar y comunica la cámara pulpar con la región apical.</dd>
+                        <dt>Corona dental</dt>
+                        <dd>Parte del diente que participa en la trituración de los alimentos.</dd>
+                        <dt>Raíz dental</dt>
+                        <dd>Porción del diente que permite su anclaje al hueso alveolar.</dd>
+                        <dt>Furcación radicular</dt>
+                        <dd>Zona anatómica en la que el tronco radicular se divide en dos o más raíces.</dd>
+                        <dt>Ápice radicular</dt>
+                        <dd>Región terminal de la raíz dental, próxima al foramen apical.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+            <article id="ficha-tooth" aria-labelledby="ficha-tooth-titulo">
+                <h3 id="ficha-tooth-titulo">Diente</h3>
+                <img src="img/previews/tooth.jpg" alt="Diente" width="720" height="540" loading="lazy" decoding="async">
+                <p>Modelo STL de un diente humano.</p>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+        </section>
+        <section aria-labelledby="fichas-implantologia-cirugia">
+            <h2 id="fichas-implantologia-cirugia">Implantología y cirugía</h2>
+            <article id="ficha-dental-implant-section" aria-labelledby="ficha-dental-implant-section-titulo">
+                <h3 id="ficha-dental-implant-section-titulo">Implante dental en corte</h3>
+                <img src="img/previews/dental-implant-section.jpg" alt="Implante dental en corte" width="720" height="540" loading="lazy" decoding="async">
+                <p>Modelo didáctico de un implante dental entre dos dientes. El corte muestra la corona, el tornillo del implante, la encía, el hueso y las raíces de los dientes vecinos.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Corona protésica</dt>
+                        <dd>Parte visible de la restauración. Reproduce la forma del diente y su superficie de masticación.</dd>
+                        <dt>Pilar protésico</dt>
+                        <dd>Pieza de unión entre la corona y el cuerpo del implante. Atraviesa la encía y sirve de apoyo a la corona.</dd>
+                        <dt>Cuerpo del implante</dt>
+                        <dd>Componente roscado que se aloja en el hueso y cumple la función de anclaje que tenía la raíz del diente.</dd>
+                        <dt>Encía</dt>
+                        <dd>Tejido blando que recubre el hueso alveolar y rodea el cuello de los dientes y la zona donde emerge el pilar.</dd>
+                        <dt>Hueso esponjoso</dt>
+                        <dd>Parte interna del hueso, formada por una red de pequeñas placas y barras llamadas trabéculas. En el corte se reconoce por sus espacios porosos.</dd>
+                        <dt>Hueso cortical</dt>
+                        <dd>Capa externa, densa y compacta del hueso. En el corte se distingue como el borde que rodea el hueso esponjoso.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+            <article id="ficha-third-molar-horizontal" aria-labelledby="ficha-third-molar-horizontal-titulo">
+                <h3 id="ficha-third-molar-horizontal-titulo">Tercer molar inferior con inclusión horizontal</h3>
+                <img src="img/previews/third-molar-horizontal.jpg" alt="Tercer molar inferior con inclusión horizontal" width="720" height="540" loading="lazy" decoding="async">
+                <p>Modelo tridimensional de un tercer molar inferior con inclusión horizontal para observar su orientación y su relación con las estructuras adyacentes.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>Tercer molar incluido</dt>
+                        <dd>Pieza dentaria retenida en posición horizontal, con su corona orientada hacia el segundo molar.</dd>
+                        <dt>Raíces del tercer molar</dt>
+                        <dd>Porciones radiculares de la pieza incluida.</dd>
+                        <dt>Segundo molar inferior</dt>
+                        <dd>Pieza adyacente al tercer molar incluido.</dd>
+                        <dt>Primer molar inferior</dt>
+                        <dd>Pieza dentaria que participa en la trituración de alimentos.</dd>
+                        <dt>Nervio alveolar inferior</dt>
+                        <dd>Estructura nerviosa representada en amarillo, que recorre el canal mandibular.</dd>
+                        <dt>Hueso trabecular</dt>
+                        <dd>Tejido óseo interno de estructura porosa.</dd>
+                        <dt>Hueso cortical</dt>
+                        <dd>Capa ósea compacta que proporciona soporte estructural.</dd>
+                        <dt>Rama mandibular</dt>
+                        <dd>Porción ascendente de la mandíbula.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
+        </section>
+    </main>
+    <!-- END STATIC CATALOG -->
+
+    <div class="workspace" id="workspace" hidden>
         <aside id="sidebar" class="panel catalog" aria-labelledby="catalogTitle">
             <div class="panel-head">
                 <h1 id="catalogTitle">Modelos 3D</h1>
@@ -143,7 +470,7 @@
         <button id="drawerBackdrop" class="drawer-backdrop" type="button" aria-label="Cerrar panel" hidden></button>
     </div>
 
-    <nav class="mobile-dock" aria-label="Acciones del visor">
+    <nav id="viewerDock" class="mobile-dock" aria-label="Acciones del visor" hidden>
         <button id="menuToggle" class="control model-toggle" type="button"
                 aria-controls="sidebar" aria-expanded="false">
             Cambiar modelo <span class="chevron-symbol" aria-hidden="true"></span>
@@ -154,7 +481,6 @@
         </button>
     </nav>
 
-    <noscript>El visor utiliza JavaScript para mostrar los modelos 3D.</noscript>
     <script type="module" src="js/bootstrap.js"></script>
 </body>
 </html>
