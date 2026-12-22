@@ -5,7 +5,7 @@ function setViewerState(state) {
 try {
     const context = document.getElementById('c').getContext('webgl2', { alpha: true, antialias: true });
     if (context) {
-        const { init } = await import('./main.js?v=viewer-states');
+        const { init } = await import('./main.js?v=model-loading-1');
         await init({ context, setViewerState });
     } else {
         setViewerState('fallback');

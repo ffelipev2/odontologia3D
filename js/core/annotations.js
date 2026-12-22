@@ -4,6 +4,18 @@ import { setupAnnotationEditor } from './annotation-editor.js';
 
 const validPosition = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
+export function prepareAnnotationGeometry(root) {
+    const surfaces = [];
+    root.traverseVisible(mesh => {
+        if (!mesh.isMesh) return;
+        // The indirect BVH leaves the drawing order and index buffer intact.
+        mesh.geometry.boundsTree ??= new MeshBVH(mesh.geometry, { indirect: true });
+        mesh.raycast = acceleratedRaycast;
+        surfaces.push(mesh);
+    });
+    return surfaces;
+}
+
 export function validAnnotations(entries) {
     return Array.isArray(entries) && entries.every(entry =>
         entry && ['id', 'title', 'description'].every(key =>
@@ -100,14 +112,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
 
     function geometry() {
         if (surfaces) return surfaces;
-        surfaces = [];
-        object.traverseVisible(mesh => {
-            if (!mesh.isMesh) return;
-            // Preserve the mesh's drawing order and index buffer; only the raycast uses the BVH.
-            mesh.geometry.boundsTree ??= new MeshBVH(mesh.geometry, { indirect: true });
-            mesh.raycast = acceleratedRaycast;
-            surfaces.push(mesh);
-        });
+        surfaces = prepareAnnotationGeometry(object);
         return surfaces;
     }
 

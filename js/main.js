@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { loadModel } from './core/loader.js';
+import { loadModel } from './core/loader.js?v=model-loading-1';
 import { orientationGuide } from './core/orientation.js';
 import { cameraBounds, fitDistance } from './core/framing.js';
-import { setupUI } from './core/ui.js';
+import { setupUI } from './core/ui.js?v=model-loading-1';
 import { catalogGroups } from './core/catalog.js';
 import { disposeObject } from './core/utils.js';
-import { setupAnnotations, validAnnotations } from './core/annotations.js';
+import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=model-loading-1';
 import { setupAnnotationFocus } from './core/annotation-focus.js';
+import { createModelRequests } from './core/model-requests.js';
 
 const poseAdjustments = {
     a: ['x', -0.2], d: ['x', 0.2],
@@ -62,7 +63,6 @@ export async function init({ context, setViewerState }) {
     scene.add(new THREE.HemisphereLight(0xe3ecff, 0x6d7890, 1.65), key, fill);
 
     let current;
-    let pending;
     let frame = 0;
     let contextLost = false;
     let coordsVisible = false;
@@ -74,6 +74,37 @@ export async function init({ context, setViewerState }) {
         focusPoint: annotationFocus.aimAt });
     const ui = setupUI({ initialModelId: initialModel.id, groups, cases, requestModel, reset, zoom, calibration, toggleCoords,
         copyCoords, formatCalibration, adjustPose, resetPose });
+    const requests = createModelRequests({
+        load: loadModel,
+        prepare: prepareModel,
+        commit: replaceModel,
+        dispose: disposeObject,
+        start(model) {
+            annotationFocus.cancel();
+            if (control.enabled) {
+                const damping = control.enableDamping;
+                control.enableDamping = false;
+                control.update();
+                control.enableDamping = damping;
+            }
+            setInteractionBusy(true);
+            ui.start(model);
+        },
+        progress: value => ui.progress(value),
+        preparing: () => ui.preparing(),
+        async ready(model, signal) {
+            setViewerState('ready');
+            await ui.finishLoading(signal);
+        },
+        error(error, model) {
+            console.error(`No se pudo cargar ${model.id}:`, error);
+            setViewerState('ready');
+            ui.showError(`No se pudo cargar ${model.name}. Puedes reintentar o elegir otro modelo.`,
+                () => requestModel(model));
+        },
+        idle() { setInteractionBusy(false); }
+    });
+
     const observeSize = new ResizeObserver(syncViewport);
     observeSize.observe(viewport);
     control.addEventListener('change', requestRender);
@@ -84,13 +115,13 @@ export async function init({ context, setViewerState }) {
         contextLost = true;
         annotationFocus.cancel();
         annotations.suspend(true);
-        pending?.abort();
-        pending = undefined;
+        requests.cancel();
+        ui.cancelLoading();
         setViewerState('fallback');
     });
     canvas.addEventListener('webglcontextrestored', () => {
         contextLost = false;
-        annotations.suspend(false);
+        setInteractionBusy(false);
         setViewerState('loading');
         syncViewport();
         if (current) {
@@ -108,7 +139,7 @@ export async function init({ context, setViewerState }) {
         frame = requestAnimationFrame(time => {
             frame = 0;
             annotationFocus.update(time);
-            control.update();
+            if (!requests.busy) control.update();
             renderer.render(scene, camera);
             annotations.update();
             if (current) drawOrientation(camera);
@@ -156,7 +187,7 @@ export async function init({ context, setViewerState }) {
     }
 
     function reset() {
-        if (!current) return;
+        if (!current || requests.busy) return;
         frameModel();
     }
 
@@ -198,69 +229,102 @@ export async function init({ context, setViewerState }) {
         requestRender();
     }
 
-    async function requestModel(model) {
+    function setInteractionBusy(busy) {
+        const blocked = busy || contextLost;
+        control.enabled = !blocked;
+        annotations.suspend(blocked);
+        ui.setBusy(blocked);
+        requestRender();
+    }
+
+    function requestModel(model) {
         if (contextLost) return;
-        annotationFocus.cancel();
-        pending?.abort();
-        pending = undefined;
         if (current?.model.id === model.id) {
-            ui.showModel(model);
+            requests.cancel();
+            ui.cancelLoading();
+            ui.showModel(current.model);
             return;
         }
-        const hadModel = Boolean(current);
-        const operation = new AbortController();
-        pending = operation;
-        ui.start(model);
+        return requests.request(model);
+    }
+
+    async function prepareModel(object, model, signal) {
+        const saved = modelViews.get(model.id);
+        if (saved) {
+            object.position.copy(saved.position);
+            object.rotation.copy(saved.rotation);
+        }
+        // Let the loading layer paint before synchronous GPU/BVH preparation.
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        signal.throwIfAborted();
+        await renderer.compileAsync(object, camera, scene);
+        signal.throwIfAborted();
+        const textures = new Set();
+        object.traverse(node => {
+            for (const material of [node.material].flat()) {
+                if (!material) continue;
+                for (const value of Object.values(material)) {
+                    if (value?.isTexture) textures.add(value);
+                }
+            }
+        });
+        for (const texture of textures) renderer.initTexture(texture);
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        signal.throwIfAborted();
+        if (model.annotations?.length) prepareAnnotationGeometry(object);
+    }
+
+    function replaceModel(object, model) {
+        const previous = current;
+        const saved = modelViews.get(model.id);
+        const previousView = previous && {
+            position: previous.object.position.clone(),
+            rotation: previous.object.rotation.clone(),
+            target: control.target.clone(),
+            offset: camera.position.clone().sub(control.target),
+            viewportScale: viewportScale()
+        };
+        const comparisonView = model.caseId && previous?.model.caseId === model.caseId ? {
+            cameraOffset: camera.position.clone().sub(control.target).divideScalar(fittedDistance),
+            targetOffset: control.target.clone().sub(previous.sphere.center).divideScalar(previous.sphere.radius)
+        } : null;
+        const cameraPosition = camera.position.clone();
+        const cameraTarget = control.target.clone();
+        const previousDistance = fittedDistance;
+        scene.add(object);
+        if (previous) previous.object.visible = false;
         try {
-            const object = await loadModel(model, {
-                signal: operation.signal,
-                onProgress: value => { if (pending === operation) ui.progress(value); },
-                onPrepare: () => { if (pending === operation) ui.preparing(); }
-            });
-            if (pending !== operation) {
-                disposeObject(object);
-                return;
-            }
-            const comparisonView = model.caseId && current?.model.caseId === model.caseId ? {
-                cameraOffset: camera.position.clone().sub(control.target).divideScalar(fittedDistance),
-                targetOffset: control.target.clone().sub(current.sphere.center).divideScalar(current.sphere.radius)
-            } : null;
-            if (current) {
-                annotations.setModel(null);
-                modelViews.set(current.model.id, {
-                    position: current.object.position.clone(),
-                    rotation: current.object.rotation.clone(),
-                    target: control.target.clone(),
-                    offset: camera.position.clone().sub(control.target),
-                    viewportScale: viewportScale()
-                });
-                current.object.removeFromParent();
-                disposeObject(current.object);
-            }
-            const saved = modelViews.get(model.id);
-            if (saved) {
-                object.position.copy(saved.position);
-                object.rotation.copy(saved.rotation);
-            }
             current = { model, object, sphere: null };
-            scene.add(object);
             frameModel(saved, comparisonView);
             annotations.setModel(object, model, current.sphere.radius);
+            // Retain the previous scene until the replacement has rendered once.
+            renderer.render(scene, camera);
             ui.showModel(model);
-            if (!hadModel) setViewerState('ready');
         } catch (error) {
-            if (pending !== operation || operation.signal.aborted) return;
-            console.error(`No se pudo cargar ${model.id}:`, error);
-            if (!hadModel) setViewerState('fallback');
-            else ui.showError(`No se pudo cargar ${model.name}. Puedes reintentar o elegir otro modelo.`,
-                () => requestModel(model));
-        } finally {
-            if (pending === operation) pending = undefined;
+            object.removeFromParent();
+            current = previous;
+            fittedDistance = previousDistance;
+            camera.position.copy(cameraPosition);
+            control.target.copy(cameraTarget);
+            if (previous) {
+                previous.object.visible = true;
+                updateLimits(previous.sphere.radius, camera.position.distanceTo(control.target));
+                annotations.setModel(previous.object, previous.model, previous.sphere.radius);
+                ui.showModel(previous.model);
+            } else annotations.setModel(null);
+            requestRender();
+            throw error;
         }
+        if (previous) {
+            modelViews.set(previous.model.id, previousView);
+            previous.object.removeFromParent();
+            disposeObject(previous.object);
+        }
+        requestRender();
     }
 
     function zoom(factor) {
-        if (!current) return;
+        if (!current || requests.busy) return;
         annotationFocus.cancel();
         const distance = camera.position.clone().sub(control.target);
         distance.setLength(THREE.MathUtils.clamp(distance.length() * factor,
@@ -289,7 +353,7 @@ export async function init({ context, setViewerState }) {
     }
 
     function adjustPose(key) {
-        if (!coordsVisible || !current || !Object.hasOwn(poseAdjustments, key)) return false;
+        if (requests.busy || !coordsVisible || !current || !Object.hasOwn(poseAdjustments, key)) return false;
         annotationFocus.cancel();
         const [field, change] = poseAdjustments[key];
         if (field === 'rotation') current.object.rotation.y += change;
@@ -299,7 +363,7 @@ export async function init({ context, setViewerState }) {
     }
 
     function resetPose() {
-        if (!coordsVisible || !current) return;
+        if (requests.busy || !coordsVisible || !current) return;
         current.object.position.fromArray(current.model.position ?? [0, 0, 0]);
         current.object.rotation.set(...(current.model.rotation ?? [0, 0, 0]));
         reset();
@@ -339,7 +403,7 @@ export async function init({ context, setViewerState }) {
     }
 
     function handleKeys(event) {
-        if (!current || event.ctrlKey || event.altKey || event.metaKey) return;
+        if (requests.busy || !current || event.ctrlKey || event.altKey || event.metaKey) return;
         const angles = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] };
         if (Object.hasOwn(angles, event.key)) {
             annotationFocus.cancel();

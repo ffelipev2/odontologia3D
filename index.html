@@ -22,7 +22,7 @@
             document.documentElement.dataset.viewerState = 'loading';
         }
     </script>
-    <link rel="stylesheet" href="css/style.css?v=viewer-states">
+    <link rel="stylesheet" href="css/style.css?v=model-loading-1">
     <script type="importmap">
         {
             "imports": {
@@ -380,6 +380,14 @@
                 <div id="caseStages" class="case-stages" role="group" aria-label="Etapa del caso" hidden></div>
             </div>
             <div class="viewer-surface" id="viewport">
+                <div id="loadingOverlay" class="model-loading" role="status" aria-live="polite" aria-atomic="true">
+                    <div class="model-loading-content">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span id="loader-title">Cargando modelo…</span>
+                        <span id="loader-progress" role="progressbar" aria-label="Progreso de la descarga"
+                              aria-valuemin="0" aria-valuemax="100" hidden></span>
+                    </div>
+                </div>
                 <canvas id="c" tabindex="0" aria-label="Modelo 3D interactivo"
                         aria-describedby="viewerHelp"></canvas>
                 <canvas id="orientation" width="152" height="152" aria-hidden="true" hidden></canvas>
@@ -453,11 +461,6 @@
                     Arrastra para rotar <span class="hint-separator">·</span>
                     <span class="help-desktop">Rueda para acercar</span><span class="help-mobile">Pellizca para acercar</span>
                 </p>
-                <div id="loadingOverlay" class="viewer-message" role="status">
-                    <span class="spinner" aria-hidden="true"></span>
-                    <span id="loader-title">Iniciando visor…</span>
-                    <progress id="loader-progress" max="100" aria-label="Progreso de la descarga" hidden></progress>
-                </div>
                 <div id="viewerError" class="viewer-message viewer-error" hidden>
                     <p id="errorText" role="alert"></p>
                     <button id="retry" class="control" type="button">Reintentar</button>
@@ -486,7 +489,7 @@
         </button>
     </nav>
 
-    <script type="module" src="js/bootstrap.js?v=viewer-states"
+    <script type="module" src="js/bootstrap.js?v=model-loading-1"
             onerror="document.documentElement.dataset.viewerState = 'fallback'"></script>
 </body>
 </html>

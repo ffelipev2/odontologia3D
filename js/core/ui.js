@@ -27,11 +27,20 @@ export function setupUI({ initialModelId, groups, cases, requestModel, reset, zo
     const retry = byId('retry');
     const caseStages = byId('caseStages');
     const controls = ['btn-reset', 'zoomIn', 'zoomOut'].map(byId);
+    const viewport = byId('viewport');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let loadingExit;
     let menuOpen = false;
     let infoOpen = false;
     let infoTrigger = infoToggle;
     let displayedModel;
     let displayedStages;
+
+    function cancelLoading() {
+        loadingExit?.cancel();
+        loadingExit = undefined;
+        loading.hidden = true;
+    }
 
     function showCaseStages(stages, id) {
         if (stages !== displayedStages) {
@@ -144,22 +153,48 @@ export function setupUI({ initialModelId, groups, cases, requestModel, reset, zo
 
     return {
         start(model) {
+            cancelLoading();
             error.hidden = true;
+            retry.onclick = null;
             loading.hidden = false;
             progress.hidden = true;
-            const stage = stageLabels[model.stage];
-            byId('loader-title').textContent = `Cargando ${model.name}${stage ? ` · ${stage}` : ''}…`;
+            progress.removeAttribute('aria-valuenow');
+            loading.setAttribute('aria-label', `Cargando ${model.name}`);
+            byId('loader-title').textContent = 'Cargando modelo…';
         },
         progress(value) {
+            if (!Number.isFinite(value)) return;
             progress.hidden = false;
-            progress.value = value;
+            progress.textContent = `${value} %`;
+            progress.setAttribute('aria-valuenow', String(value));
         },
         preparing() {
             progress.hidden = true;
-            byId('loader-title').textContent = 'Preparando el modelo…';
+        },
+        setBusy(busy) {
+            viewport.setAttribute('aria-busy', String(busy));
+            canvas.inert = busy;
+            coords.inert = busy;
+            controls.forEach(button => { button.disabled = busy || !displayedModel; });
+        },
+        cancelLoading,
+        async finishLoading(signal) {
+            if (signal.aborted) return;
+            const animation = loading.animate([{ opacity: 1 }, { opacity: 0 }], {
+                duration: reducedMotion.matches ? 0 : 200, easing: 'ease-out', fill: 'forwards'
+            });
+            loadingExit = animation;
+            const cancel = () => animation.cancel();
+            signal.addEventListener('abort', cancel, { once: true });
+            try { await animation.finished; } catch { /* A newer selection cancels the fade. */ }
+            finally { signal.removeEventListener('abort', cancel); }
+            if (loadingExit === animation) {
+                loadingExit = undefined;
+                loading.hidden = true;
+                animation.cancel();
+            }
         },
         showModel(model) {
-            loading.hidden = true;
             error.hidden = true;
             if (displayedModel !== model.id) clearExport();
             displayedModel = model.id;
@@ -173,10 +208,9 @@ export function setupUI({ initialModelId, groups, cases, requestModel, reset, zo
             byId('modelDescription').textContent = model.description ?? '';
             showModelInfo(model);
             showCaseStages(catalog.setActive(model.id), model.id);
-            controls.forEach(button => { button.disabled = false; });
         },
         showError(message, retryAction) {
-            loading.hidden = true;
+            cancelLoading();
             error.hidden = false;
             byId('errorText').textContent = message;
             retry.onclick = retryAction;

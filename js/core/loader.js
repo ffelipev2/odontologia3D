@@ -5,35 +5,7 @@ import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { disposeObject } from './utils.js';
-
-async function download(url, signal, onProgress) {
-    const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}: ${url.pathname}`);
-    const total = Number(response.headers.get('Content-Length'));
-    if (!response.body || !(total > 0)) return response.arrayBuffer();
-
-    const reader = response.body.getReader();
-    const chunks = [];
-    let received = 0;
-    try {
-        while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            chunks.push(value);
-            received += value.byteLength;
-            onProgress(Math.min(99, Math.floor(received / total * 100)));
-        }
-    } finally {
-        reader.releaseLock();
-    }
-    const buffer = new Uint8Array(received);
-    let offset = 0;
-    for (const chunk of chunks) {
-        buffer.set(chunk, offset);
-        offset += chunk.byteLength;
-    }
-    return buffer.buffer;
-}
+import { download } from './download.js';
 
 export async function loadModel(model, { signal, onProgress, onPrepare }) {
     const url = new URL(model.path, document.baseURI);
@@ -43,6 +15,7 @@ export async function loadModel(model, { signal, onProgress, onPrepare }) {
     let materials;
     let pendingTextures;
     let textureError;
+    manager.onError = path => { textureError ??= path; };
     try {
         if (extension === 'obj' && model.mtl) {
             const materialUrl = new URL(model.mtl, document.baseURI);
@@ -53,13 +26,14 @@ export async function loadModel(model, { signal, onProgress, onPrepare }) {
             manager.onStart = () => {
                 pendingTextures = new Promise(resolve => { manager.onLoad = resolve; });
             };
-            manager.onError = (path) => { textureError ??= path; };
             materials = new MTLLoader(manager).parse(mtl, new URL('.', materialUrl).href);
         }
 
         const data = await download(url, signal, onProgress);
         signal.throwIfAborted();
         onPrepare();
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        signal.throwIfAborted();
         if (extension === 'glb' || extension === 'gltf') {
             const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
             const input = extension === 'glb' ? data : new TextDecoder().decode(data);
@@ -78,6 +52,7 @@ export async function loadModel(model, { signal, onProgress, onPrepare }) {
         }
 
         signal.throwIfAborted();
+        if (textureError) throw new Error(`No se pudo cargar la textura ${textureError}`);
         object.position.fromArray(model.position ?? [0, 0, 0]);
         object.rotation.set(...(model.rotation ?? [0, 0, 0]));
         object.scale.fromArray(model.scale ?? [1, 1, 1]);

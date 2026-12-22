@@ -493,6 +493,36 @@ button:disabled { cursor: default; opacity: .5; }
 .viewer-error { grid-template-columns: minmax(0, 1fr) auto; border-color: #a46c76; }
 .viewer-error p { margin: 0; }
 
+.model-loading {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: #050a14b3;
+    cursor: wait;
+    touch-action: none;
+}
+
+.model-loading-content {
+    display: grid;
+    justify-items: center;
+    gap: .75rem;
+    text-align: center;
+    font-size: .95rem;
+}
+
+.model-loading .spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-width: 3px;
+    border-color: #e0ba7330;
+    border-top-color: var(--accent);
+}
+
+#loader-progress { color: var(--accent); font-variant-numeric: tabular-nums; }
+
 .spinner {
     width: 1rem;
     height: 1rem;

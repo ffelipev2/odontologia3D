@@ -24,6 +24,18 @@ El HTML inicial incluye las fichas que se muestran cuando WebGL o JavaScript no 
 - En los modelos que muestran el botón **Anotaciones**, selecciona un marcador turquesa para leer su ficha. El botón muestra u oculta los puntos. Los marcadores desaparecen si la geometría los tapa al girar la vista.
 - En **Pérdida ósea craneofacial por proyectil balístico**, la cámara se orienta hacia el punto seleccionado. **Recentrar vista** recupera el encuadre general. La publicación de referencia está en **Información**.
 
+## Carga y cambio de modelos
+
+Durante la descarga y preparación se conserva el modelo visible bajo una capa oscura con un único spinner dorado. El porcentaje se calcula con los bytes recibidos cuando la respuesta permite conocer su tamaño; se omite durante el procesamiento y cuando no hay una longitud utilizable. El menú permanece disponible, mientras se suspenden los hotspots y los controles del modelo.
+
+El reemplazo se confirma después de preparar materiales, texturas y la detección de superficie, y de realizar el primer render del candidato. La capa desaparece en 200 ms; se respeta la preferencia de reducir movimiento. El título, la selección y la ficha se actualizan junto con el modelo. Ante un fallo se conserva la vista anterior y se ofrece **Reintentar**; también se puede elegir otro modelo. Si falla la primera carga, el reintento permanece disponible en el visor.
+
+`js/core/model-requests.js` cancela las descargas anteriores y descarta resultados tardíos, incluidos los de un procesamiento que ya no se pueda abortar. `js/core/download.js` mide el progreso de descarga sin simular el del procesamiento. Las pruebas de concurrencia, cancelación, errores y progreso se ejecutan junto con las del catálogo y los recursos:
+
+```powershell
+node --test tests/*.test.mjs
+```
+
 ## Categorías del catálogo
 
 `js/data/models.json` centraliza tanto `models` (archivos y configuraciones 3D) como `categories` (agrupación y orden del menú). Cada categoría tiene `id`, `name` y un arreglo `models` con los identificadores de sus modelos:
