@@ -12,7 +12,8 @@ const imagePath = model => `img/previews/${model.id}.jpg`;
 
 function label(model) {
     const number = model.caseId ? `Caso ${model.caseId} · ` : '';
-    const stage = model.stage ? ` · ${model.stage[0].toUpperCase()}${model.stage.slice(1)}` : '';
+    const stage = model.stageLabel ? ` · ${model.stageLabel}` :
+        model.stage ? ` · ${model.stage[0].toUpperCase()}${model.stage.slice(1)}` : '';
     return `${number}${model.name}${stage}`;
 }
 

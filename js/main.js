@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadModel } from './core/loader.js?v=model-loading-1';
 import { orientationGuide } from './core/orientation.js';
 import { cameraBounds, fitDistance } from './core/framing.js';
-import { setupUI } from './core/ui.js?v=model-loading-1';
+import { setupUI } from './core/ui.js?v=case-06-1';
 import { catalogGroups } from './core/catalog.js';
 import { disposeObject } from './core/utils.js';
 import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=model-loading-1';
@@ -18,7 +18,7 @@ const poseAdjustments = {
 };
 
 async function readCatalog() {
-    const response = await fetch('./js/data/models.json');
+    const response = await fetch('./js/data/models.json?v=case-06-1');
     if (!response.ok) throw new Error(`Catálogo no disponible: HTTP ${response.status}`);
     const { models, categories, cases = {} } = await response.json();
     if (!Array.isArray(models) || !models.length || !models.every(model =>

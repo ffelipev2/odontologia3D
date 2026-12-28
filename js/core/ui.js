@@ -51,7 +51,7 @@ export function setupUI({ initialModelId, groups, cases, requestModel, reset, zo
                 button.type = 'button';
                 button.className = 'control';
                 button.value = model.id;
-                button.textContent = stageLabels[model.stage] ?? model.stage;
+                button.textContent = model.stageLabel ?? stageLabels[model.stage] ?? model.stage;
                 button.addEventListener('click', () => requestModel(model));
                 return button;
             });
@@ -203,7 +203,7 @@ export function setupUI({ initialModelId, groups, cases, requestModel, reset, zo
             category.textContent = model.category ?? '';
             category.hidden = !model.category;
             byId('orientation').hidden = false;
-            const stage = stageLabels[model.stage];
+            const stage = model.stageLabel ?? stageLabels[model.stage];
             byId('modelTitle').textContent = stage ? `${model.name} · ${stage}` : model.name;
             byId('modelDescription').textContent = model.description ?? '';
             showModelInfo(model);
