@@ -5,7 +5,7 @@ import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { disposeObject } from './utils.js';
-import { download } from './download.js';
+import { download } from './download.js?v=model-loading-2';
 
 export async function loadModel(model, { signal, onProgress, onPrepare }) {
     const url = new URL(model.path, document.baseURI);

@@ -22,6 +22,7 @@ export function setupUI({ initialModelId, groups, cases, requestModel, reset, zo
     const coords = byId('coordsPanel');
     const coordsToggle = byId('btn-toggle-coords');
     const loading = byId('loadingOverlay');
+    const loadingTitle = byId('loader-title');
     const progress = byId('loader-progress');
     const error = byId('viewerError');
     const retry = byId('retry');
@@ -160,16 +161,21 @@ export function setupUI({ initialModelId, groups, cases, requestModel, reset, zo
             progress.hidden = true;
             progress.removeAttribute('aria-valuenow');
             loading.setAttribute('aria-label', `Cargando ${model.name}`);
-            byId('loader-title').textContent = 'Cargando modelo…';
+            loadingTitle.textContent = 'Descargando modelo…';
         },
         progress(value) {
-            if (!Number.isFinite(value)) return;
+            if (!Number.isFinite(value)) {
+                progress.hidden = true;
+                progress.removeAttribute('aria-valuenow');
+                return;
+            }
             progress.hidden = false;
             progress.textContent = `${value} %`;
             progress.setAttribute('aria-valuenow', String(value));
         },
         preparing() {
-            progress.hidden = true;
+            loadingTitle.textContent = 'Preparando modelo…';
+            if (!progress.hidden) progress.textContent = '100 % descargado';
         },
         setBusy(busy) {
             viewport.setAttribute('aria-busy', String(busy));

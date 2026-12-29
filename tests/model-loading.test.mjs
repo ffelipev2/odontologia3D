@@ -150,13 +150,49 @@ test('el porcentaje corresponde a los bytes recibidos, incluido el 100 % de desc
     assert.deepEqual([...new Uint8Array(buffer)], [1, 2, 3, 4, 5, 6, 7, 8]);
 });
 
-test('sin longitud conocida o con transporte comprimido no se inventa un porcentaje', async () => {
+test('si no se conoce el tamaño de la descarga se omite el porcentaje', async () => {
     for (const headers of [{}, { 'Content-Length': '1', 'Content-Encoding': 'gzip' }]) {
         const values = [];
         const buffer = await download(new URL('https://example.test/model.glb'), new AbortController().signal,
             value => values.push(value), async () => new Response(new Uint8Array([1, 2]), { headers }));
         assert.equal(buffer.byteLength, 2);
         assert.deepEqual(values, []);
+    }
+});
+
+test('el encabezado GLB permite medir un flujo comprimido aunque llegue dividido', async () => {
+    const body = new Uint8Array(40);
+    const header = new DataView(body.buffer);
+    header.setUint32(0, 0x46546c67, true);
+    header.setUint32(4, 2, true);
+    header.setUint32(8, body.byteLength, true);
+    const values = [];
+    const fetcher = async () => new Response(new ReadableStream({ start(controller) {
+        controller.enqueue(body.subarray(0, 5));
+        controller.enqueue(body.subarray(5, 20));
+        controller.enqueue(body.subarray(20, 30));
+        controller.enqueue(body.subarray(30));
+        controller.close();
+    } }), { headers: { 'Content-Encoding': 'gzip', 'Content-Length': '15' } });
+    const buffer = await download(new URL('https://example.test/model.glb?v=1'), new AbortController().signal,
+        value => values.push(value), fetcher);
+    assert.deepEqual(values, [50, 75, 100]);
+    assert.deepEqual(new Uint8Array(buffer), body);
+});
+
+test('si el flujo difiere de la longitud anunciada se retira el porcentaje sin mostrar 100 %', async () => {
+    for (const size of [6, 10]) {
+        const values = [];
+        const fetcher = async () => new Response(new ReadableStream({ start(controller) {
+            controller.enqueue(new Uint8Array(3));
+            controller.enqueue(new Uint8Array(5));
+            controller.close();
+        } }), { headers: { 'Content-Length': String(size) } });
+        const buffer = await download(new URL('https://example.test/model.glb'), new AbortController().signal,
+            value => values.push(value), fetcher);
+        assert.equal(buffer.byteLength, 8);
+        assert.equal(values.at(-1), null);
+        assert.ok(!values.includes(100));
     }
 });
 
