@@ -64,8 +64,9 @@ test('las descripciones y la procedencia conservan los intervalos y la referenci
 for (const model of stages) test(`etapa ${model.stage}: GLB idéntico al entregado y puntos sobre las superficies correctas`, async () => {
     const source = integrity.find(entry => entry.id === model.id);
     assert.equal(source.stage, model.stage);
-    assert.equal(model.path.split('/').at(-1), source.file);
-    const bytes = await readFile(new URL('../' + model.path, import.meta.url));
+    const asset = new URL('../' + model.path, import.meta.url);
+    assert.equal(asset.pathname.split('/').at(-1), source.file);
+    const bytes = await readFile(asset);
     assert.equal(bytes.length, source.sourceBytes);
     assert.equal(createHash('sha256').update(bytes).digest('hex'), source.sha256);
     assert.equal(bytes.readUInt32LE(8), bytes.length);

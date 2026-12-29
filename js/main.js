@@ -18,7 +18,7 @@ const poseAdjustments = {
 };
 
 async function readCatalog() {
-    const response = await fetch('./js/data/models.json?v=case-06-2');
+    const response = await fetch('./js/data/models.json?v=case-06-3');
     if (!response.ok) throw new Error(`Catálogo no disponible: HTTP ${response.status}`);
     const { models, categories, cases = {} } = await response.json();
     if (!Array.isArray(models) || !models.length || !models.every(model =>

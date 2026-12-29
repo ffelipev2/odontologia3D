@@ -807,7 +807,7 @@
             "stage": "A",
             "stageLabel": "A · Preoperatorio",
             "category": "Traumatología maxilofacial",
-            "path": "./modelos/traumatologia-maxilofacial/caso-06A-preoperatorio-corregido.glb",
+            "path": "./modelos/traumatologia-maxilofacial/caso-06A-preoperatorio-corregido.glb?v=case-06-3",
             "mtl": null,
             "scale": [
                 100,
@@ -815,8 +815,8 @@
                 100
             ],
             "position": [
-                0.3419727,
-                -46.8404084,
+                0.3360644,
+                -48.7997698,
                 13.5939747
             ],
             "rotation": [
@@ -844,9 +844,9 @@
                     "title": "Defecto óseo segmentario del cuerpo mandibular derecho",
                     "description": "El borde de resección delimita la pérdida de un segmento del cuerpo mandibular derecho.",
                     "position": [
-                        -0.137998101,
-                        0.141625825,
-                        0.126899115
+                        -0.231409294,
+                        0.201113957,
+                        0.094138983
                     ]
                 },
                 {
@@ -854,9 +854,9 @@
                     "title": "Extremo óseo anterior",
                     "description": "Borde del fragmento anterior que limita el defecto hacia el mentón.",
                     "position": [
-                        -0.137383669,
-                        0.153825951,
-                        0.169112248
+                        -0.11889784,
+                        0.155116288,
+                        0.186085805
                     ]
                 },
                 {
@@ -864,9 +864,9 @@
                     "title": "Extremo óseo posterior",
                     "description": "Borde del fragmento posterior que limita el defecto hacia la rama mandibular derecha.",
                     "position": [
-                        -0.205571063,
-                        0.174546893,
-                        0.124379173
+                        -0.194463495,
+                        0.160957291,
+                        0.117951985
                     ]
                 },
                 {
@@ -874,9 +874,9 @@
                     "title": "Discontinuidad mandibular",
                     "description": "El contorno inferior de la mandíbula se interrumpe entre los dos fragmentos óseos.",
                     "position": [
-                        -0.145978152,
-                        0.098216727,
-                        0.139298007
+                        -0.135763105,
+                        0.086075765,
+                        0.192293321
                     ]
                 },
                 {
@@ -884,9 +884,9 @@
                     "title": "Alteración de la continuidad de la arcada dentaria",
                     "description": "El último diente inferior junto al defecto señala la interrupción de la arcada derecha.",
                     "position": [
-                        -0.082396073,
+                        -0.082422364,
                         0.189342946,
-                        0.215999231
+                        0.216003107
                     ]
                 }
             ]
