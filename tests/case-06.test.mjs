@@ -6,27 +6,45 @@ import { Vector3, Triangle } from '../vendor/three/three.module.js';
 import { catalogGroups } from '../js/core/catalog.js';
 
 const catalog = JSON.parse(await readFile(new URL('../js/data/models.json', import.meta.url), 'utf8'));
+const integrity = JSON.parse(await readFile(new URL('../docs/case-06-integrity.json', import.meta.url), 'utf8'));
 const stages = catalog.models.filter(model => model.caseId === '06');
-const expected = {
-    C: { bytes: 63758280, sha256: '2554ab057588c6a18ef33069586b76b8a29b2de9dd1330427c2ecf30951f6dac',
-        titles: ['Injerto óseo de cresta ilíaca', 'Unión anterior del injerto', 'Unión posterior del injerto',
-            'Placa de reconstrucción mandibular', 'Tornillos de fijación', 'Primer implante dental derecho',
-            'Segundo implante dental derecho', 'Implante dental izquierdo'] },
-    D: { bytes: 63139872, sha256: '2493a9c36d0163ade21d1487e41df0180ad9e2e6136e9e949ab0b069c49f7d65',
-        titles: ['Injerto óseo mandibular', 'Placa de reconstrucción', 'Rehabilitación protésica posterior derecha',
-            'Rehabilitación protésica posterior izquierda', 'Restablecimiento de la continuidad de la arcada dentaria'] }
+const expectedAnnotations = {
+    A: ['defecto-oseo-segmentario', 'extremo-oseo-anterior', 'extremo-oseo-posterior',
+        'discontinuidad-mandibular', 'alteracion-arcada-dentaria'],
+    B: ['injerto-oseo-cresta-iliaca', 'union-anterior-injerto', 'union-posterior-injerto',
+        'placa-reconstruccion-mandibular', 'tornillos-fijacion', 'zona-edentula-derecha', 'zona-edentula-izquierda'],
+    C: ['primer-implante-dental-derecho', 'segundo-implante-dental-derecho', 'implante-dental-izquierdo',
+        'injerto-oseo-cresta-iliaca', 'placa-reconstruccion-mandibular'],
+    D: ['rehabilitacion-protesica-posterior-derecha', 'rehabilitacion-protesica-posterior-izquierda',
+        'injerto-oseo-mandibular', 'placa-reconstruccion', 'continuidad-arcada-dentaria']
 };
 
-test('el caso 06 ocupa una sola entrada del menú con C y D, sin duplicar etapas', () => {
+// In these GLBs the metal and crowns share a material with other structures.
+// These triangle indices identify the surfaces inspected in the supplied files.
+const triangleByAnnotation = {
+    C: {
+        'primer-implante-dental-derecho': 495081,
+        'segundo-implante-dental-derecho': 1617059,
+        'implante-dental-izquierdo': 1048919
+    },
+    D: {
+        'rehabilitacion-protesica-posterior-derecha': 168731,
+        'rehabilitacion-protesica-posterior-izquierda': 1244265
+    }
+};
+
+test('el caso 06 ocupa una sola entrada del menú con las cuatro etapas en orden', () => {
     const groups = catalogGroups(catalog.models, catalog.categories);
     const entries = groups.flatMap(group => group.entries).filter(([model]) => model.caseId === '06');
     assert.equal(entries.length, 1);
-    assert.deepEqual(entries[0].map(model => model.stage), ['C', 'D']);
-    assert.equal(new Set(stages.map(model => model.path)).size, 2);
+    assert.deepEqual(entries[0].map(model => model.stage), ['A', 'B', 'C', 'D']);
+    assert.equal(new Set(stages.map(model => model.path)).size, 4);
     for (const model of stages) {
         assert.ok(model.stageLabel.startsWith(model.stage + ' · '));
-        assert.deepEqual(model.annotations.map(annotation => annotation.title), expected[model.stage].titles);
-        assert.equal(new Set(model.annotations.map(annotation => annotation.id)).size, model.annotations.length);
+        assert.deepEqual(model.annotations.map(annotation => annotation.id), expectedAnnotations[model.stage]);
+        assert.deepEqual(model.scale, [100, 100, 100]);
+        assert.deepEqual(model.rotation, [0, 0, 0]);
+        assert.deepEqual(model.camera, stages[0].camera);
     }
 });
 
@@ -44,9 +62,12 @@ test('las descripciones y la procedencia conservan los intervalos y la referenci
 });
 
 for (const model of stages) test(`etapa ${model.stage}: GLB idéntico al entregado y puntos sobre las superficies correctas`, async () => {
+    const source = integrity.find(entry => entry.id === model.id);
+    assert.equal(source.stage, model.stage);
+    assert.equal(model.path.split('/').at(-1), source.file);
     const bytes = await readFile(new URL('../' + model.path, import.meta.url));
-    assert.equal(bytes.length, expected[model.stage].bytes);
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), expected[model.stage].sha256);
+    assert.equal(bytes.length, source.sourceBytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), source.sha256);
     assert.equal(bytes.readUInt32LE(8), bytes.length);
     const length = bytes.readUInt32LE(12);
     const document = JSON.parse(bytes.toString('utf8', 20, 20 + length));
@@ -65,7 +86,8 @@ for (const model of stages) test(`etapa ${model.stage}: GLB idéntico al entrega
         assert.ok(annotation.position.every(Number.isFinite));
         assert.ok(annotation.description.trim());
         const point = new Vector3().fromArray(annotation.position);
-        let distance = Infinity, material;
+        const expectedTriangle = triangleByAnnotation[model.stage]?.[annotation.id];
+        let distance = Infinity, inspectedSurfaceDistance = Infinity;
         for (const primitive of primitives) {
             const { positions, indices } = primitive;
             for (let i = 0; i < indices.length; i += 3) {
@@ -76,15 +98,14 @@ for (const model of stages) test(`etapa ${model.stage}: GLB idéntico al entrega
                 triangle.a.fromArray(positions, a); triangle.b.fromArray(positions, b); triangle.c.fromArray(positions, c);
                 triangle.closestPointToPoint(point, closest);
                 const candidate = point.distanceTo(closest);
-                if (candidate < distance) { distance = candidate; material = primitive.material; }
+                distance = Math.min(distance, candidate);
+                if (primitive.material === 0 && i / 3 === expectedTriangle) inspectedSurfaceDistance = candidate;
             }
         }
         assert.ok(distance < 0.000001, `${annotation.title}: fuera de la superficie (${distance})`);
-        if (model.stage === 'C' && annotation.id.includes('implante-dental')) {
-            assert.equal(material, 4, `${annotation.title}: debe señalar una plataforma de titanio`);
-        }
-        if (model.stage === 'D' && annotation.id.startsWith('rehabilitacion-protesica-')) {
-            assert.equal(material, 3, `${annotation.title}: debe señalar una corona protésica`);
+        if (expectedTriangle !== undefined) {
+            assert.ok(inspectedSurfaceDistance < 0.000001,
+                `${annotation.title}: fuera de la plataforma o corona inspeccionada`);
         }
     }
 });

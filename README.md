@@ -175,12 +175,16 @@ node --test tests/catalog.test.mjs tests/ballistic-model.test.mjs
 
 ### Caso 06 · Reconstrucción mandibular con injerto de cresta ilíaca e implantes dentales
 
-El caso 06 ocupa una sola entrada en Traumatología maxilofacial y permite alternar entre **C · Instalación de implantes dentales** y **D · Rehabilitación protésica**. En esta copia no existían etapas A/B; se incorporaron únicamente los dos archivos aportados, sin crear etapas adicionales.
+El caso 06 ocupa una sola entrada en Traumatología maxilofacial. El selector reúne las cuatro etapas y sus puntos interactivos.
 
-- Etapa C: `modelos/traumatologia-maxilofacial/caso-06C-reconstruccion-mandibular-implantes-corregido.glb` (63.758.280 bytes). Incluye ocho puntos seleccionados sobre su geometría: injerto, uniones anterior y posterior, placa, tornillos y las tres plataformas visibles de implantes.
-- Etapa D: `modelos/traumatologia-maxilofacial/caso-06D-rehabilitacion-protesica-corregido.glb` (63.139.872 bytes). Incluye cinco puntos propios: injerto, placa, rehabilitaciones posteriores derecha e izquierda y continuidad de la arcada.
+| Etapa | Modelo GLB | Puntos |
+| --- | --- | ---: |
+| A · Preoperatorio | `caso-06A-preoperatorio-corregido.glb` | 5 |
+| B · Injerto óseo | `caso-06B-injerto-corregido.glb` | 7 |
+| C · Instalación de implantes dentales | `caso-06C-implantes-corregido.glb` | 5 |
+| D · Rehabilitación protésica | `caso-06D-protesis-corregido.glb` | 5 |
 
-Ambos GLB se incorporan byte por byte, conservando geometría, texturas, materiales y resolución. No se simplifican ni se aplican suavizados adicionales. Los hashes y tamaños figuran en `docs/case-06-integrity.json`. La verificación automatizada comprueba la integridad de los archivos y la cercanía de los anclajes a la superficie; también verifica que los puntos de implantes de C estén sobre las plataformas de titanio y los de prótesis de D sobre las coronas representadas. Los componentes contralaterales se exploran girando el modelo; los marcadores se ocultan cuando otra superficie los tapa.
+Los cuatro GLB se incorporan byte por byte. Los hashes y tamaños figuran en `docs/case-06-integrity.json`. Las pruebas comprueban que cada anclaje está sobre la superficie y verifican los puntos de las plataformas de implantes de C y las coronas protésicas de D. Al girar el modelo aparecen los marcadores contralaterales cuando su superficie queda a la vista.
 
 Las descripciones conservan los intervalos del caso publicado: ocho meses desde la reconstrucción hasta la instalación de implantes y siete meses de osteointegración antes de la rehabilitación. La ficha identifica las representaciones como educativas y no como reconstrucciones tomográficas originales del paciente. Referencia: Fernandes et al. (2021), *Tratamento reabilitador com reconstrução de mandíbula devido a sequela de ferimento por arma de fogo – Relato de caso*, Research, Society and Development, 10(2), e26810212435. [DOI y publicación original](https://doi.org/10.33448/rsd-v10i2.12435). La licencia CC BY 4.0 corresponde a la publicación y no se atribuye automáticamente a los GLB.
 

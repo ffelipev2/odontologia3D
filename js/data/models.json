@@ -11,6 +11,8 @@
                 "fractura-orbitocigomatica-frontotemporal-balistica",
                 "fractura-mandibular-conminuta-balistica-preoperatorio",
                 "fractura-mandibular-conminuta-balistica-postoperatorio",
+                "reconstruccion-mandibular-cresta-iliaca-preoperatorio-a",
+                "reconstruccion-mandibular-cresta-iliaca-injerto-b",
                 "reconstruccion-mandibular-cresta-iliaca-implantes-c",
                 "reconstruccion-mandibular-cresta-iliaca-rehabilitacion-d"
             ]
@@ -799,13 +801,13 @@
             "description": "Modelo STL de un diente humano."
         },
         {
-            "id": "reconstruccion-mandibular-cresta-iliaca-implantes-c",
+            "id": "reconstruccion-mandibular-cresta-iliaca-preoperatorio-a",
             "name": "Reconstrucción mandibular con injerto de cresta ilíaca e implantes dentales",
             "caseId": "06",
-            "stage": "C",
-            "stageLabel": "C · Instalación de implantes dentales",
+            "stage": "A",
+            "stageLabel": "A · Preoperatorio",
             "category": "Traumatología maxilofacial",
-            "path": "./modelos/traumatologia-maxilofacial/caso-06C-reconstruccion-mandibular-implantes-corregido.glb",
+            "path": "./modelos/traumatologia-maxilofacial/caso-06A-preoperatorio-corregido.glb",
             "mtl": null,
             "scale": [
                 100,
@@ -813,7 +815,209 @@
                 100
             ],
             "position": [
-                -0.4631758,
+                0.3419727,
+                -46.8404084,
+                13.5939747
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "camera": [
+                -62,
+                14,
+                47
+            ],
+            "target": [
+                0,
+                0,
+                0
+            ],
+            "description": "La etapa preoperatoria representa el defecto segmentario del cuerpo mandibular derecho y la interrupción de la arcada inferior.",
+            "provenance": {
+                "description": "Representación anatómica educativa basada en el caso clínico publicado por Fernandes et al. (2021). No corresponde a una reconstrucción tomográfica original del paciente."
+            },
+            "annotations": [
+                {
+                    "id": "defecto-oseo-segmentario",
+                    "title": "Defecto óseo segmentario del cuerpo mandibular derecho",
+                    "description": "El borde de resección delimita la pérdida de un segmento del cuerpo mandibular derecho.",
+                    "position": [
+                        -0.137998101,
+                        0.141625825,
+                        0.126899115
+                    ]
+                },
+                {
+                    "id": "extremo-oseo-anterior",
+                    "title": "Extremo óseo anterior",
+                    "description": "Borde del fragmento anterior que limita el defecto hacia el mentón.",
+                    "position": [
+                        -0.137383669,
+                        0.153825951,
+                        0.169112248
+                    ]
+                },
+                {
+                    "id": "extremo-oseo-posterior",
+                    "title": "Extremo óseo posterior",
+                    "description": "Borde del fragmento posterior que limita el defecto hacia la rama mandibular derecha.",
+                    "position": [
+                        -0.205571063,
+                        0.174546893,
+                        0.124379173
+                    ]
+                },
+                {
+                    "id": "discontinuidad-mandibular",
+                    "title": "Discontinuidad mandibular",
+                    "description": "El contorno inferior de la mandíbula se interrumpe entre los dos fragmentos óseos.",
+                    "position": [
+                        -0.145978152,
+                        0.098216727,
+                        0.139298007
+                    ]
+                },
+                {
+                    "id": "alteracion-arcada-dentaria",
+                    "title": "Alteración de la continuidad de la arcada dentaria",
+                    "description": "El último diente inferior junto al defecto señala la interrupción de la arcada derecha.",
+                    "position": [
+                        -0.082396073,
+                        0.189342946,
+                        0.215999231
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "reconstruccion-mandibular-cresta-iliaca-injerto-b",
+            "name": "Reconstrucción mandibular con injerto de cresta ilíaca e implantes dentales",
+            "caseId": "06",
+            "stage": "B",
+            "stageLabel": "B · Injerto óseo",
+            "category": "Traumatología maxilofacial",
+            "path": "./modelos/traumatologia-maxilofacial/caso-06B-injerto-corregido.glb",
+            "mtl": null,
+            "scale": [
+                100,
+                100,
+                100
+            ],
+            "position": [
+                -0.4630506,
+                -45.7141072,
+                10.7483089
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "camera": [
+                -62,
+                14,
+                47
+            ],
+            "target": [
+                0,
+                0,
+                0
+            ],
+            "description": "El defecto mandibular derecho se reconstruyó con un injerto de cresta ilíaca estabilizado mediante una placa y tornillos de fijación.",
+            "provenance": {
+                "description": "Representación anatómica educativa basada en el caso clínico publicado por Fernandes et al. (2021). No corresponde a una reconstrucción tomográfica original del paciente."
+            },
+            "annotations": [
+                {
+                    "id": "injerto-oseo-cresta-iliaca",
+                    "title": "Injerto óseo de cresta ilíaca",
+                    "description": "Segmento de cresta ilíaca que ocupa el defecto del cuerpo mandibular derecho.",
+                    "position": [
+                        -0.173918339,
+                        0.142751429,
+                        0.146939085
+                    ]
+                },
+                {
+                    "id": "union-anterior-injerto",
+                    "title": "Unión anterior del injerto",
+                    "description": "Zona de contacto entre el extremo anterior del injerto y la mandíbula remanente.",
+                    "position": [
+                        -0.084983523,
+                        0.09443072,
+                        0.257017618
+                    ]
+                },
+                {
+                    "id": "union-posterior-injerto",
+                    "title": "Unión posterior del injerto",
+                    "description": "Zona de contacto entre el extremo posterior del injerto y la mandíbula remanente.",
+                    "position": [
+                        -0.214189406,
+                        0.181705072,
+                        0.077029035
+                    ]
+                },
+                {
+                    "id": "placa-reconstruccion-mandibular",
+                    "title": "Placa de reconstrucción mandibular",
+                    "description": "Elemento de fijación que sigue el contorno mandibular y estabiliza la reconstrucción.",
+                    "position": [
+                        -0.173748599,
+                        0.078434502,
+                        0.142086095
+                    ]
+                },
+                {
+                    "id": "tornillos-fijacion",
+                    "title": "Tornillos de fijación",
+                    "description": "La cabeza de uno de los tornillos señala cómo se fija la placa al hueso.",
+                    "position": [
+                        -0.233852675,
+                        0.119148339,
+                        0.06032012
+                    ]
+                },
+                {
+                    "id": "zona-edentula-derecha",
+                    "title": "Zona edéntula derecha",
+                    "description": "Sector sin dientes de la cresta mandibular derecha, sobre la región reconstruida.",
+                    "position": [
+                        -0.119874313,
+                        0.181604181,
+                        0.127815878
+                    ]
+                },
+                {
+                    "id": "zona-edentula-izquierda",
+                    "title": "Zona edéntula izquierda",
+                    "description": "Sector sin dientes de la cresta mandibular izquierda, contralateral al injerto.",
+                    "position": [
+                        0.149789167,
+                        0.180884984,
+                        0.122680297
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "reconstruccion-mandibular-cresta-iliaca-implantes-c",
+            "name": "Reconstrucción mandibular con injerto de cresta ilíaca e implantes dentales",
+            "caseId": "06",
+            "stage": "C",
+            "stageLabel": "C · Instalación de implantes dentales",
+            "category": "Traumatología maxilofacial",
+            "path": "./modelos/traumatologia-maxilofacial/caso-06C-implantes-corregido.glb",
+            "mtl": null,
+            "scale": [
+                100,
+                100,
+                100
+            ],
+            "position": [
+                -0.4630506,
                 -45.7141072,
                 10.7483089
             ],
@@ -838,33 +1042,43 @@
             },
             "annotations": [
                 {
+                    "id": "primer-implante-dental-derecho",
+                    "title": "Primer implante dental derecho",
+                    "description": "Plataforma metálica del implante más posterior de los dos instalados en la región reconstruida derecha.",
+                    "position": [
+                        -0.132799572,
+                        0.205095326,
+                        0.122245282
+                    ]
+                },
+                {
+                    "id": "segundo-implante-dental-derecho",
+                    "title": "Segundo implante dental derecho",
+                    "description": "Plataforma metálica del implante situado por delante del primer implante derecho.",
+                    "position": [
+                        -0.119046141,
+                        0.198975903,
+                        0.156058515
+                    ]
+                },
+                {
+                    "id": "implante-dental-izquierdo",
+                    "title": "Implante dental izquierdo",
+                    "description": "Plataforma metálica del implante situado en el lado contralateral a la reconstrucción.",
+                    "position": [
+                        0.139675849,
+                        0.206000113,
+                        0.118545004
+                    ]
+                },
+                {
                     "id": "injerto-oseo-cresta-iliaca",
-                    "title": "Injerto óseo de cresta ilíaca",
-                    "description": "Segmento óseo utilizado para reconstruir el defecto mandibular derecho, con la cresta ilíaca como zona donante.",
+                    "title": "Región del injerto óseo",
+                    "description": "Segmento de cresta ilíaca reconstruido que aloja los dos implantes derechos.",
                     "position": [
-                        -0.1718064,
-                        0.139163,
-                        0.1494927
-                    ]
-                },
-                {
-                    "id": "union-anterior-injerto",
-                    "title": "Unión anterior del injerto",
-                    "description": "Zona de contacto entre el extremo anterior del injerto y la mandíbula remanente.",
-                    "position": [
-                        -0.07905,
-                        0.1061394,
-                        0.2591838
-                    ]
-                },
-                {
-                    "id": "union-posterior-injerto",
-                    "title": "Unión posterior del injerto",
-                    "description": "Zona de contacto entre el extremo posterior del injerto y la mandíbula remanente.",
-                    "position": [
-                        -0.2169172,
-                        0.1772222,
-                        0.0735528
+                        -0.177010123,
+                        0.14390087,
+                        0.14309278
                     ]
                 },
                 {
@@ -872,49 +1086,9 @@
                     "title": "Placa de reconstrucción mandibular",
                     "description": "Elemento de fijación que sigue el contorno mandibular y estabiliza la reconstrucción.",
                     "position": [
-                        -0.1451772,
-                        0.0595256,
-                        0.181322
-                    ]
-                },
-                {
-                    "id": "tornillos-fijacion",
-                    "title": "Tornillos de fijación",
-                    "description": "Fijan la placa al hueso. El punto señala la cabeza visible de uno de los tornillos.",
-                    "position": [
-                        -0.2691456,
-                        0.2774271,
-                        0.0127686
-                    ]
-                },
-                {
-                    "id": "primer-implante-dental-derecho",
-                    "title": "Primer implante dental derecho",
-                    "description": "Plataforma visible de uno de los dos implantes dentales de la región reconstruida derecha.",
-                    "position": [
-                        -0.1336799,
-                        0.2053338,
-                        0.1165524
-                    ]
-                },
-                {
-                    "id": "segundo-implante-dental-derecho",
-                    "title": "Segundo implante dental derecho",
-                    "description": "Segunda plataforma visible sobre el injerto del lado derecho, destinada al soporte de la rehabilitación protésica.",
-                    "position": [
-                        -0.120244,
-                        0.1941038,
-                        0.1561361
-                    ]
-                },
-                {
-                    "id": "implante-dental-izquierdo",
-                    "title": "Implante dental izquierdo",
-                    "description": "Plataforma visible del implante situado en el lado contralateral a la reconstrucción.",
-                    "position": [
-                        0.1386423,
-                        0.2061198,
-                        0.1213288
+                        -0.175207965,
+                        0.080483338,
+                        0.141061256
                     ]
                 }
             ]
@@ -926,7 +1100,7 @@
             "stage": "D",
             "stageLabel": "D · Rehabilitación protésica",
             "category": "Traumatología maxilofacial",
-            "path": "./modelos/traumatologia-maxilofacial/caso-06D-rehabilitacion-protesica-corregido.glb",
+            "path": "./modelos/traumatologia-maxilofacial/caso-06D-protesis-corregido.glb",
             "mtl": null,
             "scale": [
                 100,
@@ -934,9 +1108,9 @@
                 100
             ],
             "position": [
-                -0.3990442,
-                -46.1748838,
-                9.1855749
+                -0.6961569,
+                -45.5532372,
+                10.9775186
             ],
             "rotation": [
                 0,
@@ -959,33 +1133,13 @@
             },
             "annotations": [
                 {
-                    "id": "injerto-oseo-mandibular",
-                    "title": "Injerto óseo mandibular",
-                    "description": "Región ósea reconstruida mediante el injerto de cresta ilíaca en el lado derecho de la mandíbula.",
-                    "position": [
-                        -0.173627,
-                        0.1428677,
-                        0.1637548
-                    ]
-                },
-                {
-                    "id": "placa-reconstruccion",
-                    "title": "Placa de reconstrucción",
-                    "description": "Dispositivo de fijación que sigue el contorno inferior mandibular y forma parte de la reconstrucción representada.",
-                    "position": [
-                        -0.1591268,
-                        0.0720845,
-                        0.1825643
-                    ]
-                },
-                {
                     "id": "rehabilitacion-protesica-posterior-derecha",
                     "title": "Rehabilitación protésica posterior derecha",
                     "description": "Prótesis implantosoportadas representadas en el sector posterior derecho, sobre la región reconstruida.",
                     "position": [
-                        -0.1175469,
-                        0.2010962,
-                        0.1290442
+                        -0.158437739,
+                        0.214327199,
+                        0.128148433
                     ]
                 },
                 {
@@ -993,19 +1147,39 @@
                     "title": "Rehabilitación protésica posterior izquierda",
                     "description": "Restauración protésica representada en el sector posterior izquierdo, contralateral a la reconstrucción.",
                     "position": [
-                        0.108487,
-                        0.197116,
-                        0.106245
+                        0.169155384,
+                        0.218400691,
+                        0.132633375
+                    ]
+                },
+                {
+                    "id": "injerto-oseo-mandibular",
+                    "title": "Región mandibular reconstruida",
+                    "description": "Región ósea reconstruida mediante el injerto de cresta ilíaca en el lado derecho de la mandíbula.",
+                    "position": [
+                        -0.168044568,
+                        0.14829132,
+                        0.145315281
+                    ]
+                },
+                {
+                    "id": "placa-reconstruccion",
+                    "title": "Placa de reconstrucción",
+                    "description": "Dispositivo de fijación que sigue el contorno inferior mandibular y forma parte de la reconstrucción representada.",
+                    "position": [
+                        -0.170424585,
+                        0.079992149,
+                        0.138191228
                     ]
                 },
                 {
                     "id": "continuidad-arcada-dentaria",
                     "title": "Restablecimiento de la continuidad de la arcada dentaria",
-                    "description": "Continuidad de la arcada inferior representada tras la incorporación de las prótesis posteriores.",
+                    "description": "El contacto entre la rehabilitación derecha y la dentición remanente señala la continuidad recuperada de la arcada inferior.",
                     "position": [
-                        -0.1049027,
-                        0.1965144,
-                        0.2570067
+                        -0.128679369,
+                        0.203139223,
+                        0.195814039
                     ]
                 }
             ]

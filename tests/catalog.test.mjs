@@ -13,7 +13,7 @@ test('las cuatro categorías mantienen las once entradas del menú en el orden s
             'panfacial-fracture-ballistic', 'perdida-osea-craneofacial-balistica',
             'fractura-orbitocigomatica-frontotemporal-balistica',
             'fractura-mandibular-conminuta-balistica-preoperatorio',
-            'reconstruccion-mandibular-cresta-iliaca-implantes-c'
+            'reconstruccion-mandibular-cresta-iliaca-preoperatorio-a'
         ]],
         ['Anatomía craneofacial', ['jaw3']],
         ['Anatomía dental', ['molar-longitudinal-section', 'tooth']],
