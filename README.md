@@ -1,6 +1,6 @@
 # Visor Anatómico 3D · Odontología
 
-Visor educativo con trece modelos visibles de anatomía craneofacial y dental, traumatología maxilofacial e implantología. Three.js, los cargadores y los modelos necesarios se sirven desde el mismo sitio. El visor requiere un navegador moderno compatible con WebGL y mapas de importación.
+Visor educativo con doce modelos visibles de anatomía craneofacial y dental, traumatología maxilofacial e implantología. Three.js, los cargadores y los modelos necesarios se sirven desde el mismo sitio. El visor requiere un navegador moderno compatible con WebGL y mapas de importación.
 
 ## Ejecutar localmente
 
@@ -175,7 +175,7 @@ node --test tests/catalog.test.mjs tests/ballistic-model.test.mjs
 
 La revisión de carga comprimió los datos de nueve modelos. Conserva las posiciones, normales, coordenadas UV, triángulos y materiales que usaba el visor. Las texturas de los GLB se mantienen byte por byte y los hotspots conservan sus coordenadas. El visor carga el diente en GLB y el STL original sigue disponible en el repositorio.
 
-Los archivos se agrupan según su categoría del catálogo. Los nombres `caso-01` a `caso-05` siguen el orden en **Traumatología maxilofacial**. La numeración de cada publicación se conserva en su ficha.
+Los archivos se agrupan según su categoría del catálogo. Los nombres `caso-01` a `caso-06` siguen el orden en **Traumatología maxilofacial**. La numeración de cada publicación se conserva en su ficha.
 
 El **caso 05** reúne las etapas **Preoperatorio** y **Postoperatorio** en una sola entrada del catálogo. Cada etapa tiene su propio ID, GLB, descripción y puntos anatómicos. El campo `caseId` agrupa las etapas de una categoría y vincula su referencia compartida en `cases`. Al alternar entre etapas, el visor conserva la orientación y el zoom relativo.
 
@@ -195,3 +195,16 @@ El **caso 05** reúne las etapas **Preoperatorio** y **Postoperatorio** en una s
 Referencias para las anotaciones del implante y del hueso. [FDA](https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know) · [OpenStax](https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure).
 
 Referencias para las anotaciones de la mandíbula. [OpenStax](https://openstax.org/books/anatomy-and-physiology/pages/7-2-the-skull) · [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK532292/).
+
+
+## Caso 06 · Fractura condilar mandibular izquierda por arma blanca
+
+El caso incorpora `Fractura-condilar-izquierda.glb` sin modificar sus bytes ni geometría: 48.719.168 bytes, 2.029.465 triángulos de hueso y 172 del fragmento metálico. Las mallas independientes se llaman `Hueso` y `Fragmento`. Se conserva el material marfil mate del hueso; los dientes pertenecen a esa misma malla y material, por lo que no se clasifican ni recolorean sus coronas. El acero utiliza gris satinado adaptado a la iluminación del visor, sin cambiar su geometría.
+
+**Transparencia ósea**, exclusiva de este caso, alterna entre 100 % y 20 % en 420 ms. El metal permanece opaco. Se conserva `depthTest`, se desactiva la escritura de profundidad del hueso translúcido y se dibuja una única superficie exterior para reducir las capas de transparencia. Con la preferencia de reducir movimiento, el cambio es inmediato. Al cambiar de modelo se cancela la transición y se recupera la opacidad inicial.
+
+Los siete puntos se tomaron mediante raycasting sobre este GLB: +X corresponde a la izquierda del paciente, +Z a anterior y +Y a superior. El selector **Explorar puntos del caso** permite acceder también a los puntos ocultos. **Fragmento metálico retenido** y **Fosa infratemporal** activan la transparencia y una vista oblicua de la región. Los cinco puntos externos recuperan el hueso opaco y una vista lateral izquierda. Los marcadores demasiado próximos se ocultan de forma selectiva; todos siguen disponibles en el selector. La fosa se ancla sobre su límite óseo y la ATM sobre la región ósea articular, sin añadir tejidos blandos.
+
+**Información** incluye la historia clínica, la referencia de Fonseca et al. (2018), el DOI, el artículo completo y la figura de referencia. CC BY-NC 3.0 se atribuye únicamente a la publicación. Las cuatro etapas del caso 06 anterior están en [respaldos/caso-06-reconstruccion-mandibular](respaldos/caso-06-reconstruccion-mandibular/README.md), fuera del catálogo y de las descargas del visor.
+
+El [informe de integridad](docs/condylar-model.json) registra el hash del GLB y los respaldos. `node --test tests/*.test.mjs` comprueba, entre otros casos, los anclajes sobre ambas superficies, la transición reversible, la opacidad del acero, la restauración al cambiar de modelo y el modo de movimiento reducido. Las comprobaciones visuales y sus límites están en [docs/condylar-verification.md](docs/condylar-verification.md).

@@ -10,7 +10,8 @@
                 "perdida-osea-craneofacial-balistica",
                 "fractura-orbitocigomatica-frontotemporal-balistica",
                 "fractura-mandibular-conminuta-balistica-preoperatorio",
-                "fractura-mandibular-conminuta-balistica-postoperatorio"
+                "fractura-mandibular-conminuta-balistica-postoperatorio",
+                "fractura-condilar-izquierda"
             ]
         },
         {
@@ -38,6 +39,17 @@
         }
     ],
     "cases": {
+        "06": {
+            "reference": {
+                "citation": "Fonseca, V. J., Martins Chaves, R. R., Baires Campos, F. E., Lehman, L. F., Moraes, G. M., & Castro, W. H. (2018). Applications of digital subtraction angiography in the management of penetrating injuries of the maxillofacial region: A case report. Imaging Science in Dentistry, 48(4), 295–300.",
+                "doi": "10.5624/isd.2018.48.4.295",
+                "url": "https://doi.org/10.5624/isd.2018.48.4.295",
+                "fullTextUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6305777/",
+                "license": "CC BY-NC 3.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-nc/3.0/"
+            },
+            "licenseNote": "La licencia CC BY-NC 3.0 corresponde a la publicación de referencia. No se atribuye automáticamente esta licencia al modelo 3D."
+        },
         "05": {
             "reference": {
                 "citation": "Pampin F, Sanhueza V, Echeverry V, Henríquez A, Salvador I, Bustos A. Manejo de fractura mandibular conminuta por impacto balístico con tutor externo en conjunto con placas de osteosíntesis. Reporte de caso y revisión de la literatura. Revista Médica Herediana. 2025;36(2):157–162.",
@@ -51,6 +63,124 @@
         }
     },
     "models": [
+        {
+            "id": "fractura-condilar-izquierda",
+            "caseId": "06",
+            "name": "Fractura condilar mandibular izquierda por arma blanca",
+            "category": "Traumatología maxilofacial",
+            "path": "./modelos/traumatologia-maxilofacial/caso-06-fractura-condilar-izquierda.glb?v=condilar-1",
+            "scale": [
+                100,
+                100,
+                100
+            ],
+            "position": [
+                0,
+                -47.9681,
+                13.5708
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "camera": [
+                140,
+                14,
+                65
+            ],
+            "target": [
+                0,
+                0,
+                0
+            ],
+            "boneTransparency": {
+                "bone": "Hueso",
+                "fragment": "Fragmento"
+            },
+            "annotationView": [1, 0, 0],
+            "description": "Paciente masculino de 47 años que presentó dolor en la articulación temporomandibular izquierda y limitación de la apertura bucal, tres meses después de sufrir una agresión con arma blanca.\n\nLos estudios tomográficos evidenciaron la presencia de un fragmento metálico retenido en la fosa infratemporal y una fractura de la cabeza del cóndilo mandibular izquierdo.\n\nEl paciente fue sometido a la extracción quirúrgica del cuerpo extraño y a un tratamiento conservador de la fractura condilar, con recuperación de la apertura bucal y evolución clínica favorable durante el seguimiento de tres años.\n\nEl modelo corresponde a una representación tridimensional educativa basada en el caso clínico publicado.",
+            "provenance": {
+                "description": "Representación tridimensional educativa basada en el caso clínico publicado. Referencia visual: Figura 1 del artículo original."
+            },
+            "annotations": [
+                {
+                    "id": "fractura-cabeza-condilar-izquierda",
+                    "title": "01. Fractura de la cabeza condilar izquierda",
+                    "description": "Lesión ósea localizada en la cabeza del cóndilo mandibular izquierdo, identificada mediante reconstrucción tomográfica tridimensional.",
+                    "position": [
+                        0.270764802,
+                        0.356990741,
+                        -0.044537037
+                    ]
+                },
+                {
+                    "id": "condilo-mandibular-izquierdo",
+                    "title": "02. Cóndilo mandibular izquierdo",
+                    "description": "Estructura articular de la mandíbula que participa en los movimientos de apertura, cierre y desplazamiento mandibular.",
+                    "position": [
+                        0.280013401,
+                        0.366018519,
+                        -0.067407407
+                    ]
+                },
+                {
+                    "id": "fragmento-metalico-retenido",
+                    "title": "03. Fragmento metálico retenido",
+                    "description": "Cuerpo extraño de origen metálico identificado mediante tomografía computarizada en la región infratemporal.",
+                    "position": [
+                        0.120027532,
+                        0.337577199,
+                        0.028003029
+                    ],
+                    "alternatePosition": [0.189932676, 0.358194444, 0.030092593],
+                    "revealBone": true,
+                    "viewDirection": [1, 0.12, 1.5]
+                },
+                {
+                    "id": "arco-cigomatico-izquierdo",
+                    "title": "04. Arco cigomático izquierdo",
+                    "description": "Estructura ósea lateral del macizo facial relacionada anatómicamente con la región afectada por el traumatismo.",
+                    "position": [
+                        0.308310234,
+                        0.412962963,
+                        0.036111111
+                    ]
+                },
+                {
+                    "id": "escotadura-mandibular-izquierda",
+                    "title": "05. Escotadura mandibular izquierda",
+                    "description": "Depresión anatómica situada entre la apófisis coronoides y la apófisis condilar de la mandíbula.",
+                    "position": [
+                        0.254385695,
+                        0.332916667,
+                        0.009027778
+                    ]
+                },
+                {
+                    "id": "fosa-infratemporal",
+                    "title": "06. Fosa infratemporal",
+                    "description": "Región anatómica profunda del macizo facial donde se identificó el cuerpo extraño retenido.",
+                    "position": [
+                        0.128757358,
+                        0.371435185,
+                        0.010833333
+                    ],
+                    "revealBone": true,
+                    "viewDirection": [1, 0.12, 1.5]
+                },
+                {
+                    "id": "articulacion-temporomandibular-izquierda",
+                    "title": "07. Articulación temporomandibular izquierda",
+                    "description": "Región articular asociada al dolor y a la limitación de la apertura bucal descritos en el caso clínico.",
+                    "position": [
+                        0.321560823,
+                        0.391296296,
+                        -0.094490741
+                    ]
+                }
+            ]
+        },
         {
             "id": "jaw3",
             "name": "Mandíbula y dentición en 3D",

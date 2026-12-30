@@ -6,8 +6,9 @@ import { cameraBounds, fitDistance } from './core/framing.js';
 import { setupUI } from './core/ui.js?v=model-loading-2';
 import { catalogGroups } from './core/catalog.js';
 import { disposeObject } from './core/utils.js';
-import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=model-loading-1';
-import { setupAnnotationFocus } from './core/annotation-focus.js';
+import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=condilar-1';
+import { setupAnnotationFocus } from './core/annotation-focus.js?v=condilar-1';
+import { setupBoneTransparency } from './core/bone-transparency.js?v=condilar-1';
 import { createModelRequests } from './core/model-requests.js';
 
 const poseAdjustments = {
@@ -18,7 +19,7 @@ const poseAdjustments = {
 };
 
 async function readCatalog() {
-    const response = await fetch('./js/data/models.json?v=catalog-4');
+    const response = await fetch('./js/data/models.json?v=condilar-1', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Catálogo no disponible: HTTP ${response.status}`);
     const { models, categories, cases = {} } = await response.json();
     if (!Array.isArray(models) || !models.length || !models.every(model =>
@@ -70,8 +71,19 @@ export async function init({ context, setViewerState }) {
     const modelViews = new Map();
 
     const annotationFocus = setupAnnotationFocus(control, requestRender);
+    const boneTransparency = setupBoneTransparency({
+        button: document.getElementById('boneTransparencyToggle'), requestRender,
+        reducedMotion: matchMedia('(prefers-reduced-motion: reduce)')
+    });
     const annotations = setupAnnotations({ canvas, viewport, camera, calibration, requestRender,
-        focusPoint: annotationFocus.aimAt });
+        focusPoint: annotationFocus.aimAt,
+        selectPoint(point, entry) {
+            boneTransparency.setEnabled(Boolean(entry.revealBone));
+            const direction = new THREE.Vector3().fromArray(entry.viewDirection ?? current.model.annotationView)
+                .transformDirection(current.object.matrixWorld);
+            annotationFocus.aimAt(point, { direction, distance: fittedDistance * 0.6 });
+        }
+    });
     const ui = setupUI({ initialModelId: initialModel.id, groups, cases, requestModel, reset, zoom, calibration, toggleCoords,
         copyCoords, formatCalibration, adjustPose, resetPose });
     const requests = createModelRequests({
@@ -139,6 +151,7 @@ export async function init({ context, setViewerState }) {
         frame = requestAnimationFrame(time => {
             frame = 0;
             annotationFocus.update(time);
+            boneTransparency.update(time);
             if (!requests.busy) control.update();
             renderer.render(scene, camera);
             annotations.update();
@@ -233,6 +246,7 @@ export async function init({ context, setViewerState }) {
         const blocked = busy || contextLost;
         control.enabled = !blocked;
         annotations.suspend(blocked);
+        boneTransparency.suspend(blocked);
         ui.setBusy(blocked);
         requestRender();
     }
@@ -296,6 +310,7 @@ export async function init({ context, setViewerState }) {
         try {
             current = { model, object, sphere: null };
             frameModel(saved, comparisonView);
+            boneTransparency.setModel(object, model);
             annotations.setModel(object, model, current.sphere.radius);
             // Retain the previous scene until the replacement has rendered once.
             renderer.render(scene, camera);
@@ -309,9 +324,13 @@ export async function init({ context, setViewerState }) {
             if (previous) {
                 previous.object.visible = true;
                 updateLimits(previous.sphere.radius, camera.position.distanceTo(control.target));
+                boneTransparency.setModel(previous.object, previous.model);
                 annotations.setModel(previous.object, previous.model, previous.sphere.radius);
                 ui.showModel(previous.model);
-            } else annotations.setModel(null);
+            } else {
+                boneTransparency.setModel(null);
+                annotations.setModel(null);
+            }
             requestRender();
             throw error;
         }

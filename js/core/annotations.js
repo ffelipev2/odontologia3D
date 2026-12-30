@@ -25,7 +25,7 @@ export function validAnnotations(entries) {
         new Set(entries.map(entry => entry.id)).size === entries.length;
 }
 
-export function setupAnnotations({ canvas, viewport, camera, calibration, requestRender, focusPoint }) {
+export function setupAnnotations({ canvas, viewport, camera, calibration, requestRender, focusPoint, selectPoint }) {
     const toggle = document.getElementById('annotationsToggle');
     const edit = document.getElementById('annotationEdit');
     const layer = document.getElementById('annotationMarkers');
@@ -33,6 +33,11 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
     const title = document.getElementById('annotationTitle');
     const description = document.getElementById('annotationDescription');
     const close = document.getElementById('annotationClose');
+    const pointSelect = document.createElement('select');
+    pointSelect.className = 'control annotation-select';
+    pointSelect.setAttribute('aria-label', 'Explorar puntos del caso');
+    pointSelect.hidden = true;
+    toggle.parentElement.append(pointSelect);
     const raycaster = new Raycaster();
     raycaster.firstHitOnly = true;
     const ndc = new Vector2();
@@ -58,7 +63,8 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         const top = Math.min(bottom, 58);
         const hasSideRoom = width >= Math.max(2 * (cardWidth + gap) + 110, height * 1.15);
         const x = hasSideRoom
-            ? (marker.x < width / 2 ? width - cardWidth - gap : gap)
+            ? (model?.boneTransparency ? width - cardWidth - gap - 48
+                : marker.x < width / 2 ? width - cardWidth - gap : gap)
             : (width - cardWidth) / 2;
         const y = hasSideRoom
             ? MathUtils.clamp(marker.y - cardHeight / 2, top, bottom)
@@ -70,25 +76,30 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         if (!selected) return;
         const button = selected.button;
         selected = null;
+        pointSelect.value = '';
         card.hidden = true;
         button.setAttribute('aria-expanded', 'false');
         if (restoreFocus) (button.hidden ? toggle : button).focus({ preventScroll: true });
     }
 
-    function openCard(marker) {
-        if (selected === marker) {
+    function openCard(marker, fromList = false) {
+        if (selected === marker && !fromList) {
             closeCard(true);
             return;
         }
         closeCard();
         selected = marker;
+        pointSelect.value = marker.entry.id;
         title.textContent = marker.entry.title;
         description.textContent = marker.entry.description;
         card.hidden = false;
         marker.button.setAttribute('aria-expanded', 'true');
         positionCard(marker, viewport.clientWidth, viewport.clientHeight);
         close.focus({ preventScroll: true });
-        if (model.focusAnnotations) focusPoint(object.localToWorld(marker.visiblePosition.clone()));
+        const point = object.localToWorld((marker.visiblePosition ?? marker.positions[0]).clone());
+        if (model.boneTransparency) selectPoint(point, marker.entry);
+        else if (model.focusAnnotations) focusPoint(point);
+        requestRender();
     }
 
     function markerAtPointer(event, target) {
@@ -123,7 +134,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         raycaster.far = Math.min(camera.far / cosine, maxDistance);
     }
 
-    function visiblePosition(positions) {
+    function visiblePosition(positions, entry) {
         for (const position of positions) {
             world.copy(position).applyMatrix4(object.matrixWorld);
             projected.copy(world).project(camera);
@@ -131,7 +142,11 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
             if (!inFrame) continue;
             // Stop just short of the anchor so its own triangle does not hide it.
             setRay(projected.x, projected.y, camera.position.distanceTo(world) - epsilon);
-            if (!raycaster.intersectObjects(geometry(), false).length) return position;
+            const hits = raycaster.intersectObjects(geometry(), false);
+            const reveal = entry.revealBone && object.userData.boneTransparency;
+            // Only the two internal anchors may be seen through this case's transparent bone.
+            const blocked = hits.some(hit => !(reveal && hit.object.name === model.boneTransparency?.bone));
+            if (!blocked) return position;
         }
         return null;
     }
@@ -156,6 +171,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         edit.hidden = suspended || !calibration || !object;
         edit.setAttribute('aria-pressed', String(editing));
         layer.hidden = toggle.hidden || !enabled || editing;
+        pointSelect.hidden = !model?.boneTransparency || layer.hidden;
         if (layer.hidden) closeCard();
         showEditor?.(editing && !suspended);
     }
@@ -171,6 +187,10 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         requestRender();
     });
     close.addEventListener('click', () => closeCard(true));
+    pointSelect.addEventListener('change', () => {
+        const marker = markers.find(marker => marker.entry.id === pointSelect.value);
+        if (marker) openCard(marker, true);
+    });
     card.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
         event.stopPropagation();
@@ -202,6 +222,8 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
                 return marker;
             });
             layer.replaceChildren(...markers.map(marker => marker.button));
+            pointSelect.replaceChildren(new Option('Explorar puntos del caso', ''),
+                ...markers.map(marker => new Option(marker.entry.title, marker.entry.id)));
             syncControls();
             if (focusedAnnotation) canvas.focus({ preventScroll: true });
         },
@@ -218,16 +240,26 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
             const height = viewport.clientHeight;
             camera.getWorldDirection(forward);
             for (const marker of markers) {
-                marker.visiblePosition = visiblePosition(marker.positions);
+                marker.visiblePosition = visiblePosition(marker.positions, marker.entry);
                 marker.button.hidden = !marker.visiblePosition;
                 if (marker.visiblePosition) {
                     marker.x = (projected.x + 1) * width / 2;
                     marker.y = (1 - projected.y) * height / 2;
                     marker.button.style.transform = `translate(${marker.x}px, ${marker.y}px) translate(-50%, -50%)`;
-                } else if (selected === marker) {
+                } else if (selected === marker && !model.boneTransparency) {
                     closeCard(card.contains(document.activeElement));
                 } else if (document.activeElement === marker.button) {
                     toggle.focus({ preventScroll: true });
+                }
+            }
+            if (model.boneTransparency) {
+                const placed = [];
+                const ordered = [...markers].sort((a, b) => Number(b === selected) - Number(a === selected));
+                for (const marker of ordered) {
+                    if (marker.button.hidden) continue;
+                    marker.button.hidden = placed.some(other => Math.hypot(marker.x - other.x, marker.y - other.y) < 24);
+                    if (!marker.button.hidden) placed.push(marker);
+                    else if (document.activeElement === marker.button) toggle.focus({ preventScroll: true });
                 }
             }
             if (selected) positionCard(selected, width, height);

@@ -22,7 +22,7 @@
             document.documentElement.dataset.viewerState = 'loading';
         }
     </script>
-    <link rel="stylesheet" href="css/style.css?v=model-loading-1">
+    <link rel="stylesheet" href="css/style.css?v=condilar-1">
     <script type="importmap">
         {
             "imports": {
@@ -61,6 +61,7 @@
                         <li><a href="#ficha-fractura-orbitocigomatica-frontotemporal-balistica">Caso 04 · Fractura orbito-cigomática y frontotemporal por proyectil balístico</a></li>
                         <li><a href="#ficha-fractura-mandibular-conminuta-balistica-preoperatorio">Caso 05 · Fractura mandibular conminuta por proyectil balístico · Preoperatorio</a></li>
                         <li><a href="#ficha-fractura-mandibular-conminuta-balistica-postoperatorio">Caso 05 · Fractura mandibular conminuta por proyectil balístico · Postoperatorio</a></li>
+                        <li><a href="#ficha-fractura-condilar-izquierda">Caso 06 · Fractura condilar mandibular izquierda por arma blanca</a></li>
                         <li><a href="#ficha-jaw3">Mandíbula y dentición en 3D</a></li>
                         <li><a href="#ficha-molar-longitudinal-section">Molar en corte longitudinal</a></li>
                         <li><a href="#ficha-tooth">Diente</a></li>
@@ -237,6 +238,42 @@
                 </details>
                 <p><a href="#staticModelMenu">Cambiar modelo</a></p>
             </article>
+            <article id="ficha-fractura-condilar-izquierda" aria-labelledby="ficha-fractura-condilar-izquierda-titulo">
+                <h3 id="ficha-fractura-condilar-izquierda-titulo">Caso 06 · Fractura condilar mandibular izquierda por arma blanca</h3>
+                <img src="img/previews/fractura-condilar-izquierda.jpg" alt="Fractura condilar mandibular izquierda por arma blanca" width="720" height="540" loading="lazy" decoding="async">
+                <p>Paciente masculino de 47 años que presentó dolor en la articulación temporomandibular izquierda y limitación de la apertura bucal, tres meses después de sufrir una agresión con arma blanca.
+
+Los estudios tomográficos evidenciaron la presencia de un fragmento metálico retenido en la fosa infratemporal y una fractura de la cabeza del cóndilo mandibular izquierdo.
+
+El paciente fue sometido a la extracción quirúrgica del cuerpo extraño y a un tratamiento conservador de la fractura condilar, con recuperación de la apertura bucal y evolución clínica favorable durante el seguimiento de tres años.
+
+El modelo corresponde a una representación tridimensional educativa basada en el caso clínico publicado.</p>
+                <p>Representación tridimensional educativa basada en el caso clínico publicado. Referencia visual: Figura 1 del artículo original.</p>
+                <p><cite>Fonseca, V. J., Martins Chaves, R. R., Baires Campos, F. E., Lehman, L. F., Moraes, G. M., &amp; Castro, W. H. (2018). Applications of digital subtraction angiography in the management of penetrating injuries of the maxillofacial region: A case report. Imaging Science in Dentistry, 48(4), 295–300.</cite> <a href="https://doi.org/10.5624/isd.2018.48.4.295">DOI: 10.5624/isd.2018.48.4.295</a></p>
+                <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6305777/">Publicación completa</a></p>
+                <p>Licencia de la publicación: <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>.</p>
+                <p>La licencia CC BY-NC 3.0 corresponde a la publicación de referencia. No se atribuye automáticamente esta licencia al modelo 3D.</p>
+                <details>
+                    <summary>Anotaciones</summary>
+                    <dl>
+                        <dt>01. Fractura de la cabeza condilar izquierda</dt>
+                        <dd>Lesión ósea localizada en la cabeza del cóndilo mandibular izquierdo, identificada mediante reconstrucción tomográfica tridimensional.</dd>
+                        <dt>02. Cóndilo mandibular izquierdo</dt>
+                        <dd>Estructura articular de la mandíbula que participa en los movimientos de apertura, cierre y desplazamiento mandibular.</dd>
+                        <dt>03. Fragmento metálico retenido</dt>
+                        <dd>Cuerpo extraño de origen metálico identificado mediante tomografía computarizada en la región infratemporal.</dd>
+                        <dt>04. Arco cigomático izquierdo</dt>
+                        <dd>Estructura ósea lateral del macizo facial relacionada anatómicamente con la región afectada por el traumatismo.</dd>
+                        <dt>05. Escotadura mandibular izquierda</dt>
+                        <dd>Depresión anatómica situada entre la apófisis coronoides y la apófisis condilar de la mandíbula.</dd>
+                        <dt>06. Fosa infratemporal</dt>
+                        <dd>Región anatómica profunda del macizo facial donde se identificó el cuerpo extraño retenido.</dd>
+                        <dt>07. Articulación temporomandibular izquierda</dt>
+                        <dd>Región articular asociada al dolor y a la limitación de la apertura bucal descritos en el caso clínico.</dd>
+                    </dl>
+                </details>
+                <p><a href="#staticModelMenu">Cambiar modelo</a></p>
+            </article>
         </section>
         <section aria-labelledby="fichas-anatomia-craneofacial">
             <h2 id="fichas-anatomia-craneofacial">Anatomía craneofacial</h2>
@@ -394,6 +431,8 @@
                 <div class="annotation-controls">
                     <button id="annotationsToggle" class="control annotation-toggle" type="button"
                             aria-pressed="true" aria-controls="annotationMarkers" hidden>Anotaciones</button>
+                    <button id="boneTransparencyToggle" class="control" type="button"
+                            aria-pressed="false" aria-controls="c" hidden>Transparencia ósea</button>
                     <button id="annotationEdit" class="control" type="button" aria-pressed="false"
                             aria-controls="annotationEditor" hidden>Editar puntos</button>
                 </div>
@@ -489,7 +528,7 @@
         </button>
     </nav>
 
-    <script type="module" src="js/bootstrap.js?v=model-loading-2"
+    <script type="module" src="js/bootstrap.js?v=condilar-1"
             onerror="document.documentElement.dataset.viewerState = 'fallback'"></script>
 </body>
 </html>

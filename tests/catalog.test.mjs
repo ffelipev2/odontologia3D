@@ -5,21 +5,21 @@ import { catalogGroups } from '../js/core/catalog.js';
 
 const catalog = JSON.parse(await readFile(new URL('../js/data/models.json', import.meta.url), 'utf8'));
 
-test('las cuatro categorías mantienen las diez entradas del menú en el orden solicitado', () => {
+test('las cuatro categorías mantienen las once entradas del menú en el orden solicitado', () => {
     const groups = catalogGroups(catalog.models, catalog.categories);
     assert.deepEqual(groups.map(group => [group.name, group.entries.map(([model]) => model.id)]), [
         ['Traumatología maxilofacial', [
             'bilateral-comminuted-mandibular-fracture-ballistic',
             'panfacial-fracture-ballistic', 'perdida-osea-craneofacial-balistica',
             'fractura-orbitocigomatica-frontotemporal-balistica',
-            'fractura-mandibular-conminuta-balistica-preoperatorio'
+            'fractura-mandibular-conminuta-balistica-preoperatorio', 'fractura-condilar-izquierda'
         ]],
         ['Anatomía craneofacial', ['jaw3']],
         ['Anatomía dental', ['molar-longitudinal-section', 'tooth']],
         ['Implantología y cirugía', ['dental-implant-section', 'third-molar-horizontal']]
     ]);
-    assert.equal(groups.flatMap(group => group.entries).length, 10);
-    assert.deepEqual(groups[0].entries.map(([model]) => model.caseId), ['01', '02', '03', '04', '05']);
+    assert.equal(groups.flatMap(group => group.entries).length, 11);
+    assert.deepEqual(groups[0].entries.map(([model]) => model.caseId), ['01', '02', '03', '04', '05', '06']);
 });
 
 test('el caso 05 agrupa sus dos etapas bajo una sola entrada con referencia compartida', () => {

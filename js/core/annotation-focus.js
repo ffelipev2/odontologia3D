@@ -11,12 +11,15 @@ export function setupAnnotationFocus(control, requestRender) {
     control.addEventListener('start', cancel);
 
     return {
-        aimAt(point) {
+        aimAt(point, view) {
+            const destination = view && point.clone().addScaledVector(view.direction, view.distance);
             if (reducedMotion.matches) {
                 cancel();
                 control.target.copy(point);
+                if (destination) control.object.position.copy(destination);
             } else {
-                transition = { from: control.target.clone(), to: point, started: performance.now() };
+                transition = { from: control.target.clone(), to: point, started: performance.now(),
+                    cameraFrom: control.object.position.clone(), cameraTo: destination };
             }
             requestRender();
         },
@@ -24,6 +27,9 @@ export function setupAnnotationFocus(control, requestRender) {
             if (!transition) return;
             const progress = MathUtils.smoothstep(time - transition.started, 0, 500);
             control.target.lerpVectors(transition.from, transition.to, progress);
+            if (transition.cameraTo) {
+                control.object.position.lerpVectors(transition.cameraFrom, transition.cameraTo, progress);
+            }
             if (progress === 1) cancel();
             else requestRender();
         },

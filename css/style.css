@@ -312,6 +312,13 @@ button:disabled { cursor: default; opacity: .5; }
 }
 
 .annotation-controls button { pointer-events: auto; font-size: .86rem; }
+.annotation-select {
+    pointer-events: auto;
+    width: min(19rem, calc(100vw - 6.5rem));
+    font-size: .82rem;
+    text-overflow: ellipsis;
+}
+.annotation-select option { color: #e5edf7; background: #182132; }
 .annotation-controls button[aria-pressed="true"] {
     color: #adf9ec;
     border-color: #348b86;

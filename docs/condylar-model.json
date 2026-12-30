@@ -1,0 +1,36 @@
+{
+  "source": "Fractura-condilar-izquierda.glb",
+  "asset": "modelos/traumatologia-maxilofacial/caso-06-fractura-condilar-izquierda.glb",
+  "bytes": 48719168,
+  "sha256": "2f28c3b4ab5c4482f923094bb0f9c0a4598dbe978e1f046bf595315f7693c323",
+  "geometryModified": false,
+  "bone": {
+    "vertices": 1014758,
+    "triangles": 2029465,
+    "material": "Original marfil mate, sin texturas; dientes fusionados sin clasificación fiable de coronas."
+  },
+  "fragment": {
+    "vertices": 348,
+    "triangles": 172,
+    "material": "Acero gris satinado, ajustado solo en tiempo de ejecución para la iluminación del visor."
+  },
+  "calibration": "Raycasting sobre el GLB original. Vista lateral +X = izquierda anatómica del paciente; frontal +Z, superior +Y. La fosa se ancla en su límite óseo y ATM en su región ósea articular. No se representan tejidos articulares blandos.",
+  "backups": [
+    {
+      "path": "respaldos/caso-06-reconstruccion-mandibular/caso-06A-preoperatorio-corregido.glb",
+      "sha256": "60fef0b14e61e95ec39027fa8a17a940e89e4ff7599e37a3ab936b9b0d88baed"
+    },
+    {
+      "path": "respaldos/caso-06-reconstruccion-mandibular/caso-06B-injerto-corregido.glb",
+      "sha256": "c271f519748160de7feba28fcf7debb040ef55d5d7cf3248a43ffe45742675b8"
+    },
+    {
+      "path": "respaldos/caso-06-reconstruccion-mandibular/caso-06C-implantes-corregido.glb",
+      "sha256": "c423c4bace574ac246c6ca2bd10de02ef9ce9754f20b1fb552d73adb66d554c6"
+    },
+    {
+      "path": "respaldos/caso-06-reconstruccion-mandibular/caso-06D-protesis-corregido.glb",
+      "sha256": "ffb14e0bf1b21e4c9d4fa61682de1adfcbd17e41f9aea2d0943246703f61d2e3"
+    }
+  ]
+}
