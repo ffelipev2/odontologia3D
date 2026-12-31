@@ -22,6 +22,7 @@ El HTML inicial incluye las fichas que se muestran cuando WebGL o JavaScript no 
 - Si falla una carga con un modelo ya visible, el visor conserva ese modelo y ofrece **Reintentar**. Si falla la carga inicial, se muestran las fichas estáticas. Puedes elegir otro modelo durante una descarga.
 - Al volver a un modelo en la misma pestaña se recuperan la orientación, el zoom y la posición de la vista. **Recentrar vista** devuelve la cámara al encuadre inicial.
 - En los modelos que muestran el botón **Anotaciones**, selecciona un marcador turquesa para leer su ficha. El botón muestra u oculta los puntos. Los marcadores desaparecen si la geometría los tapa al girar la vista.
+- Todos los modelos usan los mismos puntos turquesa, anclados a la superficie y sin líneas guía. Su tamaño visual aumenta de forma gradual con el ancho de pantalla, de 8 a 14 px; el área para tocarlos se conserva en 44 px.
 - En **Pérdida ósea craneofacial por proyectil balístico**, la cámara se orienta hacia el punto seleccionado. **Recentrar vista** recupera el encuadre general. La publicación de referencia está en **Información**.
 
 ## Carga y cambio de modelos

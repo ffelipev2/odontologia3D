@@ -362,29 +362,9 @@ button:disabled { cursor: default; opacity: .5; }
 
 .annotation-markers { position: absolute; inset: 0; pointer-events: none; }
 
-.annotation-guide {
-    position: absolute;
-    inset: 0 auto auto 0;
-    height: 2px;
-    background: #a7f7e7;
-    box-shadow: 0 0 0 1px #0c3339;
-    transform-origin: left center;
-}
-
-.annotation-guide::before {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 5px;
-    height: 5px;
-    border: 1px solid #0c3339;
-    border-radius: 50%;
-    background: #a7f7e7;
-    content: "";
-    transform: translate(-50%, -50%);
-}
-
 .annotation-marker {
+    --marker-dot-size: clamp(8px, 1.1vw, 14px);
+    --marker-stroke: clamp(1px, .14vw, 2px);
     position: absolute;
     inset: 0 auto auto 0;
     display: grid;
@@ -407,16 +387,16 @@ button:disabled { cursor: default; opacity: .5; }
 }
 
 .annotation-marker::before {
-    width: 12px;
-    height: 12px;
-    border: 2px solid #d4fff7;
+    width: var(--marker-dot-size);
+    height: var(--marker-dot-size);
+    border: var(--marker-stroke) solid #d4fff7;
     background: #24b9a4;
     box-shadow: 0 0 0 2px #073c3cdb, 0 0 10px #44f0d698;
 }
 
 .annotation-marker::after {
-    width: 18px;
-    height: 18px;
+    width: calc(var(--marker-dot-size) + 6px);
+    height: calc(var(--marker-dot-size) + 6px);
     border: 1px solid currentColor;
     animation: annotation-pulse 2.8s ease-out infinite;
 }
@@ -680,22 +660,6 @@ button:disabled { cursor: default; opacity: .5; }
         line-height: 1.15;
     }
     .model-annotation-controls .annotation-select { flex: 1 1 10rem; }
-    .annotation-markers-numbered .annotation-marker { z-index: 1; }
-    .annotation-markers-numbered .annotation-marker::before {
-        display: grid;
-        place-items: center;
-        width: 20px;
-        height: 20px;
-        color: #092e31;
-        background: #a7f7e7;
-        font-size: .625rem;
-        font-weight: 800;
-        font-variant-numeric: tabular-nums;
-        content: attr(data-number);
-    }
-    .annotation-markers-numbered .annotation-marker::after { content: none; }
-    .annotation-markers-numbered .annotation-marker[aria-expanded="true"] { z-index: 2; }
-    .annotation-markers-numbered .annotation-marker[aria-expanded="true"]::before { background: #ffe3aa; }
     .mobile-dock {
         display: grid;
         grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);

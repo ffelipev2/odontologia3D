@@ -4,43 +4,6 @@ import { setupAnnotationEditor } from './annotation-editor.js';
 
 const validPosition = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
-const mobileMarkerSize = 44;
-const markerOffsets = [
-    [0, 0], [-1, 0], [1, 0], [0, -1], [0, 1],
-    [-1, -1], [1, -1], [-1, 1], [1, 1],
-    [-2, 0], [2, 0], [0, -2], [0, 2],
-    [-2, -1], [2, -1], [-2, 1], [2, 1], [-1, -2], [1, -2], [-1, 2], [1, 2],
-    [-2, -2], [2, -2], [-2, 2], [2, 2]
-];
-
-function spreadMarker(marker, placed, controls, width, height) {
-    const half = mobileMarkerSize / 2;
-    const insetX = Math.min(half + 2, width / 2);
-    const insetY = Math.min(half + 2, height / 2);
-    const anchorX = marker.x;
-    const anchorY = marker.y;
-    for (const [dx, dy] of markerOffsets) {
-        const x = MathUtils.clamp(anchorX + dx * mobileMarkerSize, insetX, width - insetX);
-        const y = MathUtils.clamp(anchorY + dy * mobileMarkerSize, insetY, height - insetY);
-        if (placed.some(other => Math.abs(x - other.x) < mobileMarkerSize &&
-            Math.abs(y - other.y) < mobileMarkerSize)) continue;
-        if (controls.some(([left, top, right, bottom]) =>
-            x + half > left && x - half < right && y + half > top && y - half < bottom)) continue;
-        marker.x = x;
-        marker.y = y;
-        break;
-    }
-    const dx = marker.x - anchorX;
-    const dy = marker.y - anchorY;
-    const distance = Math.hypot(dx, dy);
-    marker.guide.hidden = distance < 2;
-    if (!marker.guide.hidden) {
-        marker.guide.style.width = distance + 'px';
-        marker.guide.style.transform = 'translate(' + anchorX + 'px, ' + anchorY + 'px) rotate(' +
-            Math.atan2(dy, dx) + 'rad)';
-    }
-}
-
 export function prepareAnnotationGeometry(root, includeHidden = false) {
     const surfaces = [];
     const traverse = includeHidden ? 'traverse' : 'traverseVisible';
@@ -78,8 +41,6 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
     const annotationControls = toggle.parentElement;
     const modelAnnotationControls = document.getElementById('modelAnnotationControls');
     annotationControls.append(pointSelect);
-    const cameraControls = viewport.querySelector('.zoom-controls');
-    const compact = matchMedia('(max-width: 800px), (max-width: 1100px) and (max-height: 500px)');
     const raycaster = new Raycaster();
     raycaster.firstHitOnly = true;
     const ndc = new Vector2();
@@ -253,8 +214,6 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
             epsilon = Math.max(radius * 0.0001, 1e-7);
             surfaces = null;
             editing = false;
-            const detailedMarkers = Boolean(model?.boneTransparency || model?.visualization);
-            layer.classList.toggle('annotation-markers-numbered', detailedMarkers);
             markers = (model?.annotations ?? []).map((entry, index) => {
                 const button = document.createElement('button');
                 button.className = 'annotation-marker';
@@ -266,22 +225,15 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
                 button.setAttribute('aria-expanded', 'false');
                 const positions = [entry.position, entry.alternatePosition].filter(Boolean)
                     .map(values => new Vector3().fromArray(values));
-                let guide;
-                if (detailedMarkers) {
-                    button.dataset.number = String(index + 1).padStart(2, '0');
-                    guide = document.createElement('span');
-                    guide.className = 'annotation-guide';
-                    guide.setAttribute('aria-hidden', 'true');
-                    guide.hidden = true;
-                }
                 const part = entry.object && root.getObjectByName(entry.object);
-                const optionLabel = model.visualization ? button.dataset.number + '. ' + entry.title : entry.title;
+                const number = String(index + 1).padStart(2, '0');
+                const optionLabel = model.visualization ? number + '. ' + entry.title : entry.title;
                 const option = new Option(optionLabel, entry.id);
-                const marker = { entry, button, guide, part, option, positions, visiblePosition: null, x: 0, y: 0 };
+                const marker = { entry, button, part, option, positions, visiblePosition: null, x: 0, y: 0 };
                 button.addEventListener('click', event => openCard(markerAtPointer(event, marker)));
                 return marker;
             });
-            layer.replaceChildren(...markers.flatMap(({ guide, button }) => guide ? [guide, button] : [button]));
+            layer.replaceChildren(...markers.map(marker => marker.button));
             pointSelect.replaceChildren(new Option('Explorar puntos del caso', ''),
                 ...markers.map(marker => marker.option));
             syncControls();
@@ -305,7 +257,6 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
                 if (!available && selected === marker) closeCard();
                 marker.visiblePosition = available ? visiblePosition(marker.positions, marker.entry) : null;
                 marker.button.hidden = !marker.visiblePosition;
-                if (marker.guide) marker.guide.hidden = true;
                 if (marker.visiblePosition) {
                     marker.x = (projected.x + 1) * width / 2;
                     marker.y = (1 - projected.y) * height / 2;
@@ -318,16 +269,11 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
             if (model.boneTransparency || model.visualization) {
                 const placed = [];
                 const ordered = [...markers].sort((a, b) => Number(b === selected) - Number(a === selected));
-                const docked = annotationControls.parentElement !== viewport;
-                const inViewport = docked ? [cameraControls] : [annotationControls, cameraControls];
-                const controls = compact.matches ? inViewport.map(control => {
-                    const { offsetLeft: left, offsetTop: top, offsetWidth, offsetHeight } = control;
-                    return [left, top, left + offsetWidth, top + offsetHeight];
-                }) : null;
+                // Keep the same anatomical anchors at every size; only the visual spacing scales.
+                const spacing = MathUtils.clamp(window.innerWidth * 0.015, 12, 20);
                 for (const marker of ordered) {
                     if (marker.button.hidden) continue;
-                    if (controls) spreadMarker(marker, placed, controls, width, height);
-                    else marker.button.hidden = placed.some(other => Math.hypot(marker.x - other.x, marker.y - other.y) < 24);
+                    marker.button.hidden = placed.some(other => Math.hypot(marker.x - other.x, marker.y - other.y) < spacing);
                     if (!marker.button.hidden) placed.push(marker);
                     else if (document.activeElement === marker.button) toggle.focus({ preventScroll: true });
                 }
