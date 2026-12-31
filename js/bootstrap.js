@@ -5,7 +5,7 @@ function setViewerState(state) {
 try {
     const context = document.getElementById('c').getContext('webgl2', { alpha: true, antialias: true });
     if (context) {
-        const { init } = await import('./main.js?v=mobile-annotation-1');
+        const { init } = await import('./main.js?v=stable-card-1');
         await init({ context, setViewerState });
     } else {
         setViewerState('fallback');

@@ -1,7 +1,7 @@
 import { MathUtils, Raycaster, Vector2, Vector3 } from 'three';
 import { acceleratedRaycast, MeshBVH } from '../../vendor/three-mesh-bvh/index.module.js';
 import { setupAnnotationEditor } from './annotation-editor.js';
-import { setupAnnotationCard } from './annotation-card.js?v=mobile-annotation-1';
+import { createAnnotationCardPositioner, setupAnnotationCard } from './annotation-card.js?v=stable-card-1';
 
 const validPosition = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
@@ -35,6 +35,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
     const title = document.getElementById('annotationTitle');
     const description = document.getElementById('annotationDescription');
     const close = document.getElementById('annotationClose');
+    const cardPosition = createAnnotationCardPositioner();
     const cardLayout = setupAnnotationCard({
         card, viewport, requestRender,
         slot: document.getElementById('mobileAnnotationSlot'),
@@ -66,26 +67,21 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
 
     function positionCard(marker, width, height) {
         if (cardLayout.mobile) return;
-        const cardWidth = card.offsetWidth;
-        const cardHeight = card.offsetHeight;
-        const gap = 12;
-        const bottom = Math.max(gap, height - cardHeight - gap);
-        const top = Math.min(bottom, 58);
-        const hasSideRoom = width >= Math.max(2 * (cardWidth + gap) + 110, height * 1.15);
-        const x = hasSideRoom
-            ? (model?.boneTransparency || model?.visualization ? width - cardWidth - gap - 48
-                : marker.x < width / 2 ? width - cardWidth - gap : gap)
-            : (width - cardWidth) / 2;
-        const y = hasSideRoom
-            ? MathUtils.clamp(marker.y - cardHeight / 2, top, bottom)
-            : (marker.y < (top + bottom + cardHeight) / 2 ? bottom : top);
-        card.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+        const { x, y } = cardPosition.place({
+            width, height, cardWidth: card.offsetWidth, cardHeight: card.offsetHeight,
+            anchorX: marker.visiblePosition ? marker.x : width / 2,
+            anchorY: marker.visiblePosition ? marker.y : height / 2,
+            preferRight: Boolean(model?.boneTransparency || model?.visualization)
+        });
+        const transform = `translate(${x}px, ${y}px)`;
+        if (card.style.transform !== transform) card.style.transform = transform;
     }
 
     function closeCard(restoreFocus = false) {
         if (!selected) return;
         const button = selected.button;
         selected = null;
+        cardPosition.reset();
         selectedFromList = false;
         pointSelect.value = '';
         card.hidden = true;
