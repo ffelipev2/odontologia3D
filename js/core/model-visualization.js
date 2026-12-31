@@ -1,6 +1,6 @@
 import { setupBoneTransparency } from './bone-transparency.js?v=jael-1';
 
-export function setupModelVisualization({ panel, requestRender, compact, reducedMotion, showJawView }) {
+export function setupModelVisualization({ panel, requestRender, reducedMotion, showJawView }) {
     const buttons = {
         jaw: panel.querySelector('[data-part="jaw"]'),
         fragment: panel.querySelector('[data-part="fragment"]'),
@@ -31,9 +31,6 @@ export function setupModelVisualization({ panel, requestRender, compact, reduced
             requestRender();
         });
     }
-    compact.addEventListener('change', () => {
-        if (!panel.hidden) panel.open = !compact.matches;
-    });
 
     function apply(view) {
         if (!meshes) return;
@@ -61,9 +58,7 @@ export function setupModelVisualization({ panel, requestRender, compact, reduced
                 meshes = { jaw, fragment };
             }
             opacity.setModel(root, model);
-            panel.parentElement.classList.toggle('viewer-toolbar-visualization', Boolean(meshes));
             panel.hidden = !meshes;
-            panel.open = Boolean(meshes) && !compact.matches;
             transparent = false;
             manual = { jaw: true, fragment: true, transparent: false };
             if (meshes) apply(manual);

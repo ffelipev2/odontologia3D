@@ -6,10 +6,11 @@ import { cameraBounds, fitDistance } from './core/framing.js';
 import { setupUI } from './core/ui.js?v=jael-1';
 import { catalogGroups } from './core/catalog.js';
 import { disposeObject } from './core/utils.js';
-import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=hotspots-1';
+import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=tools-1';
 import { setupAnnotationFocus } from './core/annotation-focus.js?v=condilar-1';
 import { setupBoneTransparency } from './core/bone-transparency.js?v=jael-1';
-import { setupModelVisualization } from './core/model-visualization.js?v=jael-1';
+import { setupModelVisualization } from './core/model-visualization.js?v=tools-1';
+import { setupViewerTools } from './core/viewer-tools.js?v=tools-1';
 import { createModelRequests } from './core/model-requests.js';
 
 const poseAdjustments = {
@@ -73,9 +74,13 @@ export async function init({ context, setViewerState }) {
 
     const annotationFocus = setupAnnotationFocus(control, requestRender);
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const viewerTools = setupViewerTools({
+        panel: document.getElementById('viewerTools'), calibration,
+        compact: matchMedia('(max-width: 800px), (max-width: 1100px) and (max-height: 500px)'),
+        shortScreen: matchMedia('(max-height: 700px)')
+    });
     const visualization = setupModelVisualization({
         panel: document.getElementById('modelVisualization'), requestRender, reducedMotion,
-        compact: matchMedia('(max-width: 800px), (max-width: 1100px) and (max-height: 500px)'),
         showJawView() {
             const view = current.model.visualization.palateView;
             if (!view) return;
@@ -267,6 +272,7 @@ export async function init({ context, setViewerState }) {
         annotations.suspend(blocked);
         boneTransparency.suspend(blocked);
         visualization.suspend(blocked);
+        viewerTools.suspend(blocked);
         ui.setBusy(blocked);
         requestRender();
     }
@@ -333,6 +339,7 @@ export async function init({ context, setViewerState }) {
             boneTransparency.setModel(object, model);
             visualization.setModel(object, model);
             annotations.setModel(object, model, current.sphere.radius);
+            viewerTools.setModel(model);
             // Retain the previous scene until the replacement has rendered once.
             renderer.render(scene, camera);
             ui.showModel(model);
@@ -348,11 +355,13 @@ export async function init({ context, setViewerState }) {
                 boneTransparency.setModel(previous.object, previous.model);
                 visualization.setModel(previous.object, previous.model);
                 annotations.setModel(previous.object, previous.model, previous.sphere.radius);
+                viewerTools.setModel(previous.model);
                 ui.showModel(previous.model);
             } else {
                 boneTransparency.setModel(null);
                 visualization.setModel(null);
                 annotations.setModel(null);
+                viewerTools.setModel(null);
             }
             requestRender();
             throw error;

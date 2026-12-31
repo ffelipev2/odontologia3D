@@ -61,8 +61,7 @@ test('la visualización combina controles y restaura los estados manuales al cer
         querySelector: selector => controls[selector],
         parentElement: { classList: { toggle() {} } }
     };
-    const compact = Object.assign(new EventTarget(), { matches: true });
-    const view = setupModelVisualization({ panel, requestRender() {}, compact, reducedMotion: { matches: true } });
+    const view = setupModelVisualization({ panel, requestRender() {}, reducedMotion: { matches: true } });
     const skullMaterial = new MeshStandardMaterial({ side: DoubleSide, roughness: 0.78 });
     const metalMaterial = new MeshStandardMaterial({ metalness: 0.68, roughness: 0.43 });
     const skull = Object.assign(new Mesh(undefined, skullMaterial), { name: 'Craneo' });
@@ -72,7 +71,6 @@ test('la visualización combina controles y restaura los estados manuales al cer
 
     view.setModel(object, model);
     assert.equal(panel.hidden, false);
-    assert.equal(panel.open, false);
     assert.equal(skull.material, skullMaterial);
     assert.deepEqual([jaw['aria-pressed'], fragment['aria-pressed'], transparent['aria-pressed']], ['true','true','false']);
 

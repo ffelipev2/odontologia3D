@@ -39,7 +39,6 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
     pointSelect.setAttribute('aria-label', 'Explorar puntos del caso');
     pointSelect.hidden = true;
     const annotationControls = toggle.parentElement;
-    const modelAnnotationControls = document.getElementById('modelAnnotationControls');
     annotationControls.append(pointSelect);
     const raycaster = new Raycaster();
     raycaster.firstHitOnly = true;
@@ -54,6 +53,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
     let surfaces;
     let markers = [];
     let selected;
+    let selectedFromList = false;
     let epsilon;
     let editing = false;
     let suspended = false;
@@ -66,7 +66,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         const top = Math.min(bottom, 58);
         const hasSideRoom = width >= Math.max(2 * (cardWidth + gap) + 110, height * 1.15);
         const x = hasSideRoom
-            ? (model?.boneTransparency ? width - cardWidth - gap - 48
+            ? (model?.boneTransparency || model?.visualization ? width - cardWidth - gap - 48
                 : marker.x < width / 2 ? width - cardWidth - gap : gap)
             : (width - cardWidth) / 2;
         const y = hasSideRoom
@@ -79,6 +79,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         if (!selected) return;
         const button = selected.button;
         selected = null;
+        selectedFromList = false;
         pointSelect.value = '';
         card.hidden = true;
         button.setAttribute('aria-expanded', 'false');
@@ -93,6 +94,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         }
         closeCard();
         selected = marker;
+        selectedFromList = fromList;
         pointSelect.value = marker.entry.id;
         title.textContent = marker.entry.title;
         description.textContent = marker.entry.description;
@@ -102,7 +104,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         close.focus({ preventScroll: true });
         const point = object.localToWorld((marker.visiblePosition ?? marker.positions[0]).clone());
         if (model.boneTransparency || model.visualization) selectPoint(point, marker.entry);
-        else if (model.focusAnnotations) focusPoint(point);
+        else if (model.focusAnnotations || fromList) focusPoint(point);
         requestRender();
     }
 
@@ -171,10 +173,13 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         toggle.hidden = suspended || !markers.length;
         toggle.disabled = editing;
         toggle.setAttribute('aria-pressed', String(enabled));
+        toggle.querySelector('.annotation-toggle-label').textContent = enabled ? 'Visibles' : 'Ocultas';
+        toggle.title = enabled ? 'Ocultar anotaciones' : 'Mostrar anotaciones';
         edit.hidden = suspended || !calibration || !object;
         edit.setAttribute('aria-pressed', String(editing));
         layer.hidden = toggle.hidden || !enabled || editing;
-        pointSelect.hidden = !(model?.boneTransparency || model?.visualization) || layer.hidden;
+        pointSelect.hidden = !markers.length || editing;
+        pointSelect.disabled = suspended || !enabled;
         if (layer.hidden) closeCard();
         showEditor?.(editing && !suspended);
     }
@@ -206,11 +211,6 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
             closeCard();
             object = root;
             model = configuration;
-            if (model?.visualization) {
-                modelAnnotationControls.append(annotationControls);
-            } else if (annotationControls.parentElement !== viewport) {
-                viewport.insertBefore(annotationControls, layer);
-            }
             epsilon = Math.max(radius * 0.0001, 1e-7);
             surfaces = null;
             editing = false;
@@ -227,7 +227,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
                     .map(values => new Vector3().fromArray(values));
                 const part = entry.object && root.getObjectByName(entry.object);
                 const number = String(index + 1).padStart(2, '0');
-                const optionLabel = model.visualization ? number + '. ' + entry.title : entry.title;
+                const optionLabel = number + ' · ' + entry.title.replace(/^\d+\.\s*/, '');
                 const option = new Option(optionLabel, entry.id);
                 const marker = { entry, button, part, option, positions, visiblePosition: null, x: 0, y: 0 };
                 button.addEventListener('click', event => openCard(markerAtPointer(event, marker)));
@@ -260,7 +260,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
                 if (marker.visiblePosition) {
                     marker.x = (projected.x + 1) * width / 2;
                     marker.y = (1 - projected.y) * height / 2;
-                } else if (selected === marker && !model.boneTransparency && !model.visualization) {
+                } else if (selected === marker && !selectedFromList && !model.boneTransparency && !model.visualization) {
                     closeCard(card.contains(document.activeElement));
                 } else if (document.activeElement === marker.button) {
                     toggle.focus({ preventScroll: true });
