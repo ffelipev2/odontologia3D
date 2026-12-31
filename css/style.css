@@ -385,61 +385,53 @@ button:disabled { cursor: default; opacity: .5; }
 .mobile-annotation-slot { display: none; }
 
 .annotation-marker {
+    --marker-color: #65D8D0;
+    --marker-selected-color: #FFB020;
+    --marker-selected-outline: #26333D;
+    --marker-selected-halo: #FFB02038;
     --marker-dot-size: clamp(8px, 1.1vw, 14px);
     --marker-stroke: clamp(1px, .14vw, 2px);
+    --marker-touch-size: 44px;
     position: absolute;
     inset: 0 auto auto 0;
     display: grid;
-    width: 44px;
-    height: 44px;
+    width: var(--marker-touch-size);
+    height: var(--marker-touch-size);
     place-items: center;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    color: #69f6e1;
+    color: var(--marker-color);
     background: transparent;
     pointer-events: auto;
     touch-action: manipulation;
 }
 
-.annotation-marker::before, .annotation-marker::after {
+.annotation-marker::before {
     grid-area: 1 / 1;
     border-radius: 50%;
     content: "";
-}
-
-.annotation-marker::before {
     width: var(--marker-dot-size);
     height: var(--marker-dot-size);
     border: var(--marker-stroke) solid #d4fff7;
-    background: #24b9a4;
-    box-shadow: 0 0 0 2px #073c3cdb, 0 0 10px #44f0d698;
+    background: var(--marker-color);
+    box-shadow: 0 0 0 2px #073c3cdb, 0 0 10px #65d8d060;
+    transform: scale(1);
+    transition: transform 180ms ease, background-color 180ms ease,
+                border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.annotation-marker::after {
-    width: calc(var(--marker-dot-size) + 6px);
-    height: calc(var(--marker-dot-size) + 6px);
-    border: 1px solid currentColor;
-    animation: annotation-pulse 2.8s ease-out infinite;
-}
-
-.annotation-marker:hover::before { background: #77f7e3; }
-.annotation-marker[aria-expanded="true"] { color: #6cff94; }
+.annotation-marker[aria-expanded="true"] { color: var(--marker-selected-color); }
 .annotation-marker[aria-expanded="true"]::before {
-    border-color: #e2ffea;
-    background: #3ee76f;
-    box-shadow: 0 0 0 2px #124329, 0 0 12px #3ee76fb3;
-}
-.annotation-marker[aria-expanded="true"]::after {
-    animation: none;
-    opacity: 1;
-    transform: scale(1.12);
+    border-color: var(--marker-selected-outline);
+    background: var(--marker-selected-color);
+    box-shadow: 0 0 0 3px var(--marker-selected-halo), 0 0 10px var(--marker-selected-halo);
+    transform: scale(1.5);
 }
 .annotation-marker:focus-visible, .annotation-marker[aria-expanded="true"] { z-index: 1; }
 
-@keyframes annotation-pulse {
-    0% { opacity: .65; transform: scale(.85); }
-    75%, 100% { opacity: 0; transform: scale(1.6); }
+@media (pointer: coarse), (width < 768px) {
+    .annotation-marker { --marker-touch-size: 48px; }
 }
 
 .annotation-card, .annotation-editor {
@@ -773,7 +765,7 @@ button:disabled { cursor: default; opacity: .5; }
 
 @media (prefers-reduced-motion: reduce) {
     .spinner { animation: none; }
-    .annotation-marker::after { animation: none; opacity: .42; }
+    .annotation-marker::before { transition: none; }
     .control, .model-button { transition: none; }
     .tools-chevron { transition: none; }
 }

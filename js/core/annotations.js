@@ -202,6 +202,11 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
     });
     close.addEventListener('click', () => closeCard(true));
     pointSelect.addEventListener('change', () => {
+        if (!pointSelect.value) {
+            closeCard();
+            requestRender();
+            return;
+        }
         const marker = markers.find(marker => marker.entry.id === pointSelect.value);
         if (marker && marker.part?.visible !== false) openCard(marker, true);
     });
