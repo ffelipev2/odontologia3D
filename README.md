@@ -208,3 +208,6 @@ Los siete puntos se tomaron mediante raycasting sobre este GLB: +X corresponde a
 **Información** incluye la historia clínica, la referencia de Fonseca et al. (2018), el DOI, el artículo completo y la figura de referencia. CC BY-NC 3.0 se atribuye únicamente a la publicación. Las cuatro etapas del caso 06 anterior están en [respaldos/caso-06-reconstruccion-mandibular](respaldos/caso-06-reconstruccion-mandibular/README.md), fuera del catálogo y de las descargas del visor.
 
 El [informe de integridad](docs/condylar-model.json) registra el hash del GLB y los respaldos. `node --test tests/*.test.mjs` comprueba, entre otros casos, los anclajes sobre ambas superficies, la transición reversible, la opacidad del acero, la restauración al cambiar de modelo y el modo de movimiento reducido. Las comprobaciones visuales y sus límites están en [docs/condylar-verification.md](docs/condylar-verification.md).
+
+
+<!-- Trigger GitHub Pages deployment -->
