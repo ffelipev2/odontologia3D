@@ -1,6 +1,7 @@
 import { MathUtils, Raycaster, Vector2, Vector3 } from 'three';
 import { acceleratedRaycast, MeshBVH } from '../../vendor/three-mesh-bvh/index.module.js';
 import { setupAnnotationEditor } from './annotation-editor.js';
+import { setupAnnotationCard } from './annotation-card.js?v=mobile-annotation-1';
 
 const validPosition = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
@@ -34,6 +35,11 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
     const title = document.getElementById('annotationTitle');
     const description = document.getElementById('annotationDescription');
     const close = document.getElementById('annotationClose');
+    const cardLayout = setupAnnotationCard({
+        card, viewport, requestRender,
+        slot: document.getElementById('mobileAnnotationSlot'),
+        media: matchMedia('(width < 768px)')
+    });
     const pointSelect = document.createElement('select');
     pointSelect.className = 'control annotation-select';
     pointSelect.setAttribute('aria-label', 'Explorar puntos del caso');
@@ -59,6 +65,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
     let suspended = false;
 
     function positionCard(marker, width, height) {
+        if (cardLayout.mobile) return;
         const cardWidth = card.offsetWidth;
         const cardHeight = card.offsetHeight;
         const gap = 12;
@@ -82,6 +89,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         selectedFromList = false;
         pointSelect.value = '';
         card.hidden = true;
+        cardLayout.sync();
         button.setAttribute('aria-expanded', 'false');
         if (model?.visualization) closePoint();
         if (restoreFocus) (button.hidden ? toggle : button).focus({ preventScroll: true });
@@ -98,10 +106,12 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         pointSelect.value = marker.entry.id;
         title.textContent = marker.entry.title;
         description.textContent = marker.entry.description;
+        if (cardLayout.mobile) description.scrollTop = 0;
         card.hidden = false;
+        cardLayout.sync();
         marker.button.setAttribute('aria-expanded', 'true');
         positionCard(marker, viewport.clientWidth, viewport.clientHeight);
-        close.focus({ preventScroll: true });
+        if (!cardLayout.mobile) close.focus({ preventScroll: true });
         const point = object.localToWorld((marker.visiblePosition ?? marker.positions[0]).clone());
         if (model.boneTransparency || model.visualization) selectPoint(point, marker.entry);
         else if (model.focusAnnotations || fromList) focusPoint(point);
@@ -199,11 +209,18 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
         const marker = markers.find(marker => marker.entry.id === pointSelect.value);
         if (marker && marker.part?.visible !== false) openCard(marker, true);
     });
-    card.addEventListener('keydown', event => {
-        if (event.key !== 'Escape') return;
+    function dismissCard(event) {
+        if (event.key !== 'Escape' || !selected) return;
+        event.preventDefault();
         event.stopPropagation();
         closeCard(true);
-    });
+    }
+    card.addEventListener('keydown', dismissCard);
+    for (const target of [canvas, layer, pointSelect]) {
+        target.addEventListener('keydown', event => {
+            if (cardLayout.mobile) dismissCard(event);
+        });
+    }
 
     return {
         setModel(root, configuration, radius = 1) {
@@ -260,7 +277,7 @@ export function setupAnnotations({ canvas, viewport, camera, calibration, reques
                 if (marker.visiblePosition) {
                     marker.x = (projected.x + 1) * width / 2;
                     marker.y = (1 - projected.y) * height / 2;
-                } else if (selected === marker && !selectedFromList && !model.boneTransparency && !model.visualization) {
+                } else if (selected === marker && !cardLayout.mobile && !selectedFromList && !model.boneTransparency && !model.visualization) {
                     closeCard(card.contains(document.activeElement));
                 } else if (document.activeElement === marker.button) {
                     toggle.focus({ preventScroll: true });

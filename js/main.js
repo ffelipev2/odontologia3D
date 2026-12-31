@@ -6,7 +6,7 @@ import { cameraBounds, fitDistance } from './core/framing.js';
 import { setupUI } from './core/ui.js?v=jael-1';
 import { catalogGroups } from './core/catalog.js';
 import { disposeObject } from './core/utils.js';
-import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=tools-1';
+import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=mobile-annotation-1';
 import { setupAnnotationFocus } from './core/annotation-focus.js?v=condilar-1';
 import { setupBoneTransparency } from './core/bone-transparency.js?v=jael-1';
 import { setupModelVisualization } from './core/model-visualization.js?v=tools-1';

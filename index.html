@@ -22,7 +22,7 @@
             document.documentElement.dataset.viewerState = 'loading';
         }
     </script>
-    <link rel="stylesheet" href="css/style.css?v=tools-1">
+    <link rel="stylesheet" href="css/style.css?v=mobile-annotation-1">
     <script type="importmap">
         {
             "imports": {
@@ -549,6 +549,7 @@ El visor permite explorar la relación espacial del fragmento con las estructura
                     <textarea id="coordsJson" aria-label="JSON de calibración" readonly hidden></textarea>
                 </section>
             </div>
+            <div id="mobileAnnotationSlot" class="mobile-annotation-slot" aria-live="polite" aria-atomic="true" hidden></div>
             <details id="viewerTools" class="viewer-tools" hidden open>
                 <summary class="tools-summary">
                     <svg class="tool-icon" aria-hidden="true"><use href="#tool-sliders"/></svg>
@@ -629,7 +630,7 @@ El visor permite explorar la relación espacial del fragmento con las estructura
         </button>
     </nav>
 
-    <script type="module" src="js/bootstrap.js?v=tools-1"
+    <script type="module" src="js/bootstrap.js?v=mobile-annotation-1"
             onerror="document.documentElement.dataset.viewerState = 'fallback'"></script>
 </body>
 </html>

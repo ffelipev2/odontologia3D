@@ -24,6 +24,7 @@ El HTML inicial incluye las fichas que se muestran cuando WebGL o JavaScript no 
 - En **Herramientas**, la sección **Anotaciones** permite mostrar u ocultar los puntos y elegir una estructura desde el selector. También puedes tocar un marcador turquesa para leer su ficha. Los marcadores desaparecen si la geometría los tapa al girar la vista.
 - En escritorio, las herramientas se agrupan en una tarjeta con **Visualización del modelo** y **Anotaciones anatómicas**. En celular, **Herramientas** aparece debajo de la vista 3D y se puede plegar. En pantallas de poca altura comienza plegado. Los botones dorados indican las opciones de visualización activadas.
 - Todos los modelos usan los mismos puntos turquesa, anclados a la superficie y sin líneas guía. Su tamaño visual aumenta de forma gradual con el ancho de pantalla, de 8 a 14 px; el área para tocarlos se conserva en 44 px.
+- En pantallas menores de 768 px, la anotación seleccionada aparece en una tarjeta debajo del visor. La altura del canvas se mantiene al cambiar o cerrar la anotación; puedes desplazar manualmente el contenido para consultar la ficha y las herramientas. En escritorio se conserva la ficha sobre el visor.
 - En **Pérdida ósea craneofacial por proyectil balístico**, la cámara se orienta hacia el punto seleccionado. **Recentrar vista** recupera el encuadre general. La publicación de referencia está en **Información**.
 
 ## Carga y cambio de modelos

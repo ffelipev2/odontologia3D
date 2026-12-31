@@ -10,6 +10,7 @@
     --accent: #e0ba73;
     --catalog-width: clamp(13rem, 19vw, 16rem);
     --info-width: clamp(15rem, 24vw, 20rem);
+    --mobile-gutter: clamp(12px, 3.8vw, 16px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -381,6 +382,7 @@ button:disabled { cursor: default; opacity: .5; }
 }
 
 .annotation-markers { position: absolute; inset: 0; pointer-events: none; }
+.mobile-annotation-slot { display: none; }
 
 .annotation-marker {
     --marker-dot-size: clamp(8px, 1.1vw, 14px);
@@ -421,7 +423,18 @@ button:disabled { cursor: default; opacity: .5; }
     animation: annotation-pulse 2.8s ease-out infinite;
 }
 
-.annotation-marker:hover::before, .annotation-marker[aria-expanded="true"]::before { background: #77f7e3; }
+.annotation-marker:hover::before { background: #77f7e3; }
+.annotation-marker[aria-expanded="true"] { color: #6cff94; }
+.annotation-marker[aria-expanded="true"]::before {
+    border-color: #e2ffea;
+    background: #3ee76f;
+    box-shadow: 0 0 0 2px #124329, 0 0 12px #3ee76fb3;
+}
+.annotation-marker[aria-expanded="true"]::after {
+    animation: none;
+    opacity: 1;
+    transform: scale(1.12);
+}
 .annotation-marker:focus-visible, .annotation-marker[aria-expanded="true"] { z-index: 1; }
 
 @keyframes annotation-pulse {
@@ -801,4 +814,73 @@ button:disabled { cursor: default; opacity: .5; }
     .viewer { grid-template-columns: minmax(0, 1fr) minmax(17rem, .8fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "heading heading" "scene tools" "footer footer"; }
     .viewer-tools { align-self: start; max-height: calc(100% - .4rem); margin-top: .2rem; overflow: auto; }
     .viewer-tools-body { max-height: none; }
+}
+
+/* In narrow viewports the description participates in the scrolling content,
+   while the anatomy canvas keeps its own stable height. */
+@media (width < 768px) {
+    .navbar {
+        padding-inline: max(var(--mobile-gutter), env(safe-area-inset-left))
+                        max(var(--mobile-gutter), env(safe-area-inset-right));
+    }
+    .viewer {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        overflow-anchor: none;
+        scroll-behavior: auto;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+        scrollbar-color: #384b63 transparent;
+    }
+    .viewer-toolbar { flex: none; padding-inline: var(--mobile-gutter); }
+    .viewer-surface {
+        flex: 0 0 clamp(220px, 42svh, 420px);
+        height: clamp(220px, 42svh, 420px);
+        margin-inline: var(--mobile-gutter);
+    }
+    .mobile-annotation-slot {
+        display: block;
+        flex: none;
+        min-width: 0;
+        margin: .65rem var(--mobile-gutter) .2rem;
+        overflow-anchor: none;
+    }
+    .mobile-annotation-slot > .annotation-card {
+        position: static;
+        width: 100%;
+        height: clamp(170px, 22svh, 210px);
+        max-width: 100%;
+        max-height: none;
+        grid-template-rows: auto minmax(0, 1fr);
+        margin: 0;
+        padding: .85rem;
+        transform: none;
+        overflow: visible;
+        overflow-wrap: anywhere;
+        box-shadow: none;
+    }
+    .mobile-annotation-slot .annotation-card p {
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+    .viewer-tools {
+        flex: none;
+        align-self: stretch;
+        max-height: none;
+        margin-inline: var(--mobile-gutter);
+        overflow: visible;
+    }
+    .viewer-footer { flex: none; padding-inline: var(--mobile-gutter); }
+    .mobile-dock {
+        padding-inline: max(var(--mobile-gutter), env(safe-area-inset-left))
+                        max(var(--mobile-gutter), env(safe-area-inset-right));
+    }
+    .panel {
+        inset-inline: var(--mobile-gutter);
+        width: min(calc(100% - 2 * var(--mobile-gutter)), 29rem);
+    }
 }
