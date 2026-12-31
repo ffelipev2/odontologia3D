@@ -28,10 +28,23 @@ function article(model, first) {
         `                <img src="${escape(imagePath(model))}" alt="${escape(model.name)}" width="${width}" height="${height}"${first ? '' : ' loading="lazy"'} decoding="async">`,
         `                <p>${escape(model.description)}</p>`
     ];
+    if (model.clinicalDetails) {
+        lines.push(
+            '                <h4>Estructuras de interés</h4>',
+            '                <ul>',
+            ...model.clinicalDetails.structures.map(name => `                    <li>${escape(name)}</li>`),
+            '                </ul>',
+            '                <h4>Objetivo educativo</h4>',
+            `                <p>${escape(model.clinicalDetails.objective)}</p>`
+        );
+    }
     if (model.provenance?.description) lines.push(`                <p>${escape(model.provenance.description)}</p>`);
     if (reference) {
         lines.push(
             `                <p><cite>${escape(reference.citation)}</cite> <a href="${escape(reference.url)}">DOI: ${escape(reference.doi)}</a></p>`
+        );
+        if (reference.publicationUrl) lines.push(
+            `                <p><a href="${escape(reference.publicationUrl)}" target="_blank" rel="noopener noreferrer">Consultar publicación original</a></p>`
         );
         if (reference.fullTextUrl) lines.push(
             `                <p><a href="${escape(reference.fullTextUrl)}">Publicación completa</a></p>`

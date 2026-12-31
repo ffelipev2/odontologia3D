@@ -11,7 +11,8 @@
                 "fractura-orbitocigomatica-frontotemporal-balistica",
                 "fractura-mandibular-conminuta-balistica-preoperatorio",
                 "fractura-mandibular-conminuta-balistica-postoperatorio",
-                "fractura-condilar-izquierda"
+                "fractura-condilar-izquierda",
+                "sindrome-jael"
             ]
         },
         {
@@ -39,6 +40,18 @@
         }
     ],
     "cases": {
+        "07": {
+            "reference": {
+                "citation": "Massaad, J., & Olszewski, R. (2022). Jael’s syndrome: knife blade impacted in the facial skeleton: an illustrated case report and a review of literature. NEMESIS Negative Effects in Medical Science: Oral and Maxillofacial Surgery, 24(1).",
+                "doi": "10.14428/nemesis.v24i1.66623",
+                "url": "https://doi.org/10.14428/nemesis.v24i1.66623",
+                "publicationUrl": "https://ojs.uclouvain.be/index.php/nemesis/article/view/66623",
+                "fullTextUrl": "https://ojs.uclouvain.be/index.php/nemesis/en/article/download/66623/62553",
+                "license": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "licenseNote": "La licencia CC BY-SA 4.0 corresponde a la publicación. El modelo tridimensional es un recurso educativo independiente."
+        },
         "06": {
             "reference": {
                 "citation": "Fonseca, V. J., Martins Chaves, R. R., Baires Campos, F. E., Lehman, L. F., Moraes, G. M., & Castro, W. H. (2018). Applications of digital subtraction angiography in the management of penetrating injuries of the maxillofacial region: A case report. Imaging Science in Dentistry, 48(4), 295–300.",
@@ -63,6 +76,226 @@
         }
     },
     "models": [
+        {
+            "id": "sindrome-jael",
+            "caseId": "07",
+            "name": "Lesión maxilofacial penetrante por arma blanca (síndrome de Jael)",
+            "category": "Traumatología maxilofacial",
+            "path": "./modelos/traumatologia-maxilofacial/caso-07-sindrome-de-jael.glb?v=jael-1",
+            "scale": [
+                500,
+                500,
+                500
+            ],
+            "position": [
+                0,
+                -47.9681073,
+                13.5708183
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "camera": [
+                84,
+                12,
+                100
+            ],
+            "target": [
+                0,
+                0,
+                0
+            ],
+            "annotationView": [
+                0.84,
+                0.12,
+                1
+            ],
+            "visualization": {
+                "bone": "Craneo",
+                "jaw": "Mandibula",
+                "fragment": "Fragmento",
+                "opacity": 0.25,
+                "palateView": {
+                    "target": [0.005, 0.044, 0.018],
+                    "direction": [0.08, -1, 0.25],
+                    "distance": 0.73
+                }
+            },
+            "description": "El síndrome de Jael corresponde a una lesión penetrante del macizo facial producida por un objeto cortopunzante, cuya hoja puede fracturarse y quedar retenida en las estructuras craneofaciales.\n\nEn el caso publicado, un fragmento de 8,4 cm de longitud y 2 cm de ancho ingresó por la pared anterior del seno maxilar izquierdo. Su trayecto oblicuo comprometió el seno maxilar izquierdo, la cavidad nasal y el paladar duro, cruzó la línea media y alcanzó la región amigdalina derecha.\n\nEl visor permite explorar la relación espacial del fragmento con las estructuras óseas del tercio medio facial y con la dentición superior.",
+            "clinicalDetails": {
+                "structures": [
+                    "Maxilar superior izquierdo",
+                    "Región infraorbitaria izquierda",
+                    "Seno maxilar izquierdo",
+                    "Cavidad nasal",
+                    "Paladar duro",
+                    "Hueso palatino",
+                    "Segundo molar superior izquierdo (27)",
+                    "Fragmento metálico retenido"
+                ],
+                "objective": "Reconocer las relaciones anatómicas del tercio medio facial y comprender el trayecto tridimensional de un cuerpo extraño retenido mediante la exploración interactiva."
+            },
+            "provenance": {
+                "description": "Recreación anatómica tridimensional aproximada con fines educativos, basada en las imágenes del caso publicado. Las figuras 10 a 17 muestran las reconstrucciones tomográficas y la figura 18 muestra el fragmento extraído. La anatomía modelada puede diferir de la anatomía individual del paciente."
+            },
+            "annotations": [
+                {
+                    "id": "fragmento-metalico",
+                    "title": "Fragmento metálico retenido",
+                    "object": "Fragmento",
+                    "description": "Fragmento de hoja metálica retenido en el macizo facial. La publicación documenta una longitud de 8,4 cm y un ancho de 2 cm. El punto indica la porción anterior expuesta en el modelo.",
+                    "position": [
+                        0.02341427,
+                        0.075928687,
+                        0.046747146
+                    ]
+                },
+                {
+                    "id": "penetracion-maxilar",
+                    "title": "Sitio de penetración maxilar",
+                    "object": "Craneo",
+                    "description": "Región de ingreso por la pared anterior del seno maxilar izquierdo, inferior al foramen infraorbitario. El punto señala el hueso junto al contacto con el fragmento en la recreación.",
+                    "position": [
+                        0.028249054,
+                        0.066748058,
+                        0.039295775
+                    ]
+                },
+                {
+                    "id": "region-infraorbitaria-izquierda",
+                    "title": "Región infraorbitaria izquierda",
+                    "object": "Craneo",
+                    "description": "Superficie ósea por debajo de la órbita izquierda y por encima del sitio de penetración descrito en la publicación.",
+                    "position": [
+                        0.027227672,
+                        0.089199853,
+                        0.043416331
+                    ]
+                },
+                {
+                    "id": "seno-maxilar-izquierdo",
+                    "title": "Seno maxilar izquierdo",
+                    "object": "Fragmento",
+                    "revealBone": true,
+                    "description": "La reconstrucción tomográfica publicada muestra el paso del cuerpo extraño por el seno maxilar izquierdo. El punto usa el segmento interno del fragmento como referencia regional en el modelo.",
+                    "position": [
+                        0.02137754,
+                        0.061887605,
+                        0.031964299
+                    ],
+                    "viewDirection": [
+                        1,
+                        0.05,
+                        0.1
+                    ],
+                    "visualization": {
+                        "transparent": true
+                    }
+                },
+                {
+                    "id": "cavidad-nasal-izquierda",
+                    "title": "Cavidad nasal izquierda",
+                    "object": "Fragmento",
+                    "revealBone": true,
+                    "description": "Las imágenes del caso muestran que el fragmento cruza la pared medial del seno maxilar y alcanza la fosa nasal izquierda. El punto señala la porción del metal próxima a esta región en la recreación.",
+                    "position": [
+                        0.003842647,
+                        0.065379367,
+                        0.026082509
+                    ],
+                    "viewDirection": [
+                        -0.5,
+                        0.18,
+                        1
+                    ],
+                    "visualization": {
+                        "transparent": true
+                    }
+                },
+                {
+                    "id": "pieza-27",
+                    "title": "Relación con la pieza dental 27",
+                    "object": "Craneo",
+                    "description": "La figura 11 muestra la proximidad del fragmento al segundo molar superior izquierdo, pieza 27 en la nomenclatura FDI. El punto está sobre la corona del segundo molar representado.",
+                    "position": [
+                        0.021799279,
+                        0.045681089,
+                        0.01500748
+                    ],
+                    "viewDirection": [
+                        0.3,
+                        -1,
+                        0.25
+                    ],
+                    "visualization": {
+                        "jaw": false
+                    },
+                    "viewDistance": 0.64
+                },
+                {
+                    "id": "paladar-duro",
+                    "title": "Compromiso del paladar duro",
+                    "object": "Craneo",
+                    "description": "El trayecto descrito en el caso alcanza el paladar duro en dirección a la cavidad oral posterior. El punto señala la superficie palatina contigua al metal en el modelo.",
+                    "position": [
+                        0.016318096,
+                        0.053276828,
+                        0.025282054
+                    ],
+                    "viewDirection": [
+                        0.08,
+                        -1,
+                        0.25
+                    ],
+                    "visualization": {
+                        "jaw": false
+                    },
+                    "viewDistance": 0.63
+                },
+                {
+                    "id": "linea-media",
+                    "title": "Cruce de la línea media",
+                    "object": "Fragmento",
+                    "description": "El punto señala el cruce del fragmento con el plano sagital medio. La reconstrucción publicada muestra su paso de izquierda a derecha por debajo del hueso palatino.",
+                    "position": [
+                        0,
+                        0.051505585,
+                        0.012809046
+                    ],
+                    "viewDirection": [
+                        0.08,
+                        -1,
+                        0.25
+                    ],
+                    "visualization": {
+                        "jaw": false
+                    },
+                    "viewDistance": 0.63
+                },
+                {
+                    "id": "extremo-posterior",
+                    "title": "Extremo posterior del fragmento",
+                    "object": "Fragmento",
+                    "description": "La punta distal se proyecta hacia la región amigdalina derecha en la tomografía publicada. El modelo óseo permite identificar la punta metálica. La amígdala corresponde a tejido blando y queda fuera de la recreación.",
+                    "position": [
+                        -0.011924927,
+                        0.038122191,
+                        -0.006834105
+                    ],
+                    "viewDirection": [
+                        -0.34,
+                        -1,
+                        -0.38
+                    ],
+                    "visualization": {
+                        "jaw": false
+                    },
+                    "viewDistance": 0.63
+                }
+            ]
+        },
         {
             "id": "fractura-condilar-izquierda",
             "caseId": "06",

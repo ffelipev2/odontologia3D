@@ -1,5 +1,9 @@
 // Optional source details belong to the selected model, never to the whole catalog.
 export function setupModelInfo(container, cases) {
+    const clinical = document.createElement('section');
+    clinical.className = 'model-source';
+    clinical.hidden = true;
+    container.append(clinical);
     const section = document.createElement('section');
     section.className = 'model-source';
     section.hidden = true;
@@ -24,6 +28,21 @@ export function setupModelInfo(container, cases) {
     }
 
     return function showModelInfo(model) {
+        clinical.replaceChildren();
+        clinical.hidden = !model.clinicalDetails;
+        if (model.clinicalDetails) {
+            const structures = document.createElement('h3');
+            structures.textContent = 'Estructuras de interés';
+            const list = document.createElement('ul');
+            for (const name of model.clinicalDetails.structures) {
+                const item = document.createElement('li');
+                item.textContent = name;
+                list.append(item);
+            }
+            const objective = document.createElement('h3');
+            objective.textContent = 'Objetivo educativo';
+            clinical.append(structures, list, objective, paragraph(model.clinicalDetails.objective));
+        }
         section.replaceChildren();
         const provenance = model.provenance;
         section.hidden = !provenance;
@@ -44,6 +63,11 @@ export function setupModelInfo(container, cases) {
         license.append('Licencia de la publicación: ',
             externalLink(reference.license, reference.licenseUrl), '.');
         section.append(bibliography, publication, doi);
+        if (reference.publicationUrl) {
+            const original = document.createElement('p');
+            original.append(externalLink('Consultar publicación original', reference.publicationUrl));
+            section.append(original);
+        }
         if (reference.fullTextUrl) {
             const fullText = document.createElement('p');
             fullText.append(externalLink('Publicación completa', reference.fullTextUrl));

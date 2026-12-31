@@ -1,15 +1,24 @@
 // Only a model explicitly naming both independent meshes can enable this control.
-export function setupBoneTransparency({ button, requestRender, reducedMotion }) {
+export function setupBoneTransparency({ button, requestRender, reducedMotion,
+    configuration = model => model?.boneTransparency, preserveMaterials = false, onToggle }) {
     let root;
     let bones = [];
     let fragment;
     let enabled = false;
     let transition;
     let suspended = false;
+    let transparentOpacity = 0.2;
 
     function apply(opacity) {
         const translucent = opacity < 1;
-        for (const { mesh, material, original } of bones) {
+        for (const { mesh, material, original, sourceMaterial } of bones) {
+            if (preserveMaterials) {
+                mesh.material = translucent ? material : sourceMaterial;
+                if (!translucent) {
+                    mesh.renderOrder = original.renderOrder;
+                    continue;
+                }
+            }
             material.opacity = opacity;
             if (material.transparent !== translucent) {
                 material.transparent = translucent;
@@ -29,7 +38,7 @@ export function setupBoneTransparency({ button, requestRender, reducedMotion }) 
         enabled = Boolean(value);
         root.userData.boneTransparency = enabled;
         button.setAttribute('aria-pressed', String(enabled));
-        const to = enabled ? 0.2 : 1;
+        const to = enabled ? transparentOpacity : 1;
         transition = { from: bones[0].material.opacity, to, started: performance.now() };
         if (reducedMotion.matches) {
             apply(to);
@@ -40,7 +49,13 @@ export function setupBoneTransparency({ button, requestRender, reducedMotion }) 
 
     function restore() {
         transition = null;
-        for (const { mesh, material, original } of bones) {
+        for (const { mesh, material, original, sourceMaterial } of bones) {
+            if (preserveMaterials) {
+                mesh.material = sourceMaterial;
+                mesh.renderOrder = original.renderOrder;
+                material.dispose();
+                continue;
+            }
             Object.assign(material, {
                 opacity: original.opacity, transparent: original.transparent,
                 depthWrite: original.depthWrite, depthTest: original.depthTest, side: original.side
@@ -64,12 +79,16 @@ export function setupBoneTransparency({ button, requestRender, reducedMotion }) 
         button.setAttribute('aria-pressed', 'false');
     }
 
-    button.addEventListener('click', () => setEnabled(!enabled));
+    button.addEventListener('click', () => {
+        if (!bones.length) return;
+        setEnabled(!enabled);
+        onToggle?.(enabled);
+    });
     return {
         setModel(object, model) {
             restore();
-            root = object;
-            const names = model?.boneTransparency;
+            const names = configuration(model);
+            root = names ? object : null;
             if (names && root) {
                 const bone = root.getObjectByName(names.bone);
                 const metal = root.getObjectByName(names.fragment);
@@ -78,20 +97,24 @@ export function setupBoneTransparency({ button, requestRender, reducedMotion }) 
                     bone.material === metal.material) {
                     throw new Error('No se identificaron las mallas independientes de hueso y fragmento.');
                 }
-                const material = bone.material;
-                bones = [{ mesh: bone, material, original: {
+                const sourceMaterial = bone.material;
+                const material = preserveMaterials ? sourceMaterial.clone() : sourceMaterial;
+                transparentOpacity = names.opacity ?? 0.2;
+                bones = [{ mesh: bone, material, sourceMaterial, original: {
                     opacity: material.opacity, transparent: material.transparent,
                     depthWrite: material.depthWrite, depthTest: material.depthTest,
                     side: material.side, renderOrder: bone.renderOrder
                 } }];
-                fragment = { mesh: metal, renderOrder: metal.renderOrder,
-                    color: metal.material.color.clone(), metalness: metal.material.metalness,
-                    roughness: metal.material.roughness };
-                // Satin steel needs some diffuse response in the viewer's environment-free lighting.
-                metal.material.color.setRGB(0.38, 0.40, 0.42);
-                metal.material.metalness = 0.5;
-                metal.material.roughness = 0.46;
-                metal.renderOrder = 0;
+                if (!preserveMaterials) {
+                    fragment = { mesh: metal, renderOrder: metal.renderOrder,
+                        color: metal.material.color.clone(), metalness: metal.material.metalness,
+                        roughness: metal.material.roughness };
+                    // Satin steel needs some diffuse response in the viewer's environment-free lighting.
+                    metal.material.color.setRGB(0.38, 0.40, 0.42);
+                    metal.material.metalness = 0.5;
+                    metal.material.roughness = 0.46;
+                    metal.renderOrder = 0;
+                }
                 root.userData.boneTransparency = false;
                 apply(1);
             }

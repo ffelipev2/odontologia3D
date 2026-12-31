@@ -1,5 +1,5 @@
 import { setupCatalog } from './catalog.js';
-import { setupModelInfo } from './model-info.js';
+import { setupModelInfo } from './model-info.js?v=jael-1';
 
 const stageLabels = {
     preoperatorio: 'Preoperatorio',

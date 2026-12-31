@@ -3,12 +3,13 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadModel } from './core/loader.js?v=model-loading-2';
 import { orientationGuide } from './core/orientation.js';
 import { cameraBounds, fitDistance } from './core/framing.js';
-import { setupUI } from './core/ui.js?v=model-loading-2';
+import { setupUI } from './core/ui.js?v=jael-1';
 import { catalogGroups } from './core/catalog.js';
 import { disposeObject } from './core/utils.js';
-import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=condilar-2';
+import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=jael-1';
 import { setupAnnotationFocus } from './core/annotation-focus.js?v=condilar-1';
-import { setupBoneTransparency } from './core/bone-transparency.js?v=condilar-1';
+import { setupBoneTransparency } from './core/bone-transparency.js?v=jael-1';
+import { setupModelVisualization } from './core/model-visualization.js?v=jael-1';
 import { createModelRequests } from './core/model-requests.js';
 
 const poseAdjustments = {
@@ -19,7 +20,7 @@ const poseAdjustments = {
 };
 
 async function readCatalog() {
-    const response = await fetch('./js/data/models.json?v=condilar-1', { cache: 'no-cache' });
+    const response = await fetch('./js/data/models.json?v=jael-1', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Catálogo no disponible: HTTP ${response.status}`);
     const { models, categories, cases = {} } = await response.json();
     if (!Array.isArray(models) || !models.length || !models.every(model =>
@@ -71,17 +72,28 @@ export async function init({ context, setViewerState }) {
     const modelViews = new Map();
 
     const annotationFocus = setupAnnotationFocus(control, requestRender);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const visualization = setupModelVisualization({
+        panel: document.getElementById('modelVisualization'), requestRender, reducedMotion,
+        compact: matchMedia('(max-width: 800px), (max-width: 1100px) and (max-height: 500px)'),
+        showJawView() {
+            const view = current.model.visualization.palateView;
+            if (!view) return;
+            const point = current.object.localToWorld(new THREE.Vector3().fromArray(view.target));
+            aimAtModelPoint(point, view.direction, view.distance);
+        }
+    });
     const boneTransparency = setupBoneTransparency({
         button: document.getElementById('boneTransparencyToggle'), requestRender,
-        reducedMotion: matchMedia('(prefers-reduced-motion: reduce)')
+        reducedMotion
     });
     const annotations = setupAnnotations({ canvas, viewport, camera, calibration, requestRender,
         focusPoint: annotationFocus.aimAt,
+        closePoint: visualization.closePoint,
         selectPoint(point, entry) {
-            boneTransparency.setEnabled(Boolean(entry.revealBone));
-            const direction = new THREE.Vector3().fromArray(entry.viewDirection ?? current.model.annotationView)
-                .transformDirection(current.object.matrixWorld);
-            annotationFocus.aimAt(point, { direction, distance: fittedDistance * 0.6 });
+            if (current.model.visualization) visualization.showPoint(entry.visualization);
+            else boneTransparency.setEnabled(Boolean(entry.revealBone));
+            aimAtModelPoint(point, entry.viewDirection ?? current.model.annotationView, entry.viewDistance ?? 0.6);
         }
     });
     const ui = setupUI({ initialModelId: initialModel.id, groups, cases, requestModel, reset, zoom, calibration, toggleCoords,
@@ -127,6 +139,7 @@ export async function init({ context, setViewerState }) {
         contextLost = true;
         annotationFocus.cancel();
         annotations.suspend(true);
+        visualization.suspend(true);
         requests.cancel();
         ui.cancelLoading();
         setViewerState('fallback');
@@ -152,12 +165,18 @@ export async function init({ context, setViewerState }) {
             frame = 0;
             annotationFocus.update(time);
             boneTransparency.update(time);
+            visualization.update(time);
             if (!requests.busy) control.update();
             renderer.render(scene, camera);
             annotations.update();
             if (current) drawOrientation(camera);
             if (coordsVisible && current) ui.updateCoords(coordinateValues());
         });
+    }
+
+    function aimAtModelPoint(point, localDirection, distance) {
+        const direction = new THREE.Vector3().fromArray(localDirection).transformDirection(current.object.matrixWorld);
+        annotationFocus.aimAt(point, { direction, distance: fittedDistance * distance });
     }
 
     function viewportScale() {
@@ -247,6 +266,7 @@ export async function init({ context, setViewerState }) {
         control.enabled = !blocked;
         annotations.suspend(blocked);
         boneTransparency.suspend(blocked);
+        visualization.suspend(blocked);
         ui.setBusy(blocked);
         requestRender();
     }
@@ -311,6 +331,7 @@ export async function init({ context, setViewerState }) {
             current = { model, object, sphere: null };
             frameModel(saved, comparisonView);
             boneTransparency.setModel(object, model);
+            visualization.setModel(object, model);
             annotations.setModel(object, model, current.sphere.radius);
             // Retain the previous scene until the replacement has rendered once.
             renderer.render(scene, camera);
@@ -325,10 +346,12 @@ export async function init({ context, setViewerState }) {
                 previous.object.visible = true;
                 updateLimits(previous.sphere.radius, camera.position.distanceTo(control.target));
                 boneTransparency.setModel(previous.object, previous.model);
+                visualization.setModel(previous.object, previous.model);
                 annotations.setModel(previous.object, previous.model, previous.sphere.radius);
                 ui.showModel(previous.model);
             } else {
                 boneTransparency.setModel(null);
+                visualization.setModel(null);
                 annotations.setModel(null);
             }
             requestRender();
