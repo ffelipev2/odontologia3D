@@ -6,7 +6,7 @@ import { cameraBounds, fitDistance } from './core/framing.js';
 import { setupUI } from './core/ui.js?v=model-loading-2';
 import { catalogGroups } from './core/catalog.js';
 import { disposeObject } from './core/utils.js';
-import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=condilar-1';
+import { setupAnnotations, validAnnotations, prepareAnnotationGeometry } from './core/annotations.js?v=condilar-2';
 import { setupAnnotationFocus } from './core/annotation-focus.js?v=condilar-1';
 import { setupBoneTransparency } from './core/bone-transparency.js?v=condilar-1';
 import { createModelRequests } from './core/model-requests.js';

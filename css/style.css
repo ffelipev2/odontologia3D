@@ -327,6 +327,28 @@ button:disabled { cursor: default; opacity: .5; }
 
 .annotation-markers { position: absolute; inset: 0; pointer-events: none; }
 
+.annotation-guide {
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 2px;
+    background: #a7f7e7;
+    box-shadow: 0 0 0 1px #0c3339;
+    transform-origin: left center;
+}
+
+.annotation-guide::before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    border: 1px solid #0c3339;
+    border-radius: 50%;
+    background: #a7f7e7;
+    content: "";
+    transform: translate(-50%, -50%);
+}
+
 .annotation-marker {
     position: absolute;
     inset: 0 auto auto 0;
@@ -608,6 +630,22 @@ button:disabled { cursor: default; opacity: .5; }
     .viewer-help { padding: .45rem .55rem .75rem; font-size: clamp(.72rem, 3.5vw, .88rem); }
     .help-desktop { display: none; }
     .help-mobile { display: inline; }
+    .annotation-markers-condylar .annotation-marker { z-index: 1; }
+    .annotation-markers-condylar .annotation-marker::before {
+        display: grid;
+        place-items: center;
+        width: 27px;
+        height: 27px;
+        color: #092e31;
+        background: #a7f7e7;
+        font-size: .74rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        content: attr(data-number);
+    }
+    .annotation-markers-condylar .annotation-marker::after { content: none; }
+    .annotation-markers-condylar .annotation-marker[aria-expanded="true"] { z-index: 2; }
+    .annotation-markers-condylar .annotation-marker[aria-expanded="true"]::before { background: #ffe3aa; }
     .mobile-dock {
         display: grid;
         grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
